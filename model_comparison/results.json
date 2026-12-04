@@ -1,0 +1,903 @@
+{
+  "images": [
+    {
+      "model": "gemini-3.1-flash-lite-image",
+      "prompt_name": "heart_01",
+      "prompt": "A highly detailed, scientifically accurate 3D anatomical illustration of the human heart, showing all four chambers, major blood vessels, and surrounding structures. Professional medical educational visualization.",
+      "settings": {
+        "type": "image",
+        "aspect_ratio": "16:9",
+        "image_size": "1K"
+      },
+      "started": "2026-12-02T11:02:32",
+      "status": "error",
+      "latency_seconds": 1.51,
+      "error": "TypeError: create() got unexpected keyword argument(s): automatic_continuation. Use extra_body=... to send additional request body fields."
+    },
+    {
+      "model": "gemini-3.1-flash-lite-image",
+      "prompt_name": "heart_01",
+      "prompt": "A highly detailed, scientifically accurate 3D anatomical illustration of the human heart, showing all four chambers, major blood vessels, and surrounding structures. Professional medical educational visualization.",
+      "settings": {
+        "type": "image",
+        "aspect_ratio": "16:9",
+        "image_size": "1K"
+      },
+      "started": "2026-12-02T11:03:27",
+      "status": "ok",
+      "latency_seconds": 8.16,
+      "file": "model_comparison/gemini_3_1_flash_lite_image/heart_01.jpg",
+      "format": "jpg",
+      "width": 1376,
+      "height": 768,
+      "aspect": 1.7917,
+      "bytes": 694879,
+      "interaction_status": "completed",
+      "usage": {
+        "initial_input_tokens": 35,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 35
+          }
+        ],
+        "output_tokens_by_modality": [
+          {
+            "modality": "image",
+            "tokens": 1120
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_input_tokens": 35,
+        "total_output_tokens": 1654,
+        "total_thought_tokens": 0,
+        "total_tokens": 1689,
+        "total_tool_use_tokens": 0
+      },
+      "list_price_usd": 0.0336,
+      "warnings": [],
+      "estimated_cost_usd": 0.03441
+    },
+    {
+      "model": "gemini-3.1-flash-lite-image",
+      "prompt_name": "chambers_02",
+      "prompt": "A detailed anatomical cutaway of the human heart clearly showing the right atrium, right ventricle, left atrium, and left ventricle. Correct anatomical positioning and proportions.",
+      "settings": {
+        "type": "image",
+        "aspect_ratio": "16:9",
+        "image_size": "1K"
+      },
+      "started": "2026-12-02T11:03:35",
+      "status": "ok",
+      "latency_seconds": 6.76,
+      "file": "model_comparison/gemini_3_1_flash_lite_image/chambers_02.jpg",
+      "format": "jpg",
+      "width": 1376,
+      "height": 768,
+      "aspect": 1.7917,
+      "bytes": 672878,
+      "interaction_status": "completed",
+      "usage": {
+        "initial_input_tokens": 32,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 32
+          }
+        ],
+        "output_tokens_by_modality": [
+          {
+            "modality": "image",
+            "tokens": 1120
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_input_tokens": 32,
+        "total_output_tokens": 1616,
+        "total_thought_tokens": 0,
+        "total_tokens": 1648,
+        "total_tool_use_tokens": 0
+      },
+      "list_price_usd": 0.0336,
+      "warnings": [],
+      "estimated_cost_usd": 0.03435
+    },
+    {
+      "model": "gemini-3.1-flash-lite-image",
+      "prompt_name": "circulation_03",
+      "prompt": "A scientifically accurate 3D medical visualization showing the complete blood circulation pathway through the heart and lungs. Blue represents deoxygenated blood and red represents oxygenated blood. Show correct blood-flow directions and vessel connections.",
+      "settings": {
+        "type": "image",
+        "aspect_ratio": "16:9",
+        "image_size": "1K"
+      },
+      "started": "2026-12-02T11:03:42",
+      "status": "ok",
+      "latency_seconds": 6.94,
+      "file": "model_comparison/gemini_3_1_flash_lite_image/circulation_03.jpg",
+      "format": "jpg",
+      "width": 1376,
+      "height": 768,
+      "aspect": 1.7917,
+      "bytes": 731020,
+      "interaction_status": "completed",
+      "usage": {
+        "initial_input_tokens": 44,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 44
+          }
+        ],
+        "output_tokens_by_modality": [
+          {
+            "modality": "image",
+            "tokens": 1120
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_input_tokens": 44,
+        "total_output_tokens": 1594,
+        "total_thought_tokens": 0,
+        "total_tokens": 1638,
+        "total_tool_use_tokens": 0
+      },
+      "list_price_usd": 0.0336,
+      "warnings": [],
+      "estimated_cost_usd": 0.03432
+    },
+    {
+      "model": "gemini-3.1-flash-lite-image",
+      "prompt_name": "valves_04",
+      "prompt": "A detailed medical illustration showing the heart valves and how they maintain one-way blood flow between the chambers and major vessels.",
+      "settings": {
+        "type": "image",
+        "aspect_ratio": "16:9",
+        "image_size": "1K"
+      },
+      "started": "2026-12-02T11:03:49",
+      "status": "ok",
+      "latency_seconds": 7.07,
+      "file": "model_comparison/gemini_3_1_flash_lite_image/valves_04.jpg",
+      "format": "jpg",
+      "width": 1376,
+      "height": 768,
+      "aspect": 1.7917,
+      "bytes": 780675,
+      "interaction_status": "completed",
+      "usage": {
+        "initial_input_tokens": 25,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 25
+          }
+        ],
+        "output_tokens_by_modality": [
+          {
+            "modality": "image",
+            "tokens": 1120
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_input_tokens": 25,
+        "total_output_tokens": 1721,
+        "total_thought_tokens": 0,
+        "total_tokens": 1746,
+        "total_tool_use_tokens": 0
+      },
+      "list_price_usd": 0.0336,
+      "warnings": [],
+      "estimated_cost_usd": 0.03451
+    },
+    {
+      "model": "gemini-3.1-flash-lite-image",
+      "prompt_name": "contraction_05",
+      "prompt": "A cinematic but scientifically accurate 3D anatomical visualization showing the heart during contraction, with blood being pumped from the ventricles into the pulmonary artery and aorta.",
+      "settings": {
+        "type": "image",
+        "aspect_ratio": "16:9",
+        "image_size": "1K"
+      },
+      "started": "2026-12-02T11:03:56",
+      "status": "ok",
+      "latency_seconds": 5.91,
+      "file": "model_comparison/gemini_3_1_flash_lite_image/contraction_05.jpg",
+      "format": "jpg",
+      "width": 1376,
+      "height": 768,
+      "aspect": 1.7917,
+      "bytes": 629554,
+      "interaction_status": "completed",
+      "usage": {
+        "initial_input_tokens": 32,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 32
+          }
+        ],
+        "output_tokens_by_modality": [
+          {
+            "modality": "image",
+            "tokens": 1120
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_input_tokens": 32,
+        "total_output_tokens": 1556,
+        "total_thought_tokens": 0,
+        "total_tokens": 1588,
+        "total_tool_use_tokens": 0
+      },
+      "list_price_usd": 0.0336,
+      "warnings": [],
+      "estimated_cost_usd": 0.03426
+    },
+    {
+      "model": "gemini-2.5-flash-image",
+      "prompt_name": "heart_01",
+      "prompt": "A highly detailed, scientifically accurate 3D anatomical illustration of the human heart, showing all four chambers, major blood vessels, and surrounding structures. Professional medical educational visualization.",
+      "settings": {
+        "type": "image",
+        "aspect_ratio": "16:9"
+      },
+      "started": "2026-12-02T11:04:02",
+      "status": "ok",
+      "latency_seconds": 11.08,
+      "file": "model_comparison/gemini_2_5_flash_image/heart_01.png",
+      "format": "png",
+      "width": 1344,
+      "height": 768,
+      "aspect": 1.75,
+      "bytes": 1444120,
+      "interaction_status": "completed",
+      "usage": {
+        "initial_input_tokens": 35,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 35
+          }
+        ],
+        "output_tokens_by_modality": [
+          {
+            "modality": "image",
+            "tokens": 1290
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_input_tokens": 35,
+        "total_output_tokens": 1290,
+        "total_thought_tokens": 0,
+        "total_tokens": 1325,
+        "total_tool_use_tokens": 0
+      },
+      "list_price_usd": 0.039,
+      "warnings": [
+        "aspect 1344x768 is not 16:9"
+      ],
+      "estimated_cost_usd": 0.03871
+    },
+    {
+      "model": "gemini-2.5-flash-image",
+      "prompt_name": "chambers_02",
+      "prompt": "A detailed anatomical cutaway of the human heart clearly showing the right atrium, right ventricle, left atrium, and left ventricle. Correct anatomical positioning and proportions.",
+      "settings": {
+        "type": "image",
+        "aspect_ratio": "16:9"
+      },
+      "started": "2026-12-02T11:04:13",
+      "status": "ok",
+      "latency_seconds": 11.48,
+      "file": "model_comparison/gemini_2_5_flash_image/chambers_02.png",
+      "format": "png",
+      "width": 1344,
+      "height": 768,
+      "aspect": 1.75,
+      "bytes": 1273563,
+      "interaction_status": "completed",
+      "usage": {
+        "initial_input_tokens": 32,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 32
+          }
+        ],
+        "output_tokens_by_modality": [
+          {
+            "modality": "image",
+            "tokens": 1290
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_input_tokens": 32,
+        "total_output_tokens": 1290,
+        "total_thought_tokens": 0,
+        "total_tokens": 1322,
+        "total_tool_use_tokens": 0
+      },
+      "list_price_usd": 0.039,
+      "warnings": [
+        "aspect 1344x768 is not 16:9"
+      ],
+      "estimated_cost_usd": 0.03871
+    },
+    {
+      "model": "gemini-2.5-flash-image",
+      "prompt_name": "circulation_03",
+      "prompt": "A scientifically accurate 3D medical visualization showing the complete blood circulation pathway through the heart and lungs. Blue represents deoxygenated blood and red represents oxygenated blood. Show correct blood-flow directions and vessel connections.",
+      "settings": {
+        "type": "image",
+        "aspect_ratio": "16:9"
+      },
+      "started": "2026-12-02T11:04:25",
+      "status": "ok",
+      "latency_seconds": 12.12,
+      "file": "model_comparison/gemini_2_5_flash_image/circulation_03.png",
+      "format": "png",
+      "width": 1344,
+      "height": 768,
+      "aspect": 1.75,
+      "bytes": 1658773,
+      "interaction_status": "completed",
+      "usage": {
+        "initial_input_tokens": 44,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 44
+          }
+        ],
+        "output_tokens_by_modality": [
+          {
+            "modality": "image",
+            "tokens": 1290
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_input_tokens": 44,
+        "total_output_tokens": 1326,
+        "total_thought_tokens": 0,
+        "total_tokens": 1370,
+        "total_tool_use_tokens": 0
+      },
+      "list_price_usd": 0.039,
+      "warnings": [
+        "aspect 1344x768 is not 16:9"
+      ],
+      "estimated_cost_usd": 0.0388
+    },
+    {
+      "model": "gemini-2.5-flash-image",
+      "prompt_name": "valves_04",
+      "prompt": "A detailed medical illustration showing the heart valves and how they maintain one-way blood flow between the chambers and major vessels.",
+      "settings": {
+        "type": "image",
+        "aspect_ratio": "16:9"
+      },
+      "started": "2026-12-02T11:04:37",
+      "status": "ok",
+      "latency_seconds": 12.81,
+      "file": "model_comparison/gemini_2_5_flash_image/valves_04.png",
+      "format": "png",
+      "width": 1344,
+      "height": 768,
+      "aspect": 1.75,
+      "bytes": 1810792,
+      "interaction_status": "completed",
+      "usage": {
+        "initial_input_tokens": 25,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 25
+          }
+        ],
+        "output_tokens_by_modality": [
+          {
+            "modality": "image",
+            "tokens": 1290
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_input_tokens": 25,
+        "total_output_tokens": 1290,
+        "total_thought_tokens": 0,
+        "total_tokens": 1315,
+        "total_tool_use_tokens": 0
+      },
+      "list_price_usd": 0.039,
+      "warnings": [
+        "aspect 1344x768 is not 16:9"
+      ],
+      "estimated_cost_usd": 0.03871
+    },
+    {
+      "model": "gemini-2.5-flash-image",
+      "prompt_name": "contraction_05",
+      "prompt": "A cinematic but scientifically accurate 3D anatomical visualization showing the heart during contraction, with blood being pumped from the ventricles into the pulmonary artery and aorta.",
+      "settings": {
+        "type": "image",
+        "aspect_ratio": "16:9"
+      },
+      "started": "2026-12-02T11:04:50",
+      "status": "ok",
+      "latency_seconds": 10.5,
+      "file": "model_comparison/gemini_2_5_flash_image/contraction_05.png",
+      "format": "png",
+      "width": 1344,
+      "height": 768,
+      "aspect": 1.75,
+      "bytes": 1653540,
+      "interaction_status": "completed",
+      "usage": {
+        "initial_input_tokens": 32,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 32
+          }
+        ],
+        "output_tokens_by_modality": [
+          {
+            "modality": "image",
+            "tokens": 1290
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_input_tokens": 32,
+        "total_output_tokens": 1299,
+        "total_thought_tokens": 0,
+        "total_tokens": 1331,
+        "total_tool_use_tokens": 0
+      },
+      "list_price_usd": 0.039,
+      "warnings": [
+        "aspect 1344x768 is not 16:9"
+      ],
+      "estimated_cost_usd": 0.03873
+    },
+    {
+      "model": "gemini-3.1-flash-image",
+      "prompt_name": "heart_01",
+      "prompt": "A highly detailed, scientifically accurate 3D anatomical illustration of the human heart, showing all four chambers, major blood vessels, and surrounding structures. Professional medical educational visualization.",
+      "settings": {
+        "type": "image",
+        "aspect_ratio": "16:9",
+        "image_size": "1K"
+      },
+      "started": "2026-12-02T11:05:00",
+      "status": "ok",
+      "latency_seconds": 12.72,
+      "file": "model_comparison/gemini_3_1_flash_image/heart_01.jpg",
+      "format": "jpg",
+      "width": 1376,
+      "height": 768,
+      "aspect": 1.7917,
+      "bytes": 712717,
+      "interaction_status": "completed",
+      "usage": {
+        "initial_input_tokens": 35,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 35
+          }
+        ],
+        "output_tokens_by_modality": [
+          {
+            "modality": "image",
+            "tokens": 1120
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_input_tokens": 35,
+        "total_output_tokens": 1639,
+        "total_thought_tokens": 0,
+        "total_tokens": 1674,
+        "total_tool_use_tokens": 0
+      },
+      "list_price_usd": 0.067,
+      "warnings": [],
+      "estimated_cost_usd": 0.06877
+    },
+    {
+      "model": "gemini-3.1-flash-image",
+      "prompt_name": "chambers_02",
+      "prompt": "A detailed anatomical cutaway of the human heart clearly showing the right atrium, right ventricle, left atrium, and left ventricle. Correct anatomical positioning and proportions.",
+      "settings": {
+        "type": "image",
+        "aspect_ratio": "16:9",
+        "image_size": "1K"
+      },
+      "started": "2026-12-02T11:05:13",
+      "status": "ok",
+      "latency_seconds": 11.55,
+      "file": "model_comparison/gemini_3_1_flash_image/chambers_02.jpg",
+      "format": "jpg",
+      "width": 1376,
+      "height": 768,
+      "aspect": 1.7917,
+      "bytes": 784510,
+      "interaction_status": "completed",
+      "usage": {
+        "initial_input_tokens": 32,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 32
+          }
+        ],
+        "output_tokens_by_modality": [
+          {
+            "modality": "image",
+            "tokens": 1120
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_input_tokens": 32,
+        "total_output_tokens": 1546,
+        "total_thought_tokens": 0,
+        "total_tokens": 1578,
+        "total_tool_use_tokens": 0
+      },
+      "list_price_usd": 0.067,
+      "warnings": [],
+      "estimated_cost_usd": 0.06849
+    },
+    {
+      "model": "gemini-3.1-flash-image",
+      "prompt_name": "circulation_03",
+      "prompt": "A scientifically accurate 3D medical visualization showing the complete blood circulation pathway through the heart and lungs. Blue represents deoxygenated blood and red represents oxygenated blood. Show correct blood-flow directions and vessel connections.",
+      "settings": {
+        "type": "image",
+        "aspect_ratio": "16:9",
+        "image_size": "1K"
+      },
+      "started": "2026-12-02T11:05:25",
+      "status": "ok",
+      "latency_seconds": 12.25,
+      "file": "model_comparison/gemini_3_1_flash_image/circulation_03.jpg",
+      "format": "jpg",
+      "width": 1376,
+      "height": 768,
+      "aspect": 1.7917,
+      "bytes": 900661,
+      "interaction_status": "completed",
+      "usage": {
+        "initial_input_tokens": 44,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 44
+          }
+        ],
+        "output_tokens_by_modality": [
+          {
+            "modality": "image",
+            "tokens": 1120
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_input_tokens": 44,
+        "total_output_tokens": 1633,
+        "total_thought_tokens": 0,
+        "total_tokens": 1677,
+        "total_tool_use_tokens": 0
+      },
+      "list_price_usd": 0.067,
+      "warnings": [],
+      "estimated_cost_usd": 0.06876
+    },
+    {
+      "model": "gemini-3.1-flash-image",
+      "prompt_name": "valves_04",
+      "prompt": "A detailed medical illustration showing the heart valves and how they maintain one-way blood flow between the chambers and major vessels.",
+      "settings": {
+        "type": "image",
+        "aspect_ratio": "16:9",
+        "image_size": "1K"
+      },
+      "started": "2026-12-02T11:05:37",
+      "status": "ok",
+      "latency_seconds": 12.42,
+      "file": "model_comparison/gemini_3_1_flash_image/valves_04.jpg",
+      "format": "jpg",
+      "width": 1376,
+      "height": 768,
+      "aspect": 1.7917,
+      "bytes": 819579,
+      "interaction_status": "completed",
+      "usage": {
+        "initial_input_tokens": 25,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 25
+          }
+        ],
+        "output_tokens_by_modality": [
+          {
+            "modality": "image",
+            "tokens": 1120
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_input_tokens": 25,
+        "total_output_tokens": 1601,
+        "total_thought_tokens": 0,
+        "total_tokens": 1626,
+        "total_tool_use_tokens": 0
+      },
+      "list_price_usd": 0.067,
+      "warnings": [],
+      "estimated_cost_usd": 0.06866
+    },
+    {
+      "model": "gemini-3.1-flash-image",
+      "prompt_name": "contraction_05",
+      "prompt": "A cinematic but scientifically accurate 3D anatomical visualization showing the heart during contraction, with blood being pumped from the ventricles into the pulmonary artery and aorta.",
+      "settings": {
+        "type": "image",
+        "aspect_ratio": "16:9",
+        "image_size": "1K"
+      },
+      "started": "2026-12-02T11:05:49",
+      "status": "ok",
+      "latency_seconds": 23.22,
+      "file": "model_comparison/gemini_3_1_flash_image/contraction_05.jpg",
+      "format": "jpg",
+      "width": 1376,
+      "height": 768,
+      "aspect": 1.7917,
+      "bytes": 706390,
+      "interaction_status": "completed",
+      "usage": {
+        "initial_input_tokens": 32,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 32
+          }
+        ],
+        "output_tokens_by_modality": [
+          {
+            "modality": "image",
+            "tokens": 1120
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_input_tokens": 32,
+        "total_output_tokens": 1595,
+        "total_thought_tokens": 0,
+        "total_tokens": 1627,
+        "total_tool_use_tokens": 0
+      },
+      "list_price_usd": 0.067,
+      "warnings": [],
+      "estimated_cost_usd": 0.06864
+    },
+    {
+      "model": "gemini-3-pro-image",
+      "prompt_name": "heart_01",
+      "prompt": "A highly detailed, scientifically accurate 3D anatomical illustration of the human heart, showing all four chambers, major blood vessels, and surrounding structures. Professional medical educational visualization.",
+      "settings": {
+        "type": "image",
+        "aspect_ratio": "16:9",
+        "image_size": "1K"
+      },
+      "started": "2026-12-02T11:06:12",
+      "status": "ok",
+      "latency_seconds": 23.12,
+      "file": "model_comparison/gemini_3_pro_image/heart_01.jpg",
+      "format": "jpg",
+      "width": 1376,
+      "height": 768,
+      "aspect": 1.7917,
+      "bytes": 722139,
+      "interaction_status": "completed",
+      "usage": {
+        "initial_input_tokens": 35,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 35
+          }
+        ],
+        "output_tokens_by_modality": [
+          {
+            "modality": "image",
+            "tokens": 1120
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_input_tokens": 35,
+        "total_output_tokens": 1260,
+        "total_thought_tokens": 256,
+        "total_tokens": 1551,
+        "total_tool_use_tokens": 0
+      },
+      "list_price_usd": 0.134,
+      "warnings": [],
+      "estimated_cost_usd": 0.13922
+    },
+    {
+      "model": "gemini-3-pro-image",
+      "prompt_name": "chambers_02",
+      "prompt": "A detailed anatomical cutaway of the human heart clearly showing the right atrium, right ventricle, left atrium, and left ventricle. Correct anatomical positioning and proportions.",
+      "settings": {
+        "type": "image",
+        "aspect_ratio": "16:9",
+        "image_size": "1K"
+      },
+      "started": "2026-12-02T11:06:36",
+      "status": "ok",
+      "latency_seconds": 20.57,
+      "file": "model_comparison/gemini_3_pro_image/chambers_02.jpg",
+      "format": "jpg",
+      "width": 1376,
+      "height": 768,
+      "aspect": 1.7917,
+      "bytes": 1043717,
+      "interaction_status": "completed",
+      "usage": {
+        "initial_input_tokens": 32,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 32
+          }
+        ],
+        "output_tokens_by_modality": [
+          {
+            "modality": "image",
+            "tokens": 1120
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_input_tokens": 32,
+        "total_output_tokens": 1244,
+        "total_thought_tokens": 192,
+        "total_tokens": 1468,
+        "total_tool_use_tokens": 0
+      },
+      "list_price_usd": 0.134,
+      "warnings": [],
+      "estimated_cost_usd": 0.13826
+    },
+    {
+      "model": "gemini-3-pro-image",
+      "prompt_name": "circulation_03",
+      "prompt": "A scientifically accurate 3D medical visualization showing the complete blood circulation pathway through the heart and lungs. Blue represents deoxygenated blood and red represents oxygenated blood. Show correct blood-flow directions and vessel connections.",
+      "settings": {
+        "type": "image",
+        "aspect_ratio": "16:9",
+        "image_size": "1K"
+      },
+      "started": "2026-12-02T11:06:56",
+      "status": "ok",
+      "latency_seconds": 23.64,
+      "file": "model_comparison/gemini_3_pro_image/circulation_03.jpg",
+      "format": "jpg",
+      "width": 1376,
+      "height": 768,
+      "aspect": 1.7917,
+      "bytes": 636973,
+      "interaction_status": "completed",
+      "usage": {
+        "initial_input_tokens": 44,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 44
+          }
+        ],
+        "output_tokens_by_modality": [
+          {
+            "modality": "image",
+            "tokens": 1120
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_input_tokens": 44,
+        "total_output_tokens": 1302,
+        "total_thought_tokens": 263,
+        "total_tokens": 1609,
+        "total_tool_use_tokens": 0
+      },
+      "list_price_usd": 0.134,
+      "warnings": [],
+      "estimated_cost_usd": 0.13983
+    },
+    {
+      "model": "gemini-3-pro-image",
+      "prompt_name": "valves_04",
+      "prompt": "A detailed medical illustration showing the heart valves and how they maintain one-way blood flow between the chambers and major vessels.",
+      "settings": {
+        "type": "image",
+        "aspect_ratio": "16:9",
+        "image_size": "1K"
+      },
+      "started": "2026-12-02T11:07:20",
+      "status": "ok",
+      "latency_seconds": 18.6,
+      "file": "model_comparison/gemini_3_pro_image/valves_04.jpg",
+      "format": "jpg",
+      "width": 1376,
+      "height": 768,
+      "aspect": 1.7917,
+      "bytes": 1115349,
+      "interaction_status": "completed",
+      "usage": {
+        "initial_input_tokens": 25,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 25
+          }
+        ],
+        "output_tokens_by_modality": [
+          {
+            "modality": "image",
+            "tokens": 1120
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_input_tokens": 25,
+        "total_output_tokens": 1298,
+        "total_thought_tokens": 47,
+        "total_tokens": 1370,
+        "total_tool_use_tokens": 0
+      },
+      "list_price_usd": 0.134,
+      "warnings": [],
+      "estimated_cost_usd": 0.13715
+    },
+    {
+      "model": "gemini-3-pro-image",
+      "prompt_name": "contraction_05",
+      "prompt": "A cinematic but scientifically accurate 3D anatomical visualization showing the heart during contraction, with blood being pumped from the ventricles into the pulmonary artery and aorta.",
+      "settings": {
+        "type": "image",
+        "aspect_ratio": "16:9",
+        "image_size": "1K"
+      },
+      "started": "2026-12-02T11:07:38",
+      "status": "ok",
+      "latency_seconds": 22.3,
+      "file": "model_comparison/gemini_3_pro_image/contraction_05.jpg",
+      "format": "jpg",
+      "width": 1376,
+      "height": 768,
+      "aspect": 1.7917,
+      "bytes": 653654,
+      "interaction_status": "completed",
+      "usage": {
+        "initial_input_tokens": 32,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 32
+          }
+        ],
+        "output_tokens_by_modality": [
+          {
+            "modality": "image",
+            "tokens": 1120
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_input_tokens": 32,
+        "total_output_tokens": 1252,
+        "total_thought_tokens": 205,
+        "total_tokens": 1489,
+        "total_tool_use_tokens": 0
+      },
+      "list_price_usd": 0.134,
+      "warnings": [],
+      "estimated_cost_usd": 0.13851
+    }
+  ]
+}

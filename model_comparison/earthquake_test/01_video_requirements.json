@@ -1,0 +1,24 @@
+{
+  "topic": "How Earthquakes Happen",
+  "main_objective": "Understand the geological mechanisms behind earthquakes, including plate tectonics, stress buildup along faults, seismic wave propagation, and ground impacts.",
+  "category": "Science",
+  "key_points": [
+    "Earth's internal structure: crust, mantle, outer core, and inner core",
+    "Tectonic plates and their movement across the globe",
+    "Plate interactions and stress accumulation along locked fault boundaries",
+    "Sudden fault rupture and release of stored elastic energy",
+    "Distinction between earthquake focus (hypocenter) and epicenter",
+    "Propagation of seismic body waves (P-waves, S-waves) and surface waves",
+    "Detection with seismographs and impacts on landscapes and structures"
+  ],
+  "narration_language": "Hindi",
+  "duration_minutes": 6,
+  "target_audience": "General audience",
+  "depth_level": "intermediate",
+  "orientation": "landscape",
+  "visual_style": "Realistic 3D scientific geological illustration",
+  "tone": "Engaging and educational",
+  "examples_required": true,
+  "research_required": true,
+  "special_instructions": "Maintain scientifically accurate wave propagation and plate movement. Avoid unrealistic underground explosions or incorrect geological structures, and avoid text, labels, watermarks, and UI elements inside generated imagery."
+}

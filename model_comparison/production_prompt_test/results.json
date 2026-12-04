@@ -1,0 +1,87 @@
+{
+  "shot_id": "SHOT_004",
+  "storyboard": "tests/output/storyboards_gemini.json :: Test 2 - Human heart (5 min)",
+  "style_guide": "tests/fixtures/style_guides.json :: heart",
+  "prompt_file": "prompt.txt",
+  "prompt_path": "legacy (shot has no Phase 1 key_concept)",
+  "images": [
+    {
+      "model": "gemini-3.1-flash-lite-image",
+      "request_settings": {
+        "type": "image",
+        "aspect_ratio": "16:9",
+        "image_size": "1K"
+      },
+      "started": "2026-12-02T11:15:51",
+      "status": "ok",
+      "latency_seconds": 7.31,
+      "file": "SHOT_004_flash_lite.jpg",
+      "format": "jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 495186,
+      "usage": {
+        "initial_input_tokens": 544,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 544
+          }
+        ],
+        "output_tokens_by_modality": [
+          {
+            "modality": "image",
+            "tokens": 1120
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_input_tokens": 544,
+        "total_output_tokens": 1540,
+        "total_thought_tokens": 0,
+        "total_tokens": 2084,
+        "total_tool_use_tokens": 0
+      },
+      "cost_usd": 0.03437,
+      "pipeline7_image_problems": []
+    },
+    {
+      "model": "gemini-3.1-flash-image",
+      "request_settings": {
+        "type": "image",
+        "aspect_ratio": "16:9",
+        "image_size": "1K"
+      },
+      "started": "2026-12-02T11:15:59",
+      "status": "ok",
+      "latency_seconds": 11.49,
+      "file": "SHOT_004_flash.jpg",
+      "format": "jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 527708,
+      "usage": {
+        "initial_input_tokens": 544,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 544
+          }
+        ],
+        "output_tokens_by_modality": [
+          {
+            "modality": "image",
+            "tokens": 1120
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_input_tokens": 544,
+        "total_output_tokens": 1502,
+        "total_thought_tokens": 0,
+        "total_tokens": 2046,
+        "total_tool_use_tokens": 0
+      },
+      "cost_usd": 0.06862,
+      "pipeline7_image_problems": []
+    }
+  ]
+}

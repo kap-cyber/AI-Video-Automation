@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Video Generator Workflow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500&display=swap">
+<style>
+/* Layout: a node-editor canvas (pan / zoom) holding the whole V1 graph in two rows —
+   row 1 the LLM content pipeline, row 2 the shot fork, parallel media branches, merges and output.
+   Toolbar on top, inspector on the right, legend + roadmap as floating panels. */
+:root {
+  --canvas: #EEF1F4; --dot: rgba(30, 41, 59, 0.16); --surface: #FFFFFF; --sunken: #F1F4F7; --chrome: #FFFFFF;
+  --ink: #111C27; --ink-2: #445361; --ink-3: #6E7C89; --line: #D3DAE1; --frame: rgba(17, 28, 39, 0.035); --frame-line: rgba(17, 28, 39, 0.14);
+
+  --done: #1C7C50; --done-bg: #DFF2E8;
+  --now: #C2620A; --now-bg: #FDEBD6; --now-glow: rgba(194, 98, 10, 0.28);
+  --next: #7A8794; --next-bg: #EDF0F3;
+
+  --t-input: #475569; --t-llm: #5847C7; --t-data: #2F5DA8; --t-media: #B23C86; --t-local: #7A5A1E; --t-audio: #0F7F90; --t-merge: #334155; --t-out: #111C27;
+
+  --edge-live: #1C7C50; --edge-now: #C2620A; --edge-next: #94A1AE;
+  --warn: #A23A2A; --warn-bg: #FBE6E1; --note-bg: #FFF7D6; --note-ink: #5E4A0A;
+
+  --f-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --f-hindi: "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --canvas: #0C1218; --dot: rgba(203, 213, 225, 0.11); --surface: #151F29; --sunken: #1B2733; --chrome: #111922;
+    --ink: #E5ECF2; --ink-2: #AEBBC7; --ink-3: #82909C; --line: #2A3946; --frame: rgba(229, 236, 242, 0.03); --frame-line: rgba(229, 236, 242, 0.12);
+    --done: #4CC48C; --done-bg: #14332A; --now: #F5A24B; --now-bg: #3A2610; --now-glow: rgba(245, 162, 75, 0.3); --next: #8896A3; --next-bg: #1D2833;
+    --t-input: #A8B4C2; --t-llm: #A397F5; --t-data: #7FA6EA; --t-media: #E585C1; --t-local: #D6B373; --t-audio: #5CC9D6; --t-merge: #C2CDD8; --t-out: #E5ECF2;
+    --edge-live: #4CC48C; --edge-now: #F5A24B; --edge-next: #5C6B78;
+    --warn: #F08A78; --warn-bg: #3A1D18; --note-bg: #3A3315; --note-ink: #F1DE9A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --canvas: #0C1218; --dot: rgba(203, 213, 225, 0.11); --surface: #151F29; --sunken: #1B2733; --chrome: #111922;
+  --ink: #E5ECF2; --ink-2: #AEBBC7; --ink-3: #82909C; --line: #2A3946; --frame: rgba(229, 236, 242, 0.03); --frame-line: rgba(229, 236, 242, 0.12);
+  --done: #4CC48C; --done-bg: #14332A; --now: #F5A24B; --now-bg: #3A2610; --now-glow: rgba(245, 162, 75, 0.3); --next: #8896A3; --next-bg: #1D2833;
+  --t-input: #A8B4C2; --t-llm: #A397F5; --t-data: #7FA6EA; --t-media: #E585C1; --t-local: #D6B373; --t-audio: #5CC9D6; --t-merge: #C2CDD8; --t-out: #E5ECF2;
+  --edge-live: #4CC48C; --edge-now: #F5A24B; --edge-next: #5C6B78;
+  --warn: #F08A78; --warn-bg: #3A1D18; --note-bg: #3A3315; --note-ink: #F1DE9A;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--canvas); color: var(--ink); font-family: var(--f-body); font-size: 14px; line-height: 1.45; overflow: hidden; }
+button { font: inherit; color: inherit; }
+.app { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); }
+.app > * { min-width: 0; }
+
+/* ---------- Toolbar ---------- */
+.toolbar {
+  display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap;
+  background: var(--chrome); border-bottom: 1px solid var(--line);
+  padding-block: 8px;
+  padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px));
+  position: relative; z-index: 20;
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand .logo { width: 30px; height: 30px; border-radius: 7px; background: var(--ink); color: var(--chrome); display: grid; place-items: center; flex: none; }
+.brand .logo svg { width: 18px; height: 18px; }
+.brand h1 { font-family: var(--f-display); font-size: 1.02rem; font-weight: 800; margin: 0; line-height: 1.1; white-space: nowrap; }
+.brand .sub { font-family: var(--f-mono); font-size: 0.68rem; color: var(--ink-3); white-space: nowrap; }
+.views { min-width: 0; flex: 0 1 auto; display: flex; gap: 2px; padding: 3px; border-radius: 9px; background: var(--sunken); border: 1px solid var(--line); overflow-x: auto; max-width: 100%; }
+.views button { border: 0; background: transparent; padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 0.82rem; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+.views button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.12); }
+.spacer { flex: 1; }
+.tools { display: flex; align-items: center; gap: 4px; }
+.tbtn { border: 1px solid var(--line); background: var(--surface); height: 30px; min-width: 30px; padding: 0 9px; border-radius: 7px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.8rem; }
+.tbtn:hover { border-color: var(--ink-3); }
+.tbtn[aria-pressed="true"] { background: var(--ink); color: var(--chrome); border-color: var(--ink); }
+.zoomval { font-family: var(--f-mono); font-size: 0.74rem; color: var(--ink-3); width: 44px; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* ---------- Stage (canvas + inspector) ---------- */
+.stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; min-height: 0; }
+.viewport {
+  position: relative; overflow: hidden; cursor: grab; touch-action: none; min-width: 0;
+  background-color: var(--canvas);
+  background-image: radial-gradient(var(--dot) 1.1px, transparent 1.3px);
+  background-size: 22px 22px;
+}
+.viewport.dragging { cursor: grabbing; }
+#world { position: absolute; left: 0; top: 0; transform-origin: 0 0; width: 3600px; height: 2200px; }
+#world.anim { transition: transform 0.45s cubic-bezier(.2,.7,.2,1); }
+@media (prefers-reduced-motion: reduce) { #world.anim { transition: none; } }
+#edges { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+
+/* frames */
+.frame { position: absolute; border: 1.5px dashed var(--frame-line); border-radius: 16px; background: var(--frame); pointer-events: none; }
+.frame .fl { position: absolute; left: 14px; top: -13px; background: var(--canvas); padding: 2px 10px; border-radius: 6px; font-family: var(--f-mono); font-size: 12px; font-weight: 500; color: var(--ink-2); letter-spacing: 0.04em; text-transform: uppercase; border: 1px solid var(--frame-line); white-space: nowrap; }
+.frame.dim { opacity: 0.35; }
+
+/* ---------- Nodes ---------- */
+.node {
+  position: absolute; background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06), 0 6px 18px -10px rgba(0,0,0,0.25);
+  cursor: pointer; user-select: none; transition: opacity 0.25s, box-shadow 0.2s;
+  --tc: var(--t-llm);
+}
+.node:focus-visible { outline: 3px solid var(--t-llm); outline-offset: 3px; }
+.node.s-done { border-color: var(--done); }
+.node.s-now { border: 2.5px solid var(--now); box-shadow: 0 0 0 6px var(--now-glow), 0 10px 26px -12px rgba(0,0,0,0.35); }
+.node.s-next { border-style: dashed; border-color: var(--next); background: color-mix(in srgb, var(--surface) 82%, var(--next-bg)); }
+.node.s-next .nb, .node.s-next .row { color: var(--ink-2); }
+.node.sel { outline: 3px solid var(--ink); outline-offset: 3px; }
+.node.dim { opacity: 0.22; }
+@media (prefers-reduced-motion: no-preference) {
+  .node.s-now { animation: pulse 2.4s ease-in-out infinite; }
+}
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 5px var(--now-glow), 0 10px 26px -12px rgba(0,0,0,0.35); } 50% { box-shadow: 0 0 0 11px transparent, 0 10px 26px -12px rgba(0,0,0,0.35); } }
+
+.t-input { --tc: var(--t-input); } .t-llm { --tc: var(--t-llm); } .t-data { --tc: var(--t-data); } .t-media { --tc: var(--t-media); }
+.t-local { --tc: var(--t-local); } .t-audio { --tc: var(--t-audio); } .t-merge { --tc: var(--t-merge); } .t-out { --tc: var(--t-out); }
+
+.nh { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 9px; align-items: center; padding: 10px 11px 8px; }
+.ic { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; color: var(--tc); background: color-mix(in srgb, var(--tc) 13%, transparent); }
+.ic svg { width: 18px; height: 18px; }
+.nt { font-family: var(--f-display); font-weight: 700; font-size: 14.5px; line-height: 1.15; }
+.ntype { font-family: var(--f-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tc); margin-top: 2px; }
+.sdot { width: 10px; height: 10px; border-radius: 50%; background: var(--next); }
+.s-done .sdot { background: var(--done); box-shadow: 0 0 0 3px var(--done-bg); }
+.s-now .sdot { background: var(--now); box-shadow: 0 0 0 3px var(--now-bg); }
+.nb { padding: 0 12px 8px; font-size: 12.5px; color: var(--ink-2); display: grid; gap: 7px; }
+.io { border-top: 1px solid var(--line); padding: 5px 0; display: grid; }
+.row { position: relative; display: flex; align-items: center; gap: 6px; padding: 3px 12px; font-family: var(--f-mono); font-size: 11.5px; color: var(--ink); min-height: 22px; }
+.row.out { justify-content: flex-end; text-align: right; }
+.row .dir { font-size: 9.5px; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.05em; }
+.port { position: absolute; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: var(--surface); border: 2px solid var(--tc); z-index: 2; }
+.row.in .port { left: -7px; }
+.row.out .port { right: -7px; background: var(--tc); }
+.nf { border-top: 1px solid var(--line); padding: 7px 10px 9px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.badge { font-family: var(--f-mono); font-size: 9.5px; padding: 2px 6px; border-radius: 4px; background: var(--sunken); color: var(--ink-2); border: 1px solid var(--line); white-space: nowrap; }
+.badge.ext { color: var(--t-media); border-color: color-mix(in srgb, var(--t-media) 45%, transparent); }
+.badge.loc { color: var(--t-local); border-color: color-mix(in srgb, var(--t-local) 45%, transparent); }
+.stb { margin-left: auto; font-family: var(--f-mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 7px; border-radius: 999px; font-weight: 500; white-space: nowrap; }
+.s-done .stb { color: var(--done); background: var(--done-bg); }
+.s-now .stb { color: var(--chrome); background: var(--now); }
+.s-next .stb { color: var(--next); background: var(--next-bg); }
+.now-ribbon { position: absolute; top: -13px; right: 12px; background: var(--now); color: var(--chrome); font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; font-weight: 500; }
+
+/* data artifact nodes look like documents */
+.node.t-data { border-radius: 4px 14px 4px 4px; }
+.node.t-data .nh { padding-bottom: 6px; }
+.kv { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 8px; font-family: var(--f-mono); font-size: 10.5px; }
+.kv span:nth-child(odd) { color: var(--ink-3); }
+.kv span:nth-child(even) { color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini { display: flex; flex-wrap: wrap; gap: 4px; }
+.mini span { font-family: var(--f-mono); font-size: 10px; padding: 1px 6px; border-radius: 4px; background: var(--sunken); border: 1px solid var(--line); color: var(--ink-2); }
+.scene { display: grid; gap: 1px; padding: 5px 7px; border-radius: 6px; background: var(--sunken); border: 1px solid var(--line); }
+.scene b { font-family: var(--f-mono); font-size: 10px; color: var(--t-data); font-weight: 500; }
+.scene .hi { font-family: var(--f-hindi); font-size: 11px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scene .km { font-size: 10px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prompt-q { font-family: var(--f-mono); font-size: 11.5px; color: var(--ink); background: var(--sunken); border-radius: 6px; padding: 7px 8px; border: 1px solid var(--line); }
+.hi-t { font-family: var(--f-hindi); }
+.warnline { font-size: 11px; color: var(--warn); background: var(--warn-bg); border-radius: 5px; padding: 4px 7px; }
+
+.thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.img { aspect-ratio: 16 / 9; border-radius: 4px; position: relative; overflow: hidden; background: #070B1A; }
+.img::after { content: attr(data-l); position: absolute; left: 3px; bottom: 2px; font-family: var(--f-mono); font-size: 7.5px; color: #E8EEF8; background: rgba(7, 11, 26, 0.65); padding: 0 3px; border-radius: 2px; }
+.i1 { background: radial-gradient(circle at 50% 52%, #fff7d6 0 8%, #ffcf6b 13%, #ff8a1f 22%, rgba(255,110,20,.25) 34%, transparent 50%), radial-gradient(1px 1px at 20% 30%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 80% 70%, #fff 50%, transparent 51%), #070B1A; }
+.i2 { background: radial-gradient(circle at 50% 52%, #fff 0 3%, #ffb347 6%, rgba(255,120,30,.5) 12%, rgba(120,60,200,.3) 24%, transparent 42%), radial-gradient(1px 1px at 15% 70%, #fff 50%, transparent 51%), #070B1A; }
+.i3 { background: radial-gradient(circle at 50% 52%, #000 0 12%, transparent 12.5%), radial-gradient(ellipse 42% 10% at 50% 54%, transparent 30%, #ff9a2e 48%, #ffd28a 54%, rgba(255,120,20,.4) 64%, transparent 72%), radial-gradient(circle at 50% 52%, transparent 11%, rgba(0,174,239,.55) 14%, transparent 19%), radial-gradient(1px 1px at 85% 25%, #fff 50%, transparent 51%), #070B1A; }
+.i4 { background: radial-gradient(circle at 50% 50%, #000 0 22%, rgba(120,200,255,.9) 23.5%, transparent 27%), radial-gradient(circle at 50% 50%, rgba(91,75,196,.35) 0 40%, transparent 60%), #070B1A; }
+.still2clip { display: grid; grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1fr); gap: 4px; align-items: center; }
+.still2clip .arr { text-align: center; color: var(--ink-3); font-family: var(--f-mono); }
+.clip { overflow: hidden; border-radius: 4px; position: relative; aspect-ratio: 16 / 9; }
+.clip .img { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; }
+@media (prefers-reduced-motion: no-preference) { .clip .img { animation: kb 4s ease-in-out infinite alternate; } }
+@keyframes kb { from { transform: scale(1); } to { transform: scale(1.35) translate(-4%, 2%); } }
+.durs { display: grid; gap: 3px; font-family: var(--f-mono); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.durs div { display: grid; grid-template-columns: 62px minmax(0, 1fr) 40px; gap: 6px; align-items: center; }
+.durs i { height: 7px; border-radius: 3px; background: var(--t-audio); opacity: 0.75; display: block; }
+.wave { display: flex; gap: 2px; align-items: center; height: 22px; }
+.wave i { flex: 1; background: var(--t-media); border-radius: 2px; opacity: 0.7; }
+.tracks { display: grid; gap: 3px; }
+.tracks div { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 6px; align-items: center; font-family: var(--f-mono); font-size: 9.5px; color: var(--ink-3); }
+.tracks b { height: 9px; border-radius: 3px; display: block; position: relative; background: var(--sunken); border: 1px solid var(--line); overflow: hidden; }
+.tracks b i { position: absolute; top: 1px; bottom: 1px; border-radius: 2px; }
+
+.node.t-merge { border-radius: 999px; text-align: center; }
+.node.t-merge .nh { grid-template-columns: 1fr; justify-items: center; padding: 10px 14px 4px; }
+.node.t-merge .io { border-top: 0; }
+
+.node.t-out { border-width: 2.5px; }
+.node.t-out .player { border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+.player .ctrl { display: flex; align-items: center; gap: 7px; padding: 5px 8px; background: var(--sunken); font-family: var(--f-mono); font-size: 10px; color: var(--ink-2); }
+.player .tl { flex: 1; height: 3px; border-radius: 2px; background: var(--line); position: relative; }
+.player .tl::before { content: ""; position: absolute; inset: 0 40% 0 0; background: var(--ink); border-radius: 2px; }
+
+/* annotation stickies */
+.sticky { position: absolute; background: var(--note-bg); color: var(--note-ink); border-radius: 6px; padding: 9px 12px; font-size: 12.5px; box-shadow: 0 4px 14px -8px rgba(0,0,0,0.35); pointer-events: none; transition: opacity 0.25s; }
+.sticky b { font-weight: 600; }
+.sticky.warn { background: var(--warn-bg); color: var(--warn); border: 1px solid currentColor; }
+.sticky.concept { background: var(--surface); color: var(--ink); border: 2px solid var(--now); font-family: var(--f-display); font-weight: 700; font-size: 15px; display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; padding: 10px 14px; }
+.sticky.concept .op { color: var(--now); font-family: var(--f-mono); font-weight: 500; }
+.sticky.concept small { width: 100%; font-family: var(--f-mono); font-size: 10px; font-weight: 400; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; }
+.sticky.dim { opacity: 0.25; }
+
+/* ---------- Edges ---------- */
+.e { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: opacity 0.25s, stroke-width 0.2s; }
+.e.live { stroke: var(--edge-live); stroke-dasharray: 7 6; }
+.e.now { stroke: var(--edge-now); stroke-width: 2.6; }
+.e.next { stroke: var(--edge-next); stroke-dasharray: 6 6; }
+.e.est { stroke: var(--edge-next); stroke-dasharray: 1.5 5; stroke-width: 2.4; }
+.e.tether { stroke: var(--warn); stroke-dasharray: 2 4; stroke-width: 1.6; }
+@media (prefers-reduced-motion: no-preference) {
+  .e.live { animation: flow 1.1s linear infinite; }
+  .e.now { stroke-dasharray: 10 6; animation: flow 0.9s linear infinite; }
+}
+@keyframes flow { to { stroke-dashoffset: -26; } }
+.e.dim, .elbl.dim { opacity: 0.12; }
+.e.hot { stroke-width: 3.6; }
+.elbl rect { fill: var(--surface); stroke: var(--line); }
+.elbl text { font-family: var(--f-mono); font-size: 11px; fill: var(--ink); }
+.elbl.next text { fill: var(--ink-3); }
+.elbl.now rect { stroke: var(--now); }
+.elbl.now text { fill: var(--now); }
+.elbl.live rect { stroke: color-mix(in srgb, var(--edge-live) 55%, transparent); }
+
+/* ---------- Floating panels ---------- */
+.float { position: absolute; z-index: 10; background: var(--chrome); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px -14px rgba(0,0,0,0.4); }
+.legend { left: max(12px, env(safe-area-inset-left, 0px)); right: 12px; bottom: 12px; max-height: 45%; overflow: auto; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 12px; align-items: flex-start; }
+.lsec { display: grid; gap: 6px; min-width: 0; }
+.legend .lgrid { grid-template-columns: repeat(4, auto); gap: 4px 12px; }
+.legend .lsec.st .lgrid, .legend .lsec.cn .lgrid { grid-template-columns: repeat(2, auto); }
+.legend .runtime { max-width: 300px; }
+.legend h3, .inspector h3, .roadmap h3 { margin: 0; font-family: var(--f-mono); font-size: 10.5px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); }
+.lgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 10px; }
+.li { display: flex; align-items: center; gap: 7px; color: var(--ink-2); min-width: 0; }
+.li .ic { width: 20px; height: 20px; border-radius: 5px; flex: none; }
+.li .ic svg { width: 13px; height: 13px; }
+.sw { width: 22px; height: 14px; border-radius: 4px; flex: none; background: var(--surface); }
+.sw.done { border: 2px solid var(--done); }
+.sw.now { border: 2.5px solid var(--now); box-shadow: 0 0 0 3px var(--now-glow); }
+.sw.next { border: 2px dashed var(--next); }
+.ln { width: 26px; height: 0; flex: none; border-top: 2.5px dashed var(--edge-live); }
+.ln.now { border-top: 2.5px solid var(--edge-now); }
+.ln.next { border-top: 2.5px dashed var(--edge-next); }
+.ln.est { border-top: 2.5px dotted var(--edge-next); }
+.runtime { display: flex; flex-wrap: wrap; gap: 4px; }
+.runtime span { font-family: var(--f-mono); font-size: 10px; padding: 2px 6px; border-radius: 4px; border: 1px solid var(--line); color: var(--ink-2); }
+.runtime span.no { text-decoration: line-through; text-decoration-color: var(--warn); color: var(--ink-3); }
+
+.inspector {
+  width: 360px; border-left: 1px solid var(--line); background: var(--chrome); overflow-y: auto; min-height: 0;
+  padding: 16px 16px 24px; padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 14px; align-content: start;
+}
+.inspector[hidden] { display: none !important; }
+.ins-head { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 10px; align-items: start; }
+.ins-head .ic { width: 38px; height: 38px; border-radius: 10px; }
+.ins-head .ic svg { width: 22px; height: 22px; }
+.ins-head h2 { margin: 0; font-family: var(--f-display); font-size: 1.2rem; font-weight: 800; line-height: 1.15; }
+.ins-head .ntype { font-size: 10.5px; }
+.xbtn { border: 1px solid var(--line); background: var(--surface); width: 30px; height: 30px; border-radius: 7px; cursor: pointer; }
+.pills { display: flex; flex-wrap: wrap; gap: 5px; }
+.pill { font-family: var(--f-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; }
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.pill.done { color: var(--done); background: var(--done-bg); }
+.pill.now { color: var(--now); background: var(--now-bg); border: 1px solid var(--now); }
+.pill.next { color: var(--next); background: var(--next-bg); }
+.ins-desc { color: var(--ink-2); font-size: 13.5px; }
+.ins-sec { display: grid; gap: 6px; }
+.ins-sec ul { margin: 0; padding-left: 17px; display: grid; gap: 3px; font-size: 13px; color: var(--ink-2); }
+.iolist { display: grid; gap: 4px; }
+.iolist button { display: flex; align-items: center; gap: 8px; text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 7px; padding: 6px 9px; cursor: pointer; font-family: var(--f-mono); font-size: 12px; color: var(--ink); }
+.iolist button:hover { border-color: var(--ink-3); }
+.iolist button .from { margin-left: auto; color: var(--ink-3); font-size: 10.5px; font-family: var(--f-body); }
+.iolist .d { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.techs { display: flex; flex-wrap: wrap; gap: 5px; }
+.techs span { font-family: var(--f-mono); font-size: 11px; padding: 3px 8px; border-radius: 5px; background: var(--sunken); border: 1px solid var(--line); color: var(--ink-2); }
+.ins-note { font-size: 12.5px; border-radius: 7px; padding: 8px 10px; background: var(--warn-bg); color: var(--warn); border: 1px solid currentColor; }
+.ins-note.info { background: var(--sunken); color: var(--ink-2); border-color: var(--line); }
+.files { font-family: var(--f-mono); font-size: 11px; color: var(--ink-3); display: grid; gap: 2px; }
+
+.roadmap { left: 50%; transform: translateX(-50%); bottom: 12px; width: min(1060px, calc(100% - 24px)); padding: 12px 14px 14px; display: grid; gap: 10px; }
+.roadmap[hidden] { display: none; }
+.rm-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.phases { display: grid; grid-template-columns: repeat(8, minmax(118px, 1fr)); gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+.phase { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 9px; padding: 8px 10px; cursor: pointer; display: grid; gap: 3px; align-content: start; min-width: 0; }
+.phase:hover { border-color: var(--ink-3); }
+.phase[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 1px; }
+.phase .pn { font-family: var(--f-mono); font-size: 10px; color: var(--ink-3); display: flex; justify-content: space-between; gap: 6px; }
+.phase .pt { font-family: var(--f-display); font-weight: 700; font-size: 12.5px; line-height: 1.2; }
+.phase .pd { font-size: 11px; color: var(--ink-2); }
+.phase.p-done { border-top: 3px solid var(--done); }
+.phase.p-now { border-top: 3px solid var(--now); background: color-mix(in srgb, var(--surface) 80%, var(--now-bg)); }
+.phase.p-next { border-top: 3px dashed var(--next); }
+.hint { position: absolute; right: 12px; bottom: 12px; z-index: 9; font-size: 11.5px; color: var(--ink-3); background: var(--chrome); border: 1px solid var(--line); border-radius: 8px; padding: 5px 9px; }
+
+@media (max-width: 900px) {
+  .inspector { position: absolute; right: 0; left: 0; bottom: 0; top: auto; width: auto; max-height: 55%; border-left: 0; border-top: 1px solid var(--line); z-index: 15; box-shadow: 0 -10px 30px -12px rgba(0,0,0,0.4); padding-left: max(16px, env(safe-area-inset-left, 0px)); }
+  .stage { grid-template-columns: minmax(0, 1fr); }
+  .legend { width: 260px; }
+  .hint { display: none; }
+  .brand .sub { display: none; }
+}
+@media (max-width: 560px) {
+  .legend .lgrid { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-llm" viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4.7-1.4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="currentColor"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v4h4M9 12h6M9 15.5h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-json" viewBox="0 0 24 24"><path d="M8 4c-2 0-2.5 1-2.5 3v2c0 1.2-.6 2-1.8 2.9 1.2.9 1.8 1.7 1.8 2.9V17c0 2 .5 3 2.5 3M16 4c2 0 2.5 1 2.5 3v2c0 1.2.6 2 1.8 2.9-1.2.9-1.8 1.7-1.8 2.9V17c0 2-.5 3-2.5 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-frames" viewBox="0 0 24 24"><rect x="3" y="5" width="8" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="5" width="8" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13" width="8" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="8" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-shot" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 9.5h17M7 5.5l2 4M12 5.5l2 4M17 5.5l2 4" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24"><path d="M4 20L15 9M13 7l4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M18 3v3M16.5 4.5h3M20 9v2M19 10h2M10 3v2M9 4h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="9.5" r="1.8" fill="currentColor"/><path d="M4 17l5-4.5 3.5 3 3-2.5 4.5 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6h14M5 10h14M5 14h9M5 18h6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 11a6 6 0 0 0 12 0M12 17v3.5M9 20.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 13.5V9.5M10 3h4M18 7l1.5-1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24"><path d="M4 7h10M4 17h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 7c3 0 3 5 6 5M14 17c3 0 3-5 6-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-motion" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="8" y="8.5" width="8" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/><path d="M5.5 7l2.5 2M18.5 7L16 9M5.5 17l2.5-2M18.5 17L16 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><rect x="3.5" y="6" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 10.5l5-3v9l-5-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trans" viewBox="0 0 24 24"><rect x="3" y="6" width="9" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="12" y="6" width="9" height="12" rx="1.5" fill="currentColor" opacity="0.35"/><path d="M12 6v12" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17.5V5.5l10-2v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.5" cy="15.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-sfx" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-mix" viewBox="0 0 24 24"><path d="M6 4v16M12 4v16M18 4v16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="4" y="13" width="4" height="3" rx="1" fill="currentColor"/><rect x="10" y="7" width="4" height="3" rx="1" fill="currentColor"/><rect x="16" y="11" width="4" height="3" rx="1" fill="currentColor"/></symbol>
+    <symbol id="i-merge" viewBox="0 0 24 24"><path d="M5 5c0 6 7 5 7 11v4M19 5c0 6-7 5-7 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M9 18l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 4v16M16.5 4v16M3.5 8h4M3.5 12h4M3.5 16h4M16.5 8h4M16.5 12h4M16.5 16h4" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-graph" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5" fill="currentColor"/><circle cx="19" cy="6" r="2.5" fill="currentColor"/><circle cx="19" cy="18" r="2.5" fill="currentColor"/><path d="M7.5 12c5 0 5-6 9-6M7.5 12c5 0 5 6 9 6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <header class="toolbar">
+    <div class="brand">
+      <span class="logo"><svg><use href="#i-graph"/></svg></span>
+      <div><h1>Video Generator Workflow</h1><div class="sub">V1 · prompt → Hindi educational MP4</div></div>
+    </div>
+    <nav class="views" aria-label="Workflow views">
+      <button type="button" data-view="all" aria-pressed="true">Complete workflow</button>
+      <button type="button" data-view="ai" aria-pressed="false">AI pipeline</button>
+      <button type="button" data-view="media" aria-pressed="false">Media generation</button>
+      <button type="button" data-view="prod" aria-pressed="false">Video production</button>
+      <button type="button" data-view="roadmap" aria-pressed="false">Roadmap</button>
+    </nav>
+    <div class="spacer"></div>
+    <div class="tools">
+      <button class="tbtn" type="button" id="zout" aria-label="Zoom out">−</button>
+      <span class="zoomval" id="zval" aria-live="polite">100%</span>
+      <button class="tbtn" type="button" id="zin" aria-label="Zoom in">+</button>
+      <button class="tbtn" type="button" id="fit" aria-label="Fit workflow to screen"><svg width="15" height="15"><use href="#i-fit"/></svg>Fit</button>
+      <button class="tbtn" type="button" id="lgbtn" aria-pressed="true">Legend</button>
+    </div>
+  </header>
+
+  <div class="stage">
+    <div class="viewport" id="vp" aria-label="Workflow canvas. Drag to pan, scroll or pinch to zoom, click a node for details.">
+      <div id="world">
+        <svg id="edges" width="3600" height="2200" aria-hidden="true">
+          <defs>
+            <marker id="m-live" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--edge-live)"/></marker>
+            <marker id="m-now" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--edge-now)"/></marker>
+            <marker id="m-next" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--edge-next)"/></marker>
+          </defs>
+          <g id="g-edges"></g>
+          <g id="g-labels"></g>
+        </svg>
+      </div>
+
+      <aside class="float legend" id="legend" aria-label="Legend">
+        <div class="lsec"><h3>Node types</h3><div class="lgrid" id="lg-types"></div></div>
+        <div class="lsec st"><h3>Status</h3>
+          <div class="lgrid">
+            <span class="li"><span class="sw done"></span>Completed</span>
+            <span class="li"><span class="sw now"></span>In development</span>
+            <span class="li"><span class="sw next"></span>Upcoming</span>
+          </div></div>
+        <div class="lsec cn"><h3>Connections</h3>
+          <div class="lgrid">
+            <span class="li"><span class="ln"></span>Built data flow</span>
+            <span class="li"><span class="ln now"></span>Into / out of current</span>
+            <span class="li"><span class="ln next"></span>Planned data flow</span>
+            <span class="li"><span class="ln est"></span>Estimate only</span>
+          </div></div>
+        <div class="lsec"><h3>Runtime</h3>
+          <div class="runtime"><span>Local Python app</span><span>Local filesystem</span><span>.env API keys</span><span class="no">Database</span><span class="no">Redis</span><span class="no">Celery</span><span class="no">Kubernetes</span><span class="no">Cloud rendering</span></div></div>
+      </aside>
+
+      <aside class="float roadmap" id="roadmap" hidden aria-label="Development roadmap">
+        <div class="rm-head"><h3>Development roadmap · click a phase to see its nodes</h3><button class="xbtn" type="button" id="rmclose" aria-label="Close roadmap">✕</button></div>
+        <div class="phases" id="phases"></div>
+      </aside>
+
+      <div class="hint">Drag to pan · scroll to zoom · click a node</div>
+    </div>
+
+    <aside class="inspector" id="inspector" aria-label="Node details" aria-live="polite" hidden></aside>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var TYPES = {
+    input: { label: "Input", icon: "i-user" },
+    llm: { label: "LLM node", icon: "i-llm" },
+    data: { label: "Structured data", icon: "i-json" },
+    media: { label: "External AI service", icon: "i-image" },
+    local: { label: "Local processing", icon: "i-motion" },
+    audio: { label: "Audio processing", icon: "i-mix" },
+    merge: { label: "Merge / join", icon: "i-merge" },
+    out: { label: "Final output", icon: "i-play" }
+  };
+  var LLM_TECH = ["Python", "LangChain", "Groq API", "GPT-OSS 20B", "Pydantic"];
+  var Y1 = 150, Y2 = 830;
+
+  /* ------------------------------------------------------------------ NODES */
+  var N = [
+    /* ---------- Row 1 · AI content pipeline ---------- */
+    { id: "prompt", type: "input", st: "done", x: 30, y: Y1 + 40, w: 230, title: "User Prompt", icon: "i-user", g: "w1",
+      body: '<div class="prompt-q">"Explain how black holes work in Hindi in a one-minute educational video."</div>',
+      outs: [["out", "Prompt"]], tech: ["CLI input()"],
+      desc: "The user writes one prompt containing the topic or video idea. Everything after this point is generated from it.",
+      ops: ["Topic, language, duration and style can all be stated in plain words"], status: "Ready" },
+
+    { id: "n_req", type: "llm", st: "done", x: 320, y: Y1, w: 236, title: "Video Requirements", g: "w1",
+      sub: "Understand intent · extract topic, objectives and video settings",
+      ins: [["in", "Prompt"]], outs: [["out", "VideoRequirements"]], tech: LLM_TECH,
+      files: ["pipelines/video_requirements.py", "prompts/video_requirements_prompt.py", "schemas/video_requirements_schema.py"],
+      desc: "Turns the free-text prompt into a structured VideoRequirements object. Values the user states explicitly always win over defaults.",
+      ops: ["Understand user intent", "Identify the educational topic", "Determine video objectives", "Extract video settings", "Return structured output (json_schema)"] },
+
+    { id: "d_req", type: "data", st: "done", x: 616, y: Y1 + 20, w: 200, title: "VideoRequirements", icon: "i-json", g: "w1",
+      body: '<div class="kv"><span>topic</span><span>Black holes</span><span>language</span><span>Hindi</span><span>duration</span><span>1 min</span><span>audience</span><span>General</span><span>depth</span><span>beginner</span><span>orientation</span><span>landscape</span><span>tone</span><span>educational</span></div><div class="mini"><span>+ key_points</span><span>+ visual_style</span><span>+ 5 more</span></div>',
+      ins: [["in", ""]], outs: [["out", "VideoRequirements"]], tech: ["Pydantic"],
+      desc: "Structured requirements read by every later LLM stage: topic, objective, category, key points, Hindi narration, duration, audience, depth, orientation, visual style, tone, examples, research flag and special instructions.",
+      ops: ["14 fields", "duration_minutes limited to 1–15", "orientation: landscape | portrait"] },
+
+    { id: "n_plan", type: "llm", st: "done", x: 876, y: Y1, w: 236, title: "Research Planning", g: "w1",
+      sub: "Research questions, key areas and facts, scaled to the duration",
+      ins: [["in", "VideoRequirements"]], outs: [["out", "ResearchPlan"]], tech: LLM_TECH,
+      files: ["pipelines/research_planning.py", "prompts/research_planning_prompt.py", "schemas/research_schema.py"],
+      desc: "Plans what the research must cover. The number of questions scales with duration: 3–5 for 1–3 min, 5–7 for 4–7 min, 8–12 for 8–15 min.",
+      ops: ["Identify research questions", "Identify key areas", "Pick important facts to cover", "Plan according to topic and objective"] },
+
+    { id: "d_plan", type: "data", st: "done", x: 1172, y: Y1 + 20, w: 200, title: "ResearchPlan", icon: "i-json", g: "w1",
+      body: '<div class="kv"><span>topic</span><span>Black holes</span><span>objective</span><span>Explain basics</span><span>questions</span><span>3–5</span><span>key_areas</span><span>list</span><span>facts</span><span>list</span><span>duration</span><span>1</span></div>',
+      ins: [["in", ""]], outs: [["out", "ResearchPlan"]], tech: ["Pydantic"],
+      desc: "topic, objective, research_questions, key_areas, important_facts_to_cover, video_duration_minutes." },
+
+    { id: "n_report", type: "llm", st: "done", x: 1432, y: Y1, w: 236, title: "Research Report", g: "w1",
+      sub: "Detailed educational research content: concepts, facts, examples",
+      ins: [["in1", "VideoRequirements"], ["in2", "ResearchPlan"]], outs: [["out", "ResearchReport"]], tech: LLM_TECH,
+      files: ["pipelines/research_report.py", "prompts/research_report_prompt.py"],
+      desc: "Writes the knowledge base for the script: overview, fundamentals, how it works, facts and discoveries, examples, misconceptions and a conclusion. Returns plain text, not a schema.",
+      ops: ["Generate detailed educational content", "Organize facts, explanations, concepts and examples", "Adapt depth to video duration"],
+      notes: [["warn", "V1 research is LLM-generated and requires manual fact-checking."], ["info", "In the current code main.py passes only the ResearchPlan to this stage."]] },
+
+    { id: "d_report", type: "data", st: "done", x: 1728, y: Y1 + 20, w: 200, title: "ResearchReport", icon: "i-doc", g: "w1",
+      body: '<div class="kv"><span>format</span><span>text</span><span>§1</span><span>Overview</span><span>§2</span><span>Concepts</span><span>§3</span><span>How it works</span><span>§4</span><span>Facts</span><span>§5</span><span>Examples</span></div>',
+      ins: [["in", ""]], outs: [["out", "ResearchReport"]], tech: ["text"],
+      desc: "English research text used as the only factual source for the script." },
+
+    { id: "n_script", type: "llm", st: "done", x: 1988, y: Y1, w: 236, title: "Script Generation", g: "w1",
+      sub: "Hindi narration split into intro, main content and conclusion scenes",
+      ins: [["in1", "VideoRequirements"], ["in2", "ResearchReport"]], outs: [["out", "VideoScript"]], tech: LLM_TECH,
+      files: ["pipelines/script_generation.py", "prompts/script_generation_prompt.py", "schemas/script_schema.py"],
+      desc: "Converts the research into conversational Hindi narration at about 120–140 words per minute, organized into scenes.",
+      ops: ["Convert research into narration", "Organize content into scenes", "Introduction → main content → conclusion", "Keep a logical story flow"],
+      notes: [["info", "In the current code only duration_minutes from VideoRequirements reaches this prompt."]] },
+
+    { id: "d_script", type: "data", st: "done", x: 2284, y: Y1 + 20, w: 210, title: "VideoScript", icon: "i-json", g: "w1",
+      body: '<div class="scene"><b>Scene 1 · introduction</b><span class="hi">क्या आपने कभी सोचा है…</span><span class="km">key: what a black hole is</span></div><div class="scene"><b>Scene 2 · main_content</b><span class="hi">जब एक बहुत विशाल तारा…</span><span class="km">key: how they form</span></div><div class="scene"><b>Scene 3 · main_content</b><span class="hi">इवेंट होराइजन…</span><span class="km">key: event horizon</span></div>',
+      ins: [["in", ""]], outs: [["out", "VideoScript"]], tech: ["Pydantic"],
+      desc: "title, language and scenes[]. Each scene has scene_number, scene_title, scene_type, Hindi narration and key_message." },
+
+    { id: "n_style", type: "llm", st: "done", x: 2554, y: Y1, w: 236, title: "Visual Style Guide", g: "w1",
+      sub: "One visual identity for every image in the video",
+      ins: [["in1", "VideoRequirements"], ["in2", "ResearchReport"], ["in3", "VideoScript"]], outs: [["out", "VisualStyleGuide"]], tech: LLM_TECH,
+      files: ["pipelines/visual_style_guide.py", "prompts/visual_style_guide_prompt.py", "schemas/visual_style_guide_schema.py"],
+      desc: "Chooses an art style that suits the topic and defines rules that keep all images consistent, while still letting backgrounds and framing vary by scene.",
+      ops: ["Pick an art style for the topic", "Define palette, lighting, environment, mood, composition", "Write consistency rules", "No storyboard, camera moves or text overlays"],
+      notes: [["info", "Not wired into main.py yet, and this chain has no .with_retry()."]] },
+
+    { id: "d_style", type: "data", st: "done", x: 2850, y: Y1 + 20, w: 200, title: "VisualStyleGuide", icon: "i-json", g: "w1",
+      body: '<div class="mini"><span>art_style</span><span>color_palette</span><span>lighting</span><span>environment</span><span>mood</span><span>composition</span><span>consistency_rules</span></div><div class="mini" style="gap:3px"><span style="background:#070B1A;border-color:#070B1A">&nbsp;&nbsp;</span><span style="background:#1B0033;border-color:#1B0033">&nbsp;&nbsp;</span><span style="background:#FF8C00;border-color:#FF8C00">&nbsp;&nbsp;</span><span style="background:#00AEEF;border-color:#00AEEF">&nbsp;&nbsp;</span><span style="background:#FFFFFF">&nbsp;&nbsp;</span></div>',
+      ins: [["in", ""]], outs: [["out", "VisualStyleGuide"]], tech: ["Pydantic"],
+      desc: "art_style, color_palette, lighting_style, environment_style, visual_mood, composition_guidelines, consistency_rules. The colour swatches are an example." },
+
+    { id: "n_story", type: "llm", st: "now", x: 3110, y: Y1, w: 250, title: "Storyboard Generation", g: "w1",
+      sub: "Splits scenes into shots. Each shot gets exact narration, an image prompt, camera move, transition and duration",
+      ins: [["in1", "VideoRequirements"], ["in2", "VideoScript"], ["in3", "VisualStyleGuide"]], outs: [["out", "Storyboard"]], tech: LLM_TECH,
+      files: ["pipelines/storyboard_generation.py", "prompts/storyboard_prompt.py", "schemas/storyboard_schema.py"],
+      desc: "The active development node. The LLM decides how many shots each scene needs and divides the narration into consecutive segments without rewriting it.",
+      ops: ["Split script scenes into shots", "Assign the exact narration segment", "Write the visual description and English image prompt", "Pick camera movement and transition", "Estimate duration"],
+      notes: [["warn", "Each shot is checked on its own, but nothing checks the storyboard as a whole yet: unique shot IDs, every scene covered, narration fully used, final transition \"none\"."]] },
+
+    /* ---------- Row 2 · Storyboard output ---------- */
+    { id: "d_story", type: "data", st: "now", x: 30, y: Y2 + 220, w: 220, title: "Storyboard", icon: "i-frames", g: "w2",
+      body: '<div class="kv"><span>SHOT_001</span><span>scene 1 · 5.0 s</span><span>SHOT_002</span><span>scene 1 · 6.0 s</span><span>SHOT_003</span><span>scene 2 · 6.0 s</span><span>SHOT_004</span><span>scene 2 · 5.5 s</span><span>…</span><span>one per narration segment</span></div>',
+      ins: [["in", "Storyboard"]], outs: [["shots", "for each shot"]], tech: ["Pydantic"],
+      desc: "Storyboard.shots[]: an ordered list of StoryboardShot objects. Every shot runs through the same branches below." },
+
+    { id: "shot", type: "data", st: "now", x: 320, y: Y2 + 170, w: 270, title: "StoryboardShot", icon: "i-shot", g: "w2", sub0: "SHOT_001 · scene 1",
+      ins: [["in", "shot"]],
+      outs: [["narr", '<span class="hi-t">क्या आपने कभी…</span> · narration_segment'], ["img", "image_prompt"], ["cam", "camera_movement · zoom_in"], ["tr", "transition · crossfade"], ["dur", "estimated_duration · 5.0 s"]],
+      tech: ["Pydantic"],
+      desc: "One shot fans out into the parallel branches. narration_segment becomes one audio clip, image_prompt becomes one image, and camera_movement and transition tell FFmpeg what to do with them.",
+      ops: ["shot_id · ^SHOT_\\d{3}$", "script_scene_number ≥ 1", "narration_segment · exact script text", "visual_description", "image_prompt · English", "camera_movement · 7 options", "transition · cut | fade | crossfade | none", "estimated_duration_seconds > 0"] },
+
+    /* ---------- Branch A · images ---------- */
+    { id: "n_imgp", type: "local", st: "next", x: 690, y: Y2, w: 236, title: "Image Prompt Processing", icon: "i-wand", g: "w3a",
+      sub: "Combine the shot prompt with the style guide, orientation and composition",
+      ins: [["in1", "image_prompt"], ["in2", "VisualStyleGuide"]], outs: [["out", "Styled prompt"]],
+      body: '<div class="mini"><span>orientation · 16:9</span><span>composition</span></div>', tech: ["Python"],
+      desc: "Builds the final prompt for each image so it follows the style guide and fits the landscape frame.",
+      ops: ["Merge image_prompt + VisualStyleGuide", "Apply orientation (from VideoRequirements)", "Apply composition guidelines", "No text inside images"] },
+
+    { id: "n_imggen", type: "media", st: "next", x: 986, y: Y2, w: 236, title: "AI Image Generation", icon: "i-image", g: "w3a",
+      sub: "One generated image for each storyboard shot",
+      ins: [["in", "Styled prompt"]], outs: [["out", "Generated Image"]], tech: ["Image Generation API"], ext: true,
+      desc: "Calls an external image generation API once per shot and saves the result to the local filesystem.",
+      ops: ["Follow the visual style", "Keep visual consistency", "Scene-specific visuals", "Compose for the target orientation"] },
+
+    { id: "d_imgs", type: "data", st: "next", x: 1282, y: Y2 + 10, w: 210, title: "Generated Images", icon: "i-image", g: "w3a",
+      body: '<div class="thumbs"><div class="img i1" data-l="SHOT_001.png"></div><div class="img i2" data-l="SHOT_002.png"></div><div class="img i3" data-l="SHOT_003.png"></div></div><p style="margin:0;font-size:10.5px;color:var(--ink-3)">Placeholder thumbnails</p>',
+      ins: [["in", ""]], outs: [["out", "Image"]], tech: ["Local filesystem"],
+      desc: "SHOT_001.png, SHOT_002.png, SHOT_003.png… one image per shot." },
+
+    /* ---------- Branch B · narration ---------- */
+    { id: "n_nseg", type: "local", st: "next", x: 690, y: Y2 + 560, w: 236, title: "Narration Segment", icon: "i-text", g: "w3b",
+      sub: "StoryboardShot.narration_segment, used exactly as written in the script",
+      ins: [["in", "narration_segment"]], outs: [["out", "Narration text"]],
+      body: '<div class="prompt-q hi-t" style="font-size:12px">क्या आपने कभी सोचा है कि अंतरिक्ष में ऐसी कोई जगह…</div>', tech: ["Python"],
+      desc: "Takes the shot's narration text unchanged and sends it to text-to-speech." },
+
+    { id: "n_tts", type: "media", st: "next", x: 986, y: Y2 + 560, w: 236, title: "Hindi Text-to-Speech", icon: "i-mic", g: "w3b",
+      sub: "Narration text + Hindi language + voice configuration",
+      ins: [["in", "Narration text"]], outs: [["out", "Narration Audio"]],
+      body: '<div class="wave"><i style="height:40%"></i><i style="height:75%"></i><i style="height:55%"></i><i style="height:95%"></i><i style="height:60%"></i><i style="height:35%"></i><i style="height:80%"></i><i style="height:50%"></i><i style="height:70%"></i><i style="height:30%"></i><i style="height:65%"></i><i style="height:45%"></i></div><div class="mini"><span>SHOT_001.wav</span><span>SHOT_002.wav</span><span>SHOT_003.wav</span></div>',
+      tech: ["Text-to-Speech API"], ext: true,
+      desc: "Generates one Hindi audio file per narration segment. The same audio also feeds the audio mixer.",
+      ops: ["Text-to-speech per segment", "Save a separate audio file per shot"] },
+
+    { id: "n_measure", type: "audio", st: "next", x: 1282, y: Y2 + 560, w: 220, title: "Measure Audio Duration", icon: "i-timer", g: "w3b",
+      sub: "Real length of each narration clip",
+      ins: [["in", "Narration Audio"]], outs: [["out", "Actual Audio Duration"]],
+      body: '<div class="durs"><div><span>SHOT_001</span><i style="width:76%"></i><span>4.8 s</span></div><div><span>SHOT_002</span><i style="width:100%"></i><span>6.3 s</span></div><div><span>SHOT_003</span><i style="width:81%"></i><span>5.1 s</span></div></div>',
+      tech: ["Python", "FFmpeg"],
+      desc: "Reads the real duration of each audio file. This number, not the storyboard estimate, sets how long each shot is on screen." },
+
+    /* ---------- Workflow 4 · sync + animation ---------- */
+    { id: "m_sync", type: "merge", st: "next", x: 1600, y: Y2 + 255, w: 240, title: "Shot Synchronization", icon: "i-sync", g: "w4", merge: true,
+      sub: "Image + real duration + camera move → animation instructions",
+      ins: [["img", "Generated Image"], ["dur", "Actual Duration"], ["cam", "Camera Movement"], ["est", "Estimate (ignored)"]], outs: [["out", "Animation instructions"]],
+      body: '<div class="warnline" style="background:var(--sunken);color:var(--ink-2)">The TTS duration sets the clip length. The storyboard estimate is only a guess.</div>',
+      tech: ["Python"],
+      desc: "Merge point of the two parallel branches. Pairs each image with its measured narration duration and its camera movement.",
+      ops: ["Join Branch A (image) and Branch B (audio length)", "Override the LLM estimate with the real audio length", "Attach the camera movement"] },
+
+    { id: "n_anim", type: "local", st: "next", x: 1910, y: Y2 + 255, w: 236, title: "FFmpeg Image Animation", icon: "i-motion", g: "w4",
+      sub: "Ken Burns style motion on a still image",
+      ins: [["in", "Animation instructions"]], outs: [["out", "Animated Shot Clip"]],
+      body: '<div class="mini"><span>zoom_in</span><span>zoom_out</span><span>pan_left</span><span>pan_right</span><span>pan_up</span><span>pan_down</span><span>static</span></div>',
+      tech: ["FFmpeg", "Python"], loc: true,
+      desc: "Animates each still image with FFmpeg for exactly the measured narration duration. V1 doesn't use any AI video generation API.",
+      ops: ["Zoom in / out", "Pan left / right / up / down", "Static", "Duration = measured audio length"] },
+
+    { id: "d_clips", type: "data", st: "next", x: 2206, y: Y2 + 265, w: 210, title: "Animated Clips", icon: "i-clip", g: "w4",
+      body: '<div class="still2clip"><div class="img i3" data-l="still"></div><span class="arr">→</span><div class="clip"><div class="img i3" data-l="SHOT_001.mp4"></div></div></div><div class="mini"><span>SHOT_001.mp4</span><span>SHOT_002.mp4</span><span>SHOT_003.mp4</span></div>',
+      ins: [["in", ""]], outs: [["out", "Animated Clips"]], tech: ["Local filesystem"],
+      desc: "One animated MP4 clip per shot." },
+
+    /* ---------- Workflow 5 · transitions ---------- */
+    { id: "n_trans", type: "local", st: "next", x: 2486, y: Y2 + 255, w: 236, title: "Transition Processing", icon: "i-trans", g: "w5",
+      sub: "Apply the storyboard transition between consecutive clips",
+      ins: [["clips", "Animated Clips"], ["tr", "transition"]], outs: [["out", "Video Sequence"]],
+      body: '<div class="mini"><span>cut</span><span>fade</span><span>crossfade</span><span>none</span></div>', tech: ["FFmpeg"], loc: true,
+      desc: "Joins the clips in storyboard order, using each shot's transition. The final shot uses \"none\"." },
+
+    /* ---------- Workflow 6 · audio ---------- */
+    { id: "a_music", type: "input", st: "next", x: 1910, y: Y2 + 900, w: 236, title: "Background Music", icon: "i-music", g: "w6",
+      sub: "Educational background track, selected or generated", outs: [["out", "Background Music"]], tech: ["Local file"],
+      desc: "A quiet educational music bed that runs under the narration." },
+
+    { id: "a_sfx", type: "input", st: "next", x: 1910, y: Y2 + 1110, w: 236, title: "Sound Effects", icon: "i-sfx", g: "w6",
+      sub: "Optional, scene-specific effects", outs: [["out", "Sound Effects"]], tech: ["Local files"],
+      desc: "Optional effects placed only where they help a scene." },
+
+    { id: "n_mix", type: "audio", st: "next", x: 2486, y: Y2 + 930, w: 236, title: "Audio Mixer", icon: "i-mix", g: "w6",
+      sub: "Narration first, music ducked, effects placed",
+      ins: [["narr", "Narration Audio"], ["music", "Background Music"], ["sfx", "Sound Effects"]], outs: [["out", "Final Audio Mix"]],
+      body: '<div class="tracks"><div>voice<b><i style="left:2%;width:30%;background:var(--t-media)"></i><i style="left:35%;width:36%;background:var(--t-media)"></i><i style="left:74%;width:24%;background:var(--t-media)"></i></b></div><div>music<b><i style="left:0;width:100%;background:var(--t-audio);opacity:.5"></i></b></div><div>sfx<b><i style="left:31%;width:4%;background:var(--now)"></i><i style="left:71%;width:5%;background:var(--now)"></i></b></div></div>',
+      tech: ["FFmpeg", "Audio processing"], loc: true,
+      desc: "Combines three audio layers into one track that stays in sync with the video.",
+      ops: ["Synchronization", "Volume control", "Narration priority", "Music volume reduction", "Sound effect placement", "Fade-in / fade-out"] },
+
+    /* ---------- Workflow 7 · assembly ---------- */
+    { id: "m_join", type: "merge", st: "next", x: 2800, y: Y2 + 640, w: 170, title: "Join", icon: "i-merge", g: "w7", merge: true,
+      ins: [["v", "Video Sequence"], ["a", "Final Audio"]], outs: [["out", "Video + Audio"]], tech: [],
+      desc: "Merge point where the finished video sequence and the final audio mix meet." },
+
+    { id: "n_asm", type: "local", st: "next", x: 3030, y: Y2 + 560, w: 246, title: "Video Assembly", icon: "i-film", g: "w7",
+      sub: "Order clips, sync with audio, set 1280×720, frame rate, encode",
+      ins: [["in", "Video + Audio"]], outs: [["out", "Final MP4"]], tech: ["Python", "FFmpeg"], loc: true,
+      desc: "Produces the final file.",
+      ops: ["Arrange clips in storyboard order", "Synchronize video and audio", "Apply transitions", "Combine video and audio", "Set resolution 1280×720", "Set frame rate", "Encode MP4"] },
+
+    { id: "out", type: "out", st: "next", x: 3340, y: Y2 + 470, w: 270, title: "AI Educational Video", icon: "i-play", g: "w7",
+      body: '<div class="player"><div class="img i4" data-l="Final Educational Video.mp4" style="border-radius:0"></div><div class="ctrl"><svg width="12" height="12"><use href="#i-play"/></svg><span>0:24</span><span class="tl"></span><span>1:00</span></div></div><div class="mini"><span>MP4</span><span>1280×720</span><span>16:9</span><span>Hindi narration</span><span>AI images</span><span>camera motion</span><span>transitions</span><span>music</span><span>sound effects</span></div>',
+      ins: [["in", "Final MP4"]], tech: ["Final export"],
+      desc: "One prompt in, one complete educational video out.",
+      ops: ["MP4 · 1280 × 720 · 16:9 landscape", "Hindi narration", "AI-generated, animated images", "Camera movement and scene transitions", "Background music and sound effects", "No subtitles or text overlays in V1"] }
+  ];
+
+  /* ------------------------------------------------------------------ EDGES
+     [from "node.port", to "node.port", label, opts]
+     opts.route: {y: laneY | fn, o1, o2} → orthogonal lane routing; opts.est → estimate style; opts.lt → label position (0–1) */
+  var E = [
+    ["prompt.out", "n_req.in", "Prompt"],
+    ["n_req.out", "d_req.in", ""],
+    ["d_req.out", "n_plan.in", "VideoRequirements"],
+    ["n_plan.out", "d_plan.in", ""],
+    ["d_plan.out", "n_report.in2", "ResearchPlan"],
+    ["d_req.out", "n_report.in1", "VideoRequirements", { route: { lane: "bus", o1: 22, o2: 30 }, lx: 0.5 }],
+    ["d_req.out", "n_script.in1", "", { route: { lane: "bus", o1: 22, o2: 30 } }],
+    ["d_req.out", "n_style.in1", "", { route: { lane: "bus", o1: 22, o2: 30 } }],
+    ["d_req.out", "n_story.in1", "", { route: { lane: "bus", o1: 22, o2: 30 } }],
+    ["n_report.out", "d_report.in", ""],
+    ["d_report.out", "n_script.in2", "ResearchReport"],
+    ["d_report.out", "n_style.in2", "ResearchReport", { route: { lane: "up1", o1: 22, o2: 40 } }],
+    ["n_script.out", "d_script.in", ""],
+    ["d_script.out", "n_style.in3", "VideoScript"],
+    ["d_script.out", "n_story.in2", "VideoScript", { route: { lane: "up2", o1: 34, o2: 30 } }],
+    ["n_style.out", "d_style.in", ""],
+    ["d_style.out", "n_story.in3", "VisualStyleGuide"],
+    ["n_story.out", "d_story.in", "Storyboard", { route: { lane: "wrap1", o1: 26, o2: 18 }, lx: 0.5 }],
+    ["d_style.out", "n_imgp.in2", "VisualStyleGuide", { route: { lane: "wrap2", o1: 20, o2: 30 }, lx: 0.82 }],
+
+    ["d_story.shots", "shot.in", "for each shot"],
+    ["shot.img", "n_imgp.in1", "image_prompt", { lt: 0.55 }],
+    ["n_imgp.out", "n_imggen.in", "Styled prompt"],
+    ["n_imggen.out", "d_imgs.in", "Image"],
+    ["shot.narr", "n_nseg.in", "narration_segment", { lt: 0.5 }],
+    ["n_nseg.out", "n_tts.in", "Narration text"],
+    ["n_tts.out", "n_measure.in", "Narration Audio"],
+    ["n_tts.out", "n_mix.narr", "Narration Audio", { route: { lane: "audio", o1: 30, o2: 30 }, lx: 0.35 }],
+    ["d_imgs.out", "m_sync.img", "Generated Image", { lt: 0.45 }],
+    ["n_measure.out", "m_sync.dur", "Actual duration", { lt: 0.5 }],
+    ["shot.cam", "m_sync.cam", "camera_movement", { lt: 0.32 }],
+    ["shot.dur", "m_sync.est", "estimate only", { est: true, lt: 0.6 }],
+    ["m_sync.out", "n_anim.in", ""],
+    ["n_anim.out", "d_clips.in", ""],
+    ["d_clips.out", "n_trans.clips", ""],
+    ["shot.tr", "n_trans.tr", "transition", { route: { lane: "top2", o1: 40, o2: 26 }, lx: 0.5 }],
+    ["n_trans.out", "m_join.v", "Video Sequence", { lt: 0.4 }],
+    ["a_music.out", "n_mix.music", "Background Music", { lt: 0.45 }],
+    ["a_sfx.out", "n_mix.sfx", "Sound Effects", { lt: 0.5 }],
+    ["n_mix.out", "m_join.a", "Final Audio Mix", { lt: 0.45 }],
+    ["m_join.out", "n_asm.in", ""],
+    ["n_asm.out", "out.in", "Final MP4"]
+  ];
+
+  var GROUPS = [
+    { id: "w1", label: "Workflow 1 · Input + AI content pipeline (LLM)" },
+    { id: "w2", label: "2 · Storyboard output" },
+    { id: "w3a", label: "3A · Image branch (parallel)" },
+    { id: "w3b", label: "3B · Narration branch (parallel)" },
+    { id: "w4", label: "4 · Sync + animation" },
+    { id: "w5", label: "5 · Transitions" },
+    { id: "w6", label: "6 · Audio" },
+    { id: "w7", label: "7 · Assembly + output" }
+  ];
+
+  var VIEWS = {
+    all: null,
+    ai: ["prompt", "n_req", "d_req", "n_plan", "d_plan", "n_report", "d_report", "n_script", "d_script", "n_style", "d_style", "n_story"],
+    media: ["d_story", "shot", "n_imgp", "n_imggen", "d_imgs", "n_nseg", "n_tts", "n_measure", "m_sync"],
+    prod: ["m_sync", "n_anim", "d_clips", "n_trans", "a_music", "a_sfx", "n_mix", "m_join", "n_asm", "out"]
+  };
+
+  var PHASES = [
+    { t: "AI content pipelines", d: "Stages 1–5 done. Storyboard still in progress.", st: "done", nodes: ["prompt", "n_req", "d_req", "n_plan", "d_plan", "n_report", "d_report", "n_script", "d_script", "n_style", "d_style"] },
+    { t: "Finalize Storyboard", d: "Validate scene coverage, narration, IDs, camera and transitions.", st: "now", nodes: ["n_story", "d_story", "shot"] },
+    { t: "Integrate main.py", d: "Connect all LLM pipelines into one run.", st: "next", nodes: ["prompt", "n_req", "n_plan", "n_report", "n_script", "n_style", "n_story"] },
+    { t: "Images + Hindi TTS", d: "Image generation and narration per shot.", st: "next", nodes: ["n_imgp", "n_imggen", "d_imgs", "n_nseg", "n_tts", "n_measure"] },
+    { t: "Animation + transitions", d: "FFmpeg motion and transitions.", st: "next", nodes: ["m_sync", "n_anim", "d_clips", "n_trans"] },
+    { t: "Audio + assembly", d: "Mix three layers and encode the MP4.", st: "next", nodes: ["a_music", "a_sfx", "n_mix", "m_join", "n_asm", "out"] },
+    { t: "End-to-end testing", d: "Full runs with about one-minute videos.", st: "next", nodes: null },
+    { t: "Optimization", d: "Quality, consistency, reliability, speed, cost.", st: "next", nodes: null }
+  ];
+
+  /* ------------------------------------------------------------------ RENDER NODES */
+  var world = document.getElementById("world"), vp = document.getElementById("vp");
+  var gE = document.getElementById("g-edges"), gL = document.getElementById("g-labels");
+  var byId = {}, portEl = {}, nodeEl = {};
+  N.forEach(function (n) { byId[n.id] = n; });
+
+  function stLabel(st) { return st === "done" ? "Completed" : st === "now" ? "Developing" : "Upcoming"; }
+
+  N.forEach(function (n) {
+    var el = document.createElement("div");
+    el.className = "node t-" + n.type + " s-" + n.st;
+    el.style.left = n.x + "px"; el.style.top = n.y + "px"; el.style.width = n.w + "px";
+    el.tabIndex = 0; el.setAttribute("role", "button");
+    el.setAttribute("aria-label", n.title + ", " + TYPES[n.type].label + ", " + stLabel(n.st));
+    el.dataset.id = n.id;
+    var icon = n.icon || TYPES[n.type].icon;
+    var h = "";
+    if (n.st === "now" && n.type === "llm") h += '<span class="now-ribbon">◐ Active development</span>';
+    h += '<div class="nh"><span class="ic"><svg><use href="#' + icon + '"/></svg></span><div><div class="nt">' + n.title + '</div><div class="ntype">' + (n.sub0 || TYPES[n.type].label) + '</div></div>' + (n.merge ? "" : '<span class="sdot" aria-hidden="true"></span>') + "</div>";
+    if (n.sub || n.body) h += '<div class="nb">' + (n.sub ? "<span>" + n.sub + "</span>" : "") + (n.body || "") + "</div>";
+    var rows = "";
+    (n.ins || []).forEach(function (p) { rows += '<div class="row in"><span class="port" data-port="' + n.id + "." + p[0] + '"></span>' + (p[1] ? '<span class="dir">in</span> ' + p[1] : '<span class="dir">in</span>') + "</div>"; });
+    (n.outs || []).forEach(function (p) { rows += '<div class="row out"><span>' + p[1] + '</span> <span class="dir">out</span><span class="port" data-port="' + n.id + "." + p[0] + '"></span></div>'; });
+    if (rows) h += '<div class="io">' + rows + "</div>";
+    var tech = (n.tech || []).map(function (t) { return '<span class="badge' + (n.ext ? " ext" : n.loc ? " loc" : "") + '">' + t + "</span>"; }).join("");
+    h += '<div class="nf">' + tech + '<span class="stb">' + stLabel(n.st) + "</span></div>";
+    el.innerHTML = h;
+    world.appendChild(el);
+    nodeEl[n.id] = el;
+    el.querySelectorAll(".port").forEach(function (p) { portEl[p.dataset.port] = p; });
+    el.addEventListener("click", function (e) { if (!movedSinceDown) select(n.id); });
+    el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(n.id); } });
+  });
+
+  /* stickies (annotations, not data flow) */
+  function sticky(cls, x, y, w, html, group) {
+    var s = document.createElement("div");
+    s.className = "sticky " + cls; s.style.left = x + "px"; s.style.top = y + "px"; s.style.width = w + "px"; s.innerHTML = html;
+    s.dataset.g = group; world.appendChild(s); return s;
+  }
+  var warnNote = sticky("warn", 1432, Y1 - 118, 236, "<b>⚠ Manual fact-checking</b><br>V1 research is LLM-generated and requires manual fact-checking.", "w1");
+  sticky("concept", 30, Y2 - 6, 560, '<small>Core rule · one shot</small><span>1 Shot</span><span class="op">→</span><span>1 Narration Segment</span><span class="op">→</span><span>1 AI Image</span><span class="op">→</span><span>1 Audio Clip</span>', "w2");
+
+  /* ------------------------------------------------------------------ GEOMETRY */
+  function posOf(el) {
+    var x = 0, y = 0, e = el;
+    while (e && e !== world) {
+      x += e.offsetLeft; y += e.offsetTop;
+      var p = e.offsetParent;
+      if (p && p !== world) { x += p.clientLeft; y += p.clientTop; }
+      e = p;
+    }
+    return { x: x + el.offsetWidth / 2, y: y + el.offsetHeight / 2 };
+  }
+  function box(id) { var n = byId[id], el = nodeEl[id]; return { x: n.x, y: n.y, w: el.offsetWidth, h: el.offsetHeight }; }
+
+  function rounded(pts, r) {
+    var d = "M" + pts[0].x + "," + pts[0].y;
+    for (var i = 1; i < pts.length - 1; i++) {
+      var a = pts[i - 1], b = pts[i], c = pts[i + 1];
+      var l1 = Math.hypot(b.x - a.x, b.y - a.y), l2 = Math.hypot(c.x - b.x, c.y - b.y);
+      var rr = Math.min(r, l1 / 2, l2 / 2);
+      if (rr < 0.5) { d += " L" + b.x + "," + b.y; continue; }
+      var p1 = { x: b.x - (b.x - a.x) / l1 * rr, y: b.y - (b.y - a.y) / l1 * rr };
+      var p2 = { x: b.x + (c.x - b.x) / l2 * rr, y: b.y + (c.y - b.y) / l2 * rr };
+      d += " L" + p1.x + "," + p1.y + " Q" + b.x + "," + b.y + " " + p2.x + "," + p2.y;
+    }
+    var z = pts[pts.length - 1];
+    return d + " L" + z.x + "," + z.y;
+  }
+
+  var LANES = {};
+  function computeLanes() {
+    var row1 = N.filter(function (n) { return n.g === "w1"; });
+    var bottom = 0, top = Infinity;
+    row1.forEach(function (n) { var b = box(n.id); bottom = Math.max(bottom, b.y + b.h); top = Math.min(top, b.y); });
+    LANES.bus = bottom + 44;
+    LANES.wrap1 = bottom + 84;
+    LANES.wrap2 = bottom + 112;
+    LANES.up1 = top - 30;
+    LANES.up2 = top - 58;
+    var a = box("n_imgp"); LANES.top2 = a.y - 34;
+    var b1 = box("n_tts"), b2 = box("n_measure"); LANES.audio = Math.max(b1.y + b1.h, b2.y + b2.h) + 36;
+  }
+
+  var EDGES = [];
+  function cls(a, b) {
+    var sa = byId[a].st, sb = byId[b].st;
+    if (sa === "now" || sb === "now") return (sa === "next" || sb === "next") ? "next" : "now";
+    if (sa === "done" && sb === "done") return "live";
+    return "next";
+  }
+
+  function drawEdges() {
+    computeLanes();
+    gE.innerHTML = ""; gL.innerHTML = ""; EDGES = [];
+    E.forEach(function (e) {
+      var fs = e[0].split("."), ts = e[1].split("."), o = e[3] || {};
+      var pe1 = portEl[e[0]], pe2 = portEl[e[1]];
+      if (!pe1 || !pe2) { console.warn("missing port", e[0], e[1]); return; }
+      var s = posOf(pe1), t = posOf(pe2);
+      s.x += 5; t.x -= 8;
+      var k = o.est ? "est" : cls(fs[0], ts[0]);
+      var d, lp;
+      if (o.route) {
+        var ly = LANES[o.route.lane];
+        var pts = [s, { x: s.x + o.route.o1, y: s.y }, { x: s.x + o.route.o1, y: ly }, { x: t.x - o.route.o2, y: ly }, { x: t.x - o.route.o2, y: t.y }, t];
+        d = rounded(pts, 12);
+        var f = o.lx == null ? 0.5 : o.lx;
+        lp = { x: pts[2].x + (pts[3].x - pts[2].x) * f, y: ly };
+      } else {
+        var dx = Math.max(46, Math.abs(t.x - s.x) * 0.5);
+        var c1 = { x: s.x + dx, y: s.y }, c2 = { x: t.x - dx, y: t.y };
+        d = "M" + s.x + "," + s.y + " C" + c1.x + "," + c1.y + " " + c2.x + "," + c2.y + " " + t.x + "," + t.y;
+        var tt = o.lt == null ? 0.5 : o.lt, u = 1 - tt;
+        lp = {
+          x: u * u * u * s.x + 3 * u * u * tt * c1.x + 3 * u * tt * tt * c2.x + tt * tt * tt * t.x,
+          y: u * u * u * s.y + 3 * u * u * tt * c1.y + 3 * u * tt * tt * c2.y + tt * tt * tt * t.y
+        };
+      }
+      var NSs = "http://www.w3.org/2000/svg";
+      var p = document.createElementNS(NSs, "path");
+      p.setAttribute("d", d); p.setAttribute("class", "e " + k);
+      p.setAttribute("marker-end", "url(#m-" + (k === "est" ? "next" : k) + ")");
+      gE.appendChild(p);
+      var rec = { from: fs[0], to: ts[0], el: p, lbl: null };
+      var w = e[2] ? e[2].length * 6.7 + 16 : 0;
+      /* short hops between neighbours: the port rows already name the data, so skip the pill */
+      if (e[2] && !o.route && (t.x - s.x) < w + 30) w = 0;
+      if (w) {
+        var g = document.createElementNS(NSs, "g"); g.setAttribute("class", "elbl " + (k === "est" ? "next" : k));
+        var r = document.createElementNS(NSs, "rect");
+        r.setAttribute("x", lp.x - w / 2); r.setAttribute("y", lp.y - 10); r.setAttribute("width", w); r.setAttribute("height", 20); r.setAttribute("rx", 10);
+        var tx = document.createElementNS(NSs, "text");
+        tx.setAttribute("x", lp.x); tx.setAttribute("y", lp.y + 4); tx.setAttribute("text-anchor", "middle"); tx.textContent = e[2];
+        g.appendChild(r); g.appendChild(tx); gL.appendChild(g); rec.lbl = g;
+      }
+      EDGES.push(rec);
+    });
+    /* tether: warning note → Research Report (annotation) */
+    var nb = box("n_report"), wn = { x: warnNote.offsetLeft + warnNote.offsetWidth / 2, y: warnNote.offsetTop + warnNote.offsetHeight };
+    var tp = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    tp.setAttribute("d", "M" + wn.x + "," + wn.y + " L" + wn.x + "," + nb.y);
+    tp.setAttribute("class", "e tether"); gE.appendChild(tp);
+    drawFrames();
+    applyDim();
+  }
+
+  /* frames */
+  var frameEls = {};
+  function drawFrames() {
+    GROUPS.forEach(function (g) {
+      var ids = N.filter(function (n) { return n.g === g.id; }).map(function (n) { return n.id; });
+      var x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+      ids.forEach(function (id) { var b = box(id); x1 = Math.min(x1, b.x); y1 = Math.min(y1, b.y); x2 = Math.max(x2, b.x + b.w); y2 = Math.max(y2, b.y + b.h); });
+      world.querySelectorAll('.sticky[data-g="' + g.id + '"]').forEach(function (s) {
+        x1 = Math.min(x1, s.offsetLeft); y1 = Math.min(y1, s.offsetTop); x2 = Math.max(x2, s.offsetLeft + s.offsetWidth); y2 = Math.max(y2, s.offsetTop + s.offsetHeight);
+      });
+      var pad = 22, el = frameEls[g.id];
+      if (!el) { el = document.createElement("div"); el.className = "frame"; el.innerHTML = '<span class="fl">' + g.label + "</span>"; world.insertBefore(el, world.firstChild); frameEls[g.id] = el; }
+      el.style.left = (x1 - pad) + "px"; el.style.top = (y1 - pad - 8) + "px";
+      el.style.width = (x2 - x1 + pad * 2) + "px"; el.style.height = (y2 - y1 + pad * 2 + 8) + "px";
+      g.box = { x: x1 - pad, y: y1 - pad - 8, w: x2 - x1 + pad * 2, h: y2 - y1 + pad * 2 + 8 };
+    });
+  }
+
+  /* ------------------------------------------------------------------ PAN / ZOOM */
+  var T = { x: 0, y: 0, s: 1 }, zval = document.getElementById("zval");
+  function apply(animate) {
+    world.classList.toggle("anim", !!animate);
+    world.style.transform = "translate(" + T.x + "px," + T.y + "px) scale(" + T.s + ")";
+    zval.textContent = Math.round(T.s * 100) + "%";
+  }
+  function clampS(s) { return Math.min(2.2, Math.max(0.12, s)); }
+  function zoomAt(f, cx, cy, animate) {
+    var ns = clampS(T.s * f);
+    T.x = cx - (cx - T.x) * (ns / T.s); T.y = cy - (cy - T.y) * (ns / T.s); T.s = ns; apply(animate);
+  }
+  function bounds(ids) {
+    var x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+    if (!ids) {
+      GROUPS.forEach(function (g) { var b = g.box; x1 = Math.min(x1, b.x); y1 = Math.min(y1, b.y - 70); x2 = Math.max(x2, b.x + b.w); y2 = Math.max(y2, b.y + b.h); });
+    } else {
+      ids.forEach(function (id) { var b = box(id); x1 = Math.min(x1, b.x); y1 = Math.min(y1, b.y); x2 = Math.max(x2, b.x + b.w); y2 = Math.max(y2, b.y + b.h); });
+      x1 -= 40; y1 -= 60; x2 += 40; y2 += 40;
+    }
+    return { x: x1, y: y1, w: x2 - x1, h: y2 - y1 };
+  }
+  function fitTo(ids, animate) {
+    var b = bounds(ids), W = vp.clientWidth, H = vp.clientHeight;
+    var lg = document.getElementById("legend"), rm = document.getElementById("roadmap");
+    var reserveB = Math.max(!rm.hidden ? rm.offsetHeight + 20 : 0, !lg.hidden ? lg.offsetHeight + 16 : 0);
+    var availH = Math.max(160, H - reserveB);
+    var s = clampS(Math.min((W - 40) / b.w, (availH - 40) / b.h, 1.1));
+    T.s = s; T.x = (W - b.w * s) / 2 - b.x * s; T.y = (availH - b.h * s) / 2 - b.y * s; apply(animate);
+  }
+
+  var drag = null, movedSinceDown = false, pointers = {}, pinch = null;
+  vp.addEventListener("pointerdown", function (e) {
+    if (e.target.closest(".float")) return;
+    pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    movedSinceDown = false;
+    var ids = Object.keys(pointers);
+    if (ids.length === 2) {
+      var a = pointers[ids[0]], b = pointers[ids[1]];
+      pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) }; drag = null;
+    } else {
+      drag = { x: e.clientX, y: e.clientY, tx: T.x, ty: T.y };
+    }
+  });
+  window.addEventListener("pointermove", function (e) {
+    if (!pointers[e.pointerId]) return;
+    pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var ids = Object.keys(pointers);
+    if (pinch && ids.length === 2) {
+      var a = pointers[ids[0]], b = pointers[ids[1]], d = Math.hypot(a.x - b.x, a.y - b.y);
+      var r = vp.getBoundingClientRect();
+      zoomAt(d / pinch.d, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top, false); pinch.d = d; movedSinceDown = true; return;
+    }
+    if (!drag) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!movedSinceDown && Math.hypot(dx, dy) < 4) return;
+    if (!movedSinceDown) { movedSinceDown = true; vp.classList.add("dragging"); try { vp.setPointerCapture(e.pointerId); } catch (err) {} }
+    T.x = drag.tx + dx; T.y = drag.ty + dy; apply(false);
+  });
+  function up(e) {
+    delete pointers[e.pointerId];
+    if (Object.keys(pointers).length < 2) pinch = null;
+    if (!Object.keys(pointers).length) { drag = null; vp.classList.remove("dragging"); }
+  }
+  window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
+  vp.addEventListener("click", function (e) { if (!movedSinceDown && !e.target.closest(".node") && !e.target.closest(".float")) select(null); });
+  vp.addEventListener("wheel", function (e) {
+    if (e.target.closest(".float")) return;
+    e.preventDefault();
+    var r = vp.getBoundingClientRect();
+    if (e.ctrlKey || Math.abs(e.deltaY) >= Math.abs(e.deltaX)) zoomAt(Math.exp(-e.deltaY * 0.0016), e.clientX - r.left, e.clientY - r.top, false);
+    else { T.x -= e.deltaX; T.y -= e.deltaY; apply(false); }
+  }, { passive: false });
+  document.getElementById("zin").onclick = function () { zoomAt(1.25, vp.clientWidth / 2, vp.clientHeight / 2, true); };
+  document.getElementById("zout").onclick = function () { zoomAt(0.8, vp.clientWidth / 2, vp.clientHeight / 2, true); };
+  document.getElementById("fit").onclick = function () { fitTo(currentFit, true); };
+  window.addEventListener("keydown", function (e) {
+    if (e.target.closest && e.target.closest("input,textarea")) return;
+    if (e.key === "+" || e.key === "=") zoomAt(1.2, vp.clientWidth / 2, vp.clientHeight / 2, true);
+    if (e.key === "-") zoomAt(0.83, vp.clientWidth / 2, vp.clientHeight / 2, true);
+    if (e.key === "0" || e.key === "f") fitTo(currentFit, true);
+    if (e.key === "Escape") select(null);
+  });
+
+  /* ------------------------------------------------------------------ VIEWS + DIM */
+  var activeSet = null, selected = null, currentFit = null;
+  function applyDim() {
+    var set = activeSet;
+    N.forEach(function (n) { nodeEl[n.id].classList.toggle("dim", !!set && set.indexOf(n.id) === -1); });
+    EDGES.forEach(function (r) {
+      var on = !set || (set.indexOf(r.from) !== -1 && set.indexOf(r.to) !== -1);
+      var hot = selected && (r.from === selected || r.to === selected);
+      if (selected && !set) on = hot;
+      r.el.classList.toggle("dim", !on && !hot);
+      r.el.classList.toggle("hot", !!hot);
+      if (r.lbl) r.lbl.classList.toggle("dim", !on && !hot);
+    });
+    GROUPS.forEach(function (g) {
+      var anyOn = !set || N.some(function (n) { return n.g === g.id && set.indexOf(n.id) !== -1; });
+      frameEls[g.id] && frameEls[g.id].classList.toggle("dim", !anyOn);
+    });
+    world.querySelectorAll(".sticky").forEach(function (s) {
+      var anyOn = !set || N.some(function (n) { return n.g === s.dataset.g && set.indexOf(n.id) !== -1; });
+      s.classList.toggle("dim", !anyOn);
+    });
+    N.forEach(function (n) { nodeEl[n.id].classList.toggle("sel", n.id === selected); });
+  }
+
+  var viewBtns = document.querySelectorAll(".views button"), roadmap = document.getElementById("roadmap");
+  function setView(v) {
+    viewBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.view === v ? "true" : "false"); });
+    roadmap.hidden = v !== "roadmap";
+    if (v === "roadmap" && !legend.hidden) { legend.hidden = true; lgbtn.setAttribute("aria-pressed", "false"); }
+    if (v === "roadmap") { activeSet = null; currentFit = null; setPhase(1); return; }
+    activeSet = VIEWS[v]; currentFit = VIEWS[v]; applyDim(); fitTo(currentFit, true);
+  }
+  viewBtns.forEach(function (b) { b.addEventListener("click", function () { setView(b.dataset.view); }); });
+  document.getElementById("rmclose").onclick = function () { setView("all"); };
+
+  var phasesEl = document.getElementById("phases");
+  PHASES.forEach(function (p, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "phase p-" + p.st; b.setAttribute("aria-pressed", "false");
+    b.innerHTML = '<span class="pn"><span>PHASE ' + (i + 1) + "</span><span>" + (p.st === "done" ? "✓ mostly done" : p.st === "now" ? "◐ now" : "upcoming") + '</span></span><span class="pt">' + p.t + '</span><span class="pd">' + p.d + "</span>";
+    b.addEventListener("click", function () { setPhase(i); });
+    phasesEl.appendChild(b);
+  });
+  function setPhase(i) {
+    phasesEl.querySelectorAll(".phase").forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+    activeSet = PHASES[i].nodes; currentFit = PHASES[i].nodes; applyDim();
+    requestAnimationFrame(function () { fitTo(currentFit, true); });
+  }
+
+  /* legend types */
+  var lgT = document.getElementById("lg-types");
+  Object.keys(TYPES).forEach(function (k) {
+    var s = document.createElement("span"); s.className = "li t-" + k;
+    s.innerHTML = '<span class="ic"><svg><use href="#' + TYPES[k].icon + '"/></svg></span>' + TYPES[k].label;
+    lgT.appendChild(s);
+  });
+  var lgbtn = document.getElementById("lgbtn"), legend = document.getElementById("legend");
+  lgbtn.onclick = function () { var on = legend.hidden; legend.hidden = !on; lgbtn.setAttribute("aria-pressed", on ? "true" : "false"); fitTo(currentFit, true); };
+  if (window.innerWidth < 700) { legend.hidden = true; lgbtn.setAttribute("aria-pressed", "false"); }
+
+  /* ------------------------------------------------------------------ INSPECTOR */
+  var ins = document.getElementById("inspector");
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function strip(s) { var d = document.createElement("div"); d.innerHTML = s; return d.textContent; }
+  function select(id) {
+    selected = id;
+    if (!id) { ins.hidden = true; applyDim(); return; }
+    var n = byId[id], ty = TYPES[n.type];
+    var inc = E.filter(function (e) { return e[1].split(".")[0] === id; });
+    var outg = E.filter(function (e) { return e[0].split(".")[0] === id; });
+    function conn(list, dir) {
+      return list.map(function (e) {
+        var other = (dir === "in" ? e[0] : e[1]).split(".")[0], on = byId[other];
+        var port = (dir === "in" ? e[1] : e[0]).split(".")[1];
+        var pl = ((dir === "in" ? n.ins : n.outs) || []).filter(function (p) { return p[0] === port; })[0];
+        var label = e[2] || (pl && strip(pl[1])) || on.title;
+        return '<button type="button" data-go="' + other + '"><span class="d" style="background:var(--' + (on.st === "done" ? "done" : on.st === "now" ? "now" : "next") + ')"></span>' + esc(label) + '<span class="from">' + (dir === "in" ? "from " : "to ") + esc(on.title) + "</span></button>";
+      }).join("") || '<span class="files">—</span>';
+    }
+    var h = '<div class="ins-head"><span class="ic t-' + n.type + '"><svg><use href="#' + (n.icon || ty.icon) + '"/></svg></span><div><h2>' + esc(n.title) + '</h2><div class="ntype t-' + n.type + '">' + ty.label + '</div></div><button class="xbtn" type="button" id="insclose" aria-label="Close details">✕</button></div>';
+    h += '<div class="pills"><span class="pill ' + n.st + '">' + stLabel(n.st) + "</span></div>";
+    h += '<p class="ins-desc">' + esc(n.desc || n.sub || "") + "</p>";
+    h += '<div class="ins-sec"><h3>Inputs</h3><div class="iolist">' + conn(inc, "in") + "</div></div>";
+    h += '<div class="ins-sec"><h3>Outputs</h3><div class="iolist">' + conn(outg, "out") + "</div></div>";
+    if (n.ops && n.ops.length) h += '<div class="ins-sec"><h3>' + (n.type === "data" ? "Fields" : "What it does") + "</h3><ul>" + n.ops.map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ul></div>";
+    if (n.tech && n.tech.length) h += '<div class="ins-sec"><h3>Technology</h3><div class="techs">' + n.tech.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div></div>";
+    if (n.files) h += '<div class="ins-sec"><h3>Files</h3><div class="files">' + n.files.map(esc).join("<br>") + "</div></div>";
+    (n.notes || []).forEach(function (nt) { h += '<p class="ins-note ' + (nt[0] === "info" ? "info" : "") + '">' + esc(nt[1]) + "</p>"; });
+    ins.innerHTML = h; ins.hidden = false;
+    document.getElementById("insclose").onclick = function () { select(null); };
+    ins.querySelectorAll("[data-go]").forEach(function (b) { b.addEventListener("click", function () { var g = b.dataset.go; select(g); centerOn(g); }); });
+    applyDim();
+  }
+  function centerOn(id) {
+    var b = box(id), W = vp.clientWidth, H = vp.clientHeight;
+    var s = Math.max(T.s, 0.7);
+    T.s = s; T.x = W / 2 - (b.x + b.w / 2) * s; T.y = H / 2 - (b.y + b.h / 2) * s; apply(true);
+  }
+
+  /* ------------------------------------------------------------------ BOOT */
+  function boot() {
+    drawEdges();
+    if (window.innerWidth > 900) select("n_story");
+    fitTo(null, false);
+  }
+  boot();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { drawEdges(); fitTo(currentFit, false); });
+  var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { fitTo(currentFit, false); }, 120); });
+})();
+</script>
+</body>
+</html>

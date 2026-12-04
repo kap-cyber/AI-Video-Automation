@@ -1,0 +1,724 @@
+{
+  "heart": {
+    "video_requirements": {
+      "topic": "How the human heart works",
+      "main_objective": "Explain how the human heart pumps blood through the body.",
+      "category": "Health",
+      "key_points": [
+        "Heart chambers and valves",
+        "Blood circulation",
+        "Heartbeat"
+      ],
+      "narration_language": "Hindi",
+      "duration_minutes": 5,
+      "target_audience": "Beginners",
+      "depth_level": "beginner",
+      "orientation": "landscape",
+      "visual_style": "3D anatomical animation",
+      "tone": "Engaging and educational",
+      "examples_required": true,
+      "research_required": true,
+      "special_instructions": null
+    },
+    "research_report": {
+      "topic": "How the human heart works",
+      "overview": "The human heart is a muscular pump that moves blood through two circuits—pulmonary and systemic—using four chambers and a set of valves that ensure one‑way flow. Its rhythm is driven by an electrical impulse that alternates contraction (systole) and relaxation (diastole), producing a steady cardiac output that depends on heart rate and stroke volume.",
+      "sections": [
+        {
+          "title": "Heart chambers and valves",
+          "explanation": "The heart has four chambers: the right atrium, right ventricle, left atrium, and left ventricle. The atria receive blood—right atrium from the body, left atrium from the lungs—while the ventricles pump it out. The atrioventricular (AV) valves (tricuspid on the right, mitral on the left) open when atrial pressure exceeds ventricular pressure, allowing blood to flow into the ventricles. When ventricular pressure rises, the AV valves close, preventing backflow. The semilunar valves (pulmonary and aortic) open when ventricular pressure exceeds arterial pressure, letting blood enter the pulmonary trunk or aorta, and close when ventricular pressure falls, stopping reverse flow. This coordinated opening and closing creates unidirectional blood movement.",
+          "question_numbers": [
+            1,
+            2
+          ],
+          "related_source_ids": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Blood circulation",
+          "explanation": "Blood returns from the body to the right atrium via the superior and inferior venae cavae, then moves to the right ventricle and is pumped into the lungs through the pulmonary artery. Oxygen‑rich blood returns to the left atrium via the pulmonary veins, goes to the left ventricle, and is pumped into the aorta to supply the body. This two‑loop system—pulmonary and systemic—ensures continuous delivery of oxygen and removal of waste.",
+          "question_numbers": [
+            4
+          ],
+          "related_source_ids": [
+            1
+          ]
+        },
+        {
+          "title": "Heartbeat",
+          "explanation": "The electrical impulse that initiates a heartbeat originates in the sinoatrial (SA) node, a cluster of pacemaker cells in the right atrium. The impulse spreads through the atria, causing them to contract, then reaches the atrioventricular (AV) node, passes through the bundle of His and Purkinje fibers, and finally triggers ventricular contraction. Heart rate—the number of impulses per minute—directly influences cardiac output, which is the product of heart rate and stroke volume (the volume of blood ejected per beat). A higher heart rate increases cardiac output, but only up to a point before stroke volume can no longer compensate.",
+          "question_numbers": [
+            3,
+            6
+          ],
+          "related_source_ids": []
+        },
+        {
+          "title": "Basic cardiac cycle",
+          "explanation": "The cardiac cycle consists of diastole and systole. During diastole, the heart muscle relaxes, allowing the chambers to fill with blood. During systole, the heart contracts, ejecting blood into the pulmonary artery and aorta. The cycle repeats with each heartbeat, maintaining continuous circulation.",
+          "question_numbers": [
+            5
+          ],
+          "related_source_ids": [
+            4
+          ]
+        }
+      ],
+      "key_facts": [
+        {
+          "statement": "The heart has four chambers: two atria and two ventricles.",
+          "source_ids": [
+            3
+          ],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "statement": "AV valves open during atrial contraction and close during ventricular contraction.",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "statement": "Semilunar valves open when ventricular pressure exceeds arterial pressure and close when it falls.",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "statement": "The SA node generates the electrical impulse that starts each heartbeat.",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "statement": "Cardiac output equals heart rate multiplied by stroke volume.",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "statement": "Pulmonary circuit carries blood between the heart and lungs; systemic circuit carries blood between the heart and the rest of the body.",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        }
+      ],
+      "examples": [
+        {
+          "example": "A bicycle pump: squeezing the handle compresses the chamber, pushing air out; releasing the handle allows the chamber to refill, mimicking atrial and ventricular contraction and relaxation.",
+          "concept_explained": "Heart pumping action",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "example": "A traffic light system: green light (valve open) lets cars (blood) flow in one direction; red light (valve closed) stops reverse flow, ensuring one‑way traffic.",
+          "concept_explained": "Valve operation",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        }
+      ],
+      "misconceptions": [
+        {
+          "misconception": "The heart has only one chamber.",
+          "correction": "The heart actually has four chambers—two atria and two ventricles—each with distinct roles in receiving and pumping blood.",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "misconception": "Heart valves are static and do not move during a heartbeat.",
+          "correction": "Valves open and close rhythmically in response to pressure changes, allowing unidirectional blood flow and preventing backflow.",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        }
+      ],
+      "uncertainties": [],
+      "sources": [
+        {
+          "id": 1,
+          "title": "Heart",
+          "url": "https://en.wikipedia.org/wiki/Heart",
+          "excerpt": "The heart is a muscular organ found in humans and other animals. This organ pumps blood through the blood vessels. The heart and blood vessels together make up the circulatory system. The pumped blood carries oxygen and nutrients to the tissue, while carrying metabolic waste such as carbon dioxide to the lungs. In humans, the heart is approximately the size of a closed fist and is located between the lungs, in the middle compartment of the chest, called the mediastinum."
+        },
+        {
+          "id": 2,
+          "title": "Heart valve",
+          "url": "https://en.wikipedia.org/wiki/Heart_valve",
+          "excerpt": "A heart valve (cardiac valve) is a biological one-way valve that allows blood to flow in one direction through the chambers of the heart. A mammalian heart usually has four valves. Together, the valves determine the direction of blood flow through the heart. Heart valves are opened or closed by a difference in blood pressure on each side. The aortic and pulmonary valves are located at the base of the aorta and the pulmonary trunk respectively. These are also called the \"semilunar valves\". These two arteries receive blood from the ventricles and their semilunar valves permit blood to be forced into the arteries, and prevent backflow from the arteries into the ventricles. These valves do not have chordae tendineae, and are more similar to the valves in artery than they are to the atrioventricular valves. The closure of the semilunar valves causes the second heart sound."
+        },
+        {
+          "id": 3,
+          "title": "Atrium (heart)",
+          "url": "https://en.wikipedia.org/wiki/Atrium_(heart)",
+          "excerpt": "There are two atria in the human heart – the left atrium receives blood from the pulmonary circulation, and the right atrium receives blood from the venae cavae of the systemic circulation. During the cardiac cycle, the atria receive blood while relaxed in diastole, then contract in systole to move blood to the ventricles. Each atrium is roughly cube-shaped except for an ear-shaped projection called an atrial appendage, previously known as an auricle. All animals with a closed circulatory system have at least one atrium. By preventing the inertia of interrupted venous flow that would otherwise occur at each ventricular systole, atria allow approximately 75% more cardiac output than would otherwise occur. The fact that atrial contraction is 15% of the amount of the succeeding ventricular ejection has led to a misplaced emphasis on their role in pumping up the ventricles (the so-called \"atrial kick\"), whereas the key benefit of atria is in preventing circulatory inertia and allowing uninterrupted venous flow to the heart."
+        },
+        {
+          "id": 4,
+          "title": "Cardiac cycle",
+          "url": "https://en.wikipedia.org/wiki/Cardiac_cycle",
+          "excerpt": "The cardiac cycle is the performance of the human heart from the beginning of one heartbeat to the beginning of the next. It consists of two periods: one during which the heart muscle relaxes and refills with blood, called diastole, following a period of robust contraction and pumping of blood, called systole. After emptying, the heart relaxes and expands to receive another influx of blood returning from the lungs and other systems of the body, before again contracting."
+        },
+        {
+          "id": 5,
+          "title": "Heart rate variability",
+          "url": "https://en.wikipedia.org/wiki/Heart_rate_variability",
+          "excerpt": "Although cardiac automaticity is intrinsic to various pacemaker tissues, heart rate and rhythm are largely under the control of the autonomic nervous system. The parasympathetic influence on heart rate is mediated via release of acetylcholine by the vagus nerve. Muscarinic acetylcholine receptors respond to this release mostly by an increase in cell membrane K+ conductance. Acetylcholine also inhibits the hyperpolarization-activated \"pacemaker\" current. The \"Ik decay\" hypothesis proposes that pacemaker depolarization results from slow deactivation of the delayed rectifier current, Ik, which, due to a time-independent background inward current, causes diastolic depolarization. Conversely, the \"If activation\" hypothesis suggests that after action potential termination, If provides a slowly activating inward current predominating over decaying Ik, thus initiating slow diastolic depolarization."
+        }
+      ]
+    }
+  },
+  "ai_beginners": {
+    "video_requirements": {
+      "topic": "How Artificial Intelligence works",
+      "main_objective": "Explain how AI learns from data to make predictions.",
+      "category": "Technology",
+      "key_points": [
+        "Machine learning",
+        "Training data",
+        "Predictions"
+      ],
+      "narration_language": "Hindi",
+      "duration_minutes": 2,
+      "target_audience": "Beginners",
+      "depth_level": "beginner",
+      "orientation": "landscape",
+      "visual_style": "clean 2D technical illustration",
+      "tone": "Friendly",
+      "examples_required": true,
+      "research_required": true,
+      "special_instructions": "Use simple real-world examples."
+    },
+    "research_report": {
+      "topic": "How Artificial Intelligence works",
+      "overview": "Artificial Intelligence learns from data by building a mathematical model that captures patterns. The model is trained on examples, then uses what it has learned to predict outcomes for new inputs, and its performance is improved through evaluation and feedback.",
+      "sections": [
+        {
+          "title": "Machine learning",
+          "explanation": "A machine learning model is a mathematical function that maps inputs to outputs. It is built by feeding many input–output pairs, called training examples, into an algorithm. The algorithm adjusts internal parameters so that the function predicts the correct output for each example. When the algorithm finishes, the resulting function is the trained model that can be used for future predictions.",
+          "question_numbers": [
+            1,
+            4
+          ],
+          "related_source_ids": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Training data",
+          "explanation": "Training data contains many examples of inputs and the correct outputs. The algorithm looks at these examples and learns which input features are important for predicting the output. By repeatedly adjusting its parameters to reduce prediction errors on the training data, the model learns patterns that generalize to new, unseen data.",
+          "question_numbers": [
+            2
+          ],
+          "related_source_ids": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Predictions",
+          "explanation": "Once trained, the model can take a new input, apply the learned function, and produce an output. For example, it can classify an email as spam or not spam, or recommend a movie a user might like. The prediction is the model’s best guess based on the patterns it learned during training.",
+          "question_numbers": [
+            3
+          ],
+          "related_source_ids": [
+            2
+          ]
+        }
+      ],
+      "key_facts": [
+        {
+          "statement": "A machine learning model is a mathematical function built by learning from input–output pairs.",
+          "source_ids": [
+            2
+          ],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "statement": "Training data teaches the model which input features matter for predicting the output.",
+          "source_ids": [
+            2
+          ],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "statement": "After training, the model can generate predictions on new inputs by applying the learned function.",
+          "source_ids": [
+            2
+          ],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "statement": "Evaluation on separate data sets helps detect over‑fitting and guides adjustments to improve accuracy.",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        }
+      ],
+      "examples": [
+        {
+          "example": "A spam filter learns from many emails labeled as spam or not spam and then predicts whether a new email is spam.",
+          "concept_explained": "Spam filter",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "example": "A recommendation system uses past user ratings to predict which movies a user might enjoy next.",
+          "concept_explained": "Movie recommendation",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        }
+      ],
+      "misconceptions": [
+        {
+          "misconception": "AI can understand content like a human",
+          "correction": "AI does not understand content; it only recognizes statistical patterns in data.",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "misconception": "AI makes decisions independently without any data",
+          "correction": "AI decisions are based on the data it was trained on; without data it cannot learn or predict.",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "misconception": "AI always gives perfect predictions",
+          "correction": "AI models are imperfect and can make errors; their accuracy depends on training quality and data representativeness.",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        }
+      ],
+      "uncertainties": [],
+      "sources": [
+        {
+          "id": 1,
+          "title": "Artificial intelligence",
+          "url": "https://en.wikipedia.org/wiki/Artificial_intelligence",
+          "excerpt": "Artificial intelligence (AI) is the capability of computational systems to perform tasks typically associated with human intelligence, such as learning, reasoning, problem-solving, perception, and decision-making. It is also a field of research spanning computer science, engineering, and mathematics that develops and studies methods and software enabling machines to perceive their environment and use learning and intelligence to take actions that maximize their chances of achieving defined goals."
+        },
+        {
+          "id": 2,
+          "title": "Machine learning",
+          "url": "https://en.wikipedia.org/wiki/Machine_learning",
+          "excerpt": "Supervised learning algorithms build a mathematical model of a set of data that contains both the inputs and the desired outputs. The data, known as training data, consists of a set of training examples. Each training example has one or more inputs and the desired output, also known as a supervisory signal. In the mathematical model, each training example is represented by an array or vector, sometimes called a feature vector, and the training data is represented by a matrix. Through iterative optimisation of an objective function, supervised learning algorithms learn a function that can be used to predict the output associated with new inputs. An optimal function allows the algorithm to correctly determine the output for inputs that were not a part of the training data. An algorithm that improves the accuracy of its outputs or predictions over time is said to have learned to perform that task."
+        },
+        {
+          "id": 3,
+          "title": "Training, validation, and test data sets",
+          "url": "https://en.wikipedia.org/wiki/Training,_validation,_and_test_data_sets",
+          "excerpt": "For classification tasks, a supervised learning algorithm looks at the training data set to determine, or learn, the optimal combinations of variables that will generate a good predictive model. The goal is to produce a trained (fitted) model that generalizes well to new, unknown data. The fitted model is evaluated using “new” examples from the held-out data sets (validation and test data sets) to estimate the model’s accuracy in classifying new data. To reduce the risk of issues such as over-fitting, the examples in the validation and test data sets should not be used to train the model. In machine learning, a common task is the study and construction of algorithms that can learn from and make predictions on data. Such algorithms function by making data-driven predictions or decisions, through building a mathematical model from input data. These input data used to build the model are usually divided into multiple data sets. In particular, three data sets are commonly used in different stages of the creation of the model: training, validation, and testing sets."
+        },
+        {
+          "id": 4,
+          "title": "Artificial general intelligence",
+          "url": "https://en.wikipedia.org/wiki/Artificial_general_intelligence",
+          "excerpt": "While the development of transformer models like in ChatGPT is considered the most promising path to AGI, whole brain emulation can serve as an alternative approach. With whole brain simulation, a brain model is built by scanning and mapping a biological brain in detail, and then copying and simulating it on a computer system or another computational device. The simulation model must be sufficiently faithful to the original, so that it behaves in practically the same way as the original brain. Whole brain emulation is a type of brain simulation that is discussed in computational neuroscience and neuroinformatics, and for medical research purposes. It has been discussed in artificial intelligence research as an approach to strong AI. Neuroimaging technologies that could deliver the necessary detailed understanding are improving rapidly, and futurist Ray Kurzweil in the book The Singularity Is Near predicts that a map of sufficient quality will become available on a similar timescale to the computing power required to emulate it."
+        }
+      ]
+    }
+  },
+  "transformers": {
+    "video_requirements": {
+      "topic": "Transformer architecture",
+      "main_objective": "Explain how the transformer architecture works internally.",
+      "category": "Technology",
+      "key_points": [
+        "Attention",
+        "Embeddings",
+        "Positional encoding",
+        "Inference"
+      ],
+      "narration_language": "Hindi",
+      "duration_minutes": 10,
+      "target_audience": "Experienced software developers",
+      "depth_level": "advanced",
+      "orientation": "landscape",
+      "visual_style": "clean 2D technical illustration",
+      "tone": "Engaging and educational",
+      "examples_required": true,
+      "research_required": true,
+      "special_instructions": null
+    },
+    "research_report": {
+      "topic": "Transformer architecture",
+      "overview": "The transformer architecture replaces recurrence with self‑attention, enabling parallel processing of sequences while preserving order through positional encodings. It uses multi‑head attention to compute context, scales dot‑products to stabilize gradients, and generates outputs via softmax‑based decoding, often enhanced by beam search or sampling.",
+      "sections": [
+        {
+          "title": "Attention",
+          "explanation": "Multi‑head self‑attention projects each token’s embedding into query, key, and value vectors using learned weight matrices. For each head, the query of a token is dotted with all keys, scaled by 1/√d_k, and passed through a softmax to produce attention weights. These weights weight the corresponding value vectors, producing a context‑aware representation. Multiple heads run in parallel, each learning a different linear projection, allowing the model to capture diverse relational patterns. The scaling factor prevents the dot‑products from growing large as dimensionality increases, which would push softmax into saturated regions and hinder gradient flow. Compared to recurrent models, attention has linear‑time parallelism for each layer and avoids sequential dependencies, yielding faster training and inference for long sequences. However, the naive self‑attention cost is quadratic in sequence length; sparse or local attention variants reduce this to linear or sub‑quadratic by limiting key‑value pairs considered per query.",
+          "question_numbers": [
+            1,
+            2,
+            5,
+            9
+          ],
+          "related_source_ids": [
+            1,
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Embeddings",
+          "explanation": "Token embeddings convert discrete tokens into dense vectors. Before the first attention layer, each token embedding is added to a positional encoding vector that encodes its position in the sequence. This sum is the input to the attention mechanism, ensuring that the model can distinguish identical tokens occurring at different positions.",
+          "question_numbers": [
+            3
+          ],
+          "related_source_ids": [
+            1
+          ]
+        },
+        {
+          "title": "Positional encoding",
+          "explanation": "Positional encodings are added to token embeddings to inject order information. In the original transformer, sinusoidal functions of different frequencies are used, providing a continuous representation that allows the model to extrapolate to longer sequences. Learned positional embeddings are another option, but they require explicit position indices. Positional information is preserved across layers because the same positional vectors are added at each layer’s input, and the attention mechanism itself is permutation‑invariant; thus, the positional signals must be re‑introduced at every depth.",
+          "question_numbers": [
+            3,
+            4
+          ],
+          "related_source_ids": [
+            1,
+            4
+          ]
+        },
+        {
+          "title": "Inference",
+          "explanation": "During inference, the transformer generates tokens autoregressively. At each step, the model computes logits for all vocabulary tokens via a linear projection of the final hidden state, then applies a softmax to obtain a probability distribution. Greedy decoding selects the token with the highest probability; sampling draws from the distribution, introducing randomness. Beam search keeps multiple partial hypotheses, expanding each by all possible next tokens and retaining the top‑k sequences based on cumulative log‑probabilities. Length penalties adjust scores to discourage overly short or long outputs. These strategies trade off speed, diversity, and quality: greedy decoding is fast but may miss better sequences; sampling yields diverse outputs but can produce incoherent text; beam search balances exploration and exploitation but is computationally heavier.",
+          "question_numbers": [
+            6,
+            7,
+            8
+          ],
+          "related_source_ids": [
+            5
+          ]
+        }
+      ],
+      "key_facts": [
+        {
+          "statement": "Multi‑head attention uses separate linear projections for queries, keys, and values, enabling parallel capture of different relational patterns.",
+          "source_ids": [
+            2
+          ],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "statement": "Scaling the dot‑product by 1/√d_k stabilizes gradients by keeping softmax inputs in a moderate range.",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "statement": "Token embeddings are summed with positional encodings before the first attention layer to provide order information.",
+          "source_ids": [
+            1
+          ],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "statement": "Inference uses a softmax over logits to produce a probability distribution for the next token, which is then sampled or selected by decoding strategy.",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "statement": "Beam search maintains multiple hypotheses and applies length penalties to improve sequence quality.",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        }
+      ],
+      "examples": [
+        {
+          "example": "A transformer decodes the expression \"3 + 5 * 2\" by attending to the operator tokens when computing the representation of each operand, illustrating how context is gathered across the sequence.",
+          "concept_explained": "Attention over arithmetic expression",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "example": "When translating \"I love you\" from English to French, the positional encodings help the model preserve word order, ensuring the output \"Je t'aime\" maintains the correct subject‑verb‑object structure.",
+          "concept_explained": "Positional encoding in translation",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "example": "A chatbot uses beam search to generate a polite reply to \"How are you?\", keeping multiple candidate responses and selecting the most probable one after considering length penalties.",
+          "concept_explained": "Beam search in chatbot response",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "example": "In summarizing a news article, attention weights highlight key sentences, showing which parts of the input the model focuses on when generating the summary.",
+          "concept_explained": "Attention weights in summarization",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        }
+      ],
+      "misconceptions": [
+        {
+          "misconception": "Attention is a single global operation rather than multiple heads",
+          "correction": "Attention is performed in parallel across several heads, each with its own query, key, and value projections, allowing the model to capture diverse relationships.",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "misconception": "Positional encoding is optional and can be omitted without impact",
+          "correction": "Without positional encodings, the self‑attention mechanism becomes permutation‑invariant, causing the model to lose order information and perform poorly on sequential tasks.",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "misconception": "Inference in transformers is deterministic and does not involve sampling or search",
+          "correction": "Inference can be deterministic (greedy decoding) or stochastic (sampling), and advanced strategies like beam search explicitly search over multiple candidate sequences.",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        }
+      ],
+      "uncertainties": [],
+      "sources": [
+        {
+          "id": 1,
+          "title": "Transformer (deep learning)",
+          "url": "https://en.wikipedia.org/wiki/Transformer_(deep_learning)",
+          "excerpt": "In deep learning, the transformer is a family of artificial neural network architectures based on the multi-head attention mechanism, in which input data such as text, images, or audio is  converted to a sequence of numerical representations called tokens, and each token is converted into a vector through an embedding layer. At each layer, each token is then contextualized within the scope of the context window with other (unmasked) tokens via a parallel multi-head attention mechanism, allowing the signal for key tokens to be amplified and less important tokens to be diminished. Because self-attention alone is permutation-invariant, transformers inject positional information, typically through positional encodings or learned positional embeddings, so token order can affect the output."
+        },
+        {
+          "id": 2,
+          "title": "Attention Is All You Need",
+          "url": "https://en.wikipedia.org/wiki/Attention_Is_All_You_Need",
+          "excerpt": "In the self-attention mechanism, queries (Q), keys (K), and values (V) are dynamically generated for each input sequence (typically limited by the size of the context window), allowing the model to focus on different parts of the input sequence at different steps. Multi-head attention enhances this process by introducing multiple parallel attention heads. Each attention head learns different linear projections of the Q, K, and V matrices. This allows the model to capture different aspects of the relationships between words in the sequence simultaneously, rather than focusing on a single aspect."
+        },
+        {
+          "id": 3,
+          "title": "Vision transformer",
+          "url": "https://en.wikipedia.org/wiki/Vision_transformer",
+          "excerpt": "A space attention layer is a self-attention layer where each query patch qx,y,t attends to only the key and value patches kx′,y′,t′,vx′,y′,t′ such that t=t′. Transformers measure the relationships between pairs of input tokens (words in the case of text strings), termed attention. The cost is quadratic in the number of tokens. For images, the basic unit of analysis is the pixel. However, computing relationships for every pixel pair in a typical image is prohibitive in terms of memory and computation. Instead, ViT computes relationships among pixels in various small sections of the image (e.g., 16x16 pixels), at a drastically reduced cost. The sections (with positional embeddings) are placed in a sequence. The embeddings are learnable vectors. Each section is arranged into a linear sequence and multiplied by the embedding matrix. The result, with the position embedding is fed to the transformer."
+        },
+        {
+          "id": 4,
+          "title": "Positional encoding",
+          "url": "https://en.wikipedia.org/wiki/Positional_encoding",
+          "excerpt": "The attention mechanism block in the original Transformer works as follows. It takes two input sequences x1Q,…,xℓqueryQ, and x1KV,…,xℓkey-valueKV, then computes three sequencesqi=xiQWQ,kj=xjKVWK,vj=xjKVWVthen computes attention logits by taking a dot-product, multiplying by a positive scalar λ, then adding a mask:zij=λ⏟scaleqikjT+mij⏟maskthen computes attention weights by taking a softmax:aij=ezij∑jezijthen computes output vectors by taking a weighted sum of the value vectors:oi=∑jaijvjThis is more succinctly written as O=softmax(λQKT+M)VThe scalar λ is usually selected to be 1/dK where dK is the dimension of the key vectors k1,…,kℓkey-value."
+        },
+        {
+          "id": 5,
+          "title": "Generative pre-trained transformer",
+          "url": "https://en.wikipedia.org/wiki/Generative_pre-trained_transformer",
+          "excerpt": "The computational and memory requirements of transformer-based models increase significantly as they scale to larger sizes and longer input sequences. The standard self-attention mechanism has a quadratic complexity with respect to input sequence length, as described in Attention Is All You Need. The transformer architecture for deep learning is the core technology of a GPT. Developed by researchers at Google, it was introduced in the paper \"Attention Is All You Need\", which was released in 2017. The transformer architecture solved many of the performance issues that were associated with older recurrent neural network (RNN) designs for natural language processing (NLP). The architecture's use of an attention mechanism allows models to process entire sequences of text at once, enabling the training of much larger and more sophisticated models. Available transformer-based NLP systems have been capable of processing, mining, organizing, connecting, contrasting, and summarizing texts as well as answering questions from textual input."
+        }
+      ]
+    }
+  },
+  "integration": {
+    "video_requirements": {
+      "topic": "Black holes",
+      "main_objective": "Viewers will understand what black holes are, how they form, and their key properties and effects.",
+      "category": "Science",
+      "key_points": [
+        "What a black hole is and its defining characteristics",
+        "How black holes form from massive stars",
+        "The concept of the event horizon and singularity",
+        "How black holes are detected and studied",
+        "Theoretical implications such as Hawking radiation",
+        "The impact of black holes on surrounding space"
+      ],
+      "narration_language": "Hindi",
+      "duration_minutes": 5,
+      "target_audience": "General audience",
+      "depth_level": "beginner",
+      "orientation": "landscape",
+      "visual_style": "cinematic space visualization",
+      "tone": "Engaging and educational",
+      "examples_required": true,
+      "research_required": true,
+      "special_instructions": null
+    },
+    "research_report": {
+      "topic": "Black holes",
+      "overview": "Black holes are regions of space where gravity is so strong that nothing, not even light, can escape. They form when massive stars collapse, create an event horizon and a singularity, and influence their surroundings through gravity and radiation. Scientists study them using observations of nearby matter, gravitational lensing, and theoretical predictions like Hawking radiation.",
+      "sections": [
+        {
+          "title": "What a black hole is and its defining characteristics",
+          "explanation": "A black hole is an astronomical body so compact that its gravity prevents anything, including light, from escaping. The boundary beyond which escape is impossible is called the event horizon. Inside the event horizon, general relativity predicts a central singularity where spacetime curvature becomes infinite. The defining characteristics are extreme gravity, an event horizon, and a singularity.",
+          "question_numbers": [
+            1
+          ],
+          "related_source_ids": [
+            1
+          ]
+        },
+        {
+          "title": "How black holes form from massive stars",
+          "explanation": "Massive stars exhaust nuclear fuel and their cores collapse under gravity. If the core mass exceeds a threshold (about 3 solar masses), the collapse cannot be halted by pressure and a black hole forms. This process often follows a supernova explosion, leaving a compact remnant that becomes a stellar‑mass black hole.",
+          "question_numbers": [
+            2
+          ],
+          "related_source_ids": [
+            3
+          ]
+        },
+        {
+          "title": "The concept of the event horizon and singularity",
+          "explanation": "The event horizon is the spherical surface where escape velocity equals the speed of light; crossing it traps objects but produces no local change. Inside, general relativity predicts a singularity—a point of infinite density and curvature. However, perturbations can cause chaotic oscillations near the singularity, and some quantum gravity models propose nonsingular cores.",
+          "question_numbers": [
+            3
+          ],
+          "related_source_ids": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "title": "How scientists detect and study black holes",
+          "explanation": "Black holes are detected indirectly by observing the motion of nearby matter. Techniques include Doppler measurements of gas orbiting the center of galaxies, reverberation mapping of spectral lines, and gravitational lensing of background stars. These methods reveal the mass and influence of the unseen object.",
+          "question_numbers": [
+            4
+          ],
+          "related_source_ids": [
+            5
+          ]
+        },
+        {
+          "title": "Theoretical implications such as Hawking radiation",
+          "explanation": "Stephen Hawking predicted that quantum effects cause black holes to emit radiation at a rate inversely proportional to their mass. Small black holes would evaporate rapidly, potentially producing detectable bursts of gamma rays. Hawking radiation has not yet been observed directly in space.",
+          "question_numbers": [
+            5
+          ],
+          "related_source_ids": [
+            6
+          ]
+        },
+        {
+          "title": "The impact of black holes on surrounding space",
+          "explanation": "Black holes warp spacetime, pulling in gas and stars. Their gravity can trigger accretion disks, jets, and high-energy emissions. In galactic centers, supermassive black holes influence star formation and galaxy evolution through feedback processes.",
+          "question_numbers": [
+            6
+          ],
+          "related_source_ids": [
+            5
+          ]
+        }
+      ],
+      "key_facts": [
+        {
+          "statement": "A black hole is a region where gravity is so strong that light cannot escape.",
+          "source_ids": [
+            1
+          ],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "statement": "The event horizon marks the point of no return for any object.",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "statement": "Stellar‑mass black holes form when massive stars collapse after a supernova.",
+          "source_ids": [
+            3
+          ],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "statement": "Supermassive black holes reside at the centers of most galaxies, including the Milky Way.",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "statement": "Hawking radiation predicts that black holes emit particles, leading to eventual evaporation.",
+          "source_ids": [
+            6
+          ],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "statement": "Black holes influence nearby matter through intense gravity, creating accretion disks and jets.",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        }
+      ],
+      "examples": [
+        {
+          "example": "A massive star undergoes a supernova, leaving behind a core that collapses into a black hole of a few solar masses.",
+          "concept_explained": "Stellar‑mass black hole formation",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "example": "Sagittarius A* is a supermassive black hole with a mass of about 4 million solar masses, located at the galaxy’s core.",
+          "concept_explained": "Supermassive black hole at Milky Way center",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "example": "A background star’s light is bent and magnified by a foreground black hole, revealing its presence.",
+          "concept_explained": "Gravitational lensing detection",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "example": "A primordial black hole with mass ~10^11 kg would evaporate over the age of the universe, emitting a burst of gamma rays at the end.",
+          "concept_explained": "Hawking radiation from microscopic black holes",
+          "source_ids": [
+            6
+          ],
+          "status": "Unverified — requires manual review"
+        }
+      ],
+      "misconceptions": [
+        {
+          "misconception": "Black holes are cosmic vacuum cleaners that swallow everything nearby",
+          "correction": "Black holes only capture matter that crosses the event horizon; objects can orbit safely at distances beyond it.",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "misconception": "The singularity is a point of infinite density that can be physically reached",
+          "correction": "General relativity predicts infinite curvature at the singularity, but quantum gravity suggests the singularity may be avoided or replaced by a finite core; no physical observer can reach it.",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        },
+        {
+          "misconception": "Hawking radiation has been directly observed in space",
+          "correction": "Hawking radiation has not yet been detected; it remains a theoretical prediction based on quantum field theory in curved spacetime.",
+          "source_ids": [],
+          "status": "Unverified — requires manual review"
+        }
+      ],
+      "uncertainties": [],
+      "sources": [
+        {
+          "id": 1,
+          "title": "Black hole",
+          "url": "https://en.wikipedia.org/wiki/Black_hole",
+          "excerpt": "A black hole is an astronomical body so compact that its gravity prevents anything, including light, from escaping. Albert Einstein's theory of general relativity, which describes gravitation as the curvature of spacetime, predicts that any sufficiently compact mass will form a black hole. The boundary of no escape is called the event horizon. In general relativity, crossing a black hole's event horizon traps an object inside but produces no locally detectable change. General relativity also predicts that every black hole should have a central singularity, where the curvature of spacetime is infinite."
+        },
+        {
+          "id": 2,
+          "title": "History of black hole physics",
+          "url": "https://en.wikipedia.org/wiki/History_of_black_hole_physics",
+          "excerpt": "Meanwhile, theoretical research on black holes was advancing. Before the 1970s, most physicists believed that the interior of a Schwarzschild black hole curved inwards towards a sharp point at the singularity. However, in the late 1960s, Soviet physicists Vladimir Belinskii, Isaak Khalatnikov, and Evgeny Lifshitz discovered that this model was only true when the spacetime inside the black hole had not been perturbed. Any perturbations, such as those caused by matter or radiation falling in, would cause space to oscillate chaotically near the singularity. Any matter falling in would experience intense tidal forces rapidly changing in direction, all while being compressed into an increasingly small volume. Physicists termed these oscillations Mixmaster dynamics, after a brand of mixer that was popular at the time that Belinskii, Khalatnikov, and Lifshitz made their discovery, because they have a similar effect on matter near a singularity as an electric mixer would have on dough."
+        },
+        {
+          "id": 3,
+          "title": "Black holes in fiction",
+          "url": "https://en.wikipedia.org/wiki/Black_holes_in_fiction",
+          "excerpt": "Black holes need not necessarily be stellar-mass; the decisive factor is whether sufficient mass is contained within a small enough space—the Schwarzschild radius. The principal mechanism of black hole formation is the gravitational collapse of a massive star, but other origins have been hypothesized, including so-called primordial black holes forming shortly after the Big Bang. Primordial black holes could theoretically be of virtually any conceivable size, though the smallest ones would by now have evaporated into nothing due to the quantum mechanical effect known as Hawking radiation."
+        },
+        {
+          "id": 4,
+          "title": "Gravitational singularity",
+          "url": "https://en.wikipedia.org/wiki/Gravitational_singularity",
+          "excerpt": "Although in theory, the interior of a Schwarzschild black hole curves inwards towards a sharp point at the singularity, this model is only true when the spacetime inside the black hole had not been perturbed. Any perturbations, such as those caused by matter or radiation falling in, would cause space to oscillate chaotically near the singularity. Any matter falling in would experience intense tidal forces rapidly changing in direction, all while being compressed into an increasingly small volume. To solve technical issues with general relativity, some models of gravity do not include black hole singularities. These theoretical black holes without singularities are called regular, or nonsingular, black holes. For example, the fuzzball model, based on string theory, models black holes using quantum microstates with no singularity or event horizon. The theory of loop quantum gravity proposes that the curvature and density at the center of a black hole is large, but not infinite."
+        },
+        {
+          "id": 5,
+          "title": "Supermassive black hole",
+          "url": "https://en.wikipedia.org/wiki/Supermassive_black_hole",
+          "excerpt": "What already have been observed directly in many systems are the lower non-relativistic velocities of matter orbiting further out from what are presumed to be black holes. Direct Doppler measures of water masers surrounding the nuclei of nearby galaxies have revealed a very fast Keplerian motion, only possible with a high concentration of matter in the center. Currently, the only known objects that can pack enough matter in such a small space are black holes, or things that will evolve into black holes within astrophysically short timescales. For active galaxies farther away, the width of broad spectral lines can be used to probe the gas orbiting near the event horizon. The technique of reverberation mapping uses variability of these lines to measure the mass and perhaps the spin of the black hole that powers active galaxies."
+        },
+        {
+          "id": 6,
+          "title": "Primordial black hole",
+          "url": "https://en.wikipedia.org/wiki/Primordial_black_hole",
+          "excerpt": "Lifetime, Hawking radiation and gamma-rays: One way to detect primordial black holes, or to constrain their mass and abundance, is by their Hawking radiation. Stephen Hawking theorized in 1974 that large numbers of such smaller primordial black holes might exist in the Milky Way in our galaxy's halo region. All black holes are theorized to emit Hawking radiation at a rate inversely proportional to their mass. Since this emission further decreases their mass, black holes with very small mass would experience runaway evaporation, creating a burst of radiation at the final phase, equivalent to a hydrogen bomb yielding millions of megatons of explosive force. A regular black hole (of about 3 solar masses) cannot lose all of its mass within the current age of the universe (instead taking about 1069 years to do so, even without any matter falling in). However, since primordial black holes are not formed by stellar core collapse, they may be of any size. A black hole with a mass of about 1011 kg would have a lifetime about equal to the age of the universe."
+        }
+      ]
+    },
+    "note": "Saved output of the live P1 -> P2 -> P3 run (tests/output/research_reports.json, Test 4)"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "heart": {
+    "topic": "How the human heart works",
+    "objective": "Explain how the human heart pumps blood through the body.",
+    "video_duration_minutes": 5,
+    "key_areas": [
+      "Heart chambers and valves",
+      "Blood circulation",
+      "Heartbeat",
+      "Basic cardiac cycle"
+    ],
+    "important_facts_to_cover": [
+      "Structure and function of the four heart chambers",
+      "Role of the atrioventricular and semilunar valves in preventing backflow",
+      "Sequence of electrical impulses that trigger a heartbeat",
+      "How blood flows from the body to the lungs and back to the body",
+      "Relationship between heart rate and cardiac output",
+      "Basic differences between systole and diastole"
+    ],
+    "examples_to_research": [
+      "A bicycle pump analogy to illustrate how the heart’s chambers contract and relax to move blood",
+      "A simple traffic light system analogy to explain valve opening and closing during the cardiac cycle"
+    ],
+    "misconceptions_to_clarify": [
+      "The belief that the heart has only one chamber",
+      "The idea that the heart’s valves are static and do not move during a heartbeat"
+    ],
+    "research_questions": [
+      "What are the four chambers of the heart and what is the primary function of each chamber?",
+      "How do the atrioventricular and semilunar valves work to ensure unidirectional blood flow?",
+      "What initiates the electrical impulse that causes the heart to beat?",
+      "How does the heart’s pumping action move blood through the pulmonary and systemic circuits?",
+      "What is the difference between systole and diastole in the cardiac cycle?",
+      "How does heart rate influence the amount of blood pumped per minute (cardiac output)?"
+    ]
+  },
+  "ai_beginners": {
+    "topic": "How Artificial Intelligence works",
+    "objective": "Explain how AI learns from data to make predictions.",
+    "video_duration_minutes": 2,
+    "key_areas": [
+      "Machine learning",
+      "Training data",
+      "Predictions"
+    ],
+    "important_facts_to_cover": [
+      "What is a machine learning model and how it is built from data",
+      "How training data is used to teach the model to recognize patterns",
+      "The process by which a trained model generates predictions on new inputs",
+      "The role of evaluation and feedback in improving prediction accuracy"
+    ],
+    "examples_to_research": [
+      "A spam filter that learns from examples of spam and non‑spam emails to predict whether a new email is spam",
+      "A recommendation system that uses past user ratings to predict which movies a user might like"
+    ],
+    "misconceptions_to_clarify": [
+      "AI can understand content like a human",
+      "AI makes decisions independently without any data",
+      "AI always gives perfect predictions"
+    ],
+    "research_questions": [
+      "What is a machine learning model and how is it constructed from data?",
+      "How does training data enable a model to learn patterns?",
+      "In what way does a trained model generate predictions on new inputs?",
+      "How does evaluation and feedback improve the accuracy of predictions?"
+    ]
+  },
+  "transformers": {
+    "topic": "Transformer architecture",
+    "objective": "Explain how the transformer architecture works internally.",
+    "video_duration_minutes": 10,
+    "key_areas": [
+      "Attention",
+      "Embeddings",
+      "Positional encoding",
+      "Inference"
+    ],
+    "important_facts_to_cover": [
+      "Mechanism of multi‑head self‑attention and its linear complexity reduction",
+      "Role of query, key, value projections and scaling factor",
+      "How token embeddings are combined with positional encodings before attention",
+      "The process of generating outputs during inference, including beam search and length penalties"
+    ],
+    "examples_to_research": [
+      "A transformer decoding a simple arithmetic expression to illustrate attention over input tokens",
+      "Using a language model to translate a short sentence, showing positional encoding effects",
+      "A chatbot generating a response with beam search, highlighting inference choices",
+      "A summarization task where attention weights reveal key sentence importance"
+    ],
+    "misconceptions_to_clarify": [
+      "Attention is a single global operation rather than multiple heads",
+      "Positional encoding is optional and can be omitted without impact",
+      "Inference in transformers is deterministic and does not involve sampling or search"
+    ],
+    "research_questions": [
+      "How does multi‑head self‑attention compute context for each token using query, key, and value projections?",
+      "What is the purpose of scaling the dot‑product in attention and how does it affect gradients?",
+      "In what way do token embeddings and positional encodings combine before the first attention layer?",
+      "How does the transformer architecture ensure that positional information is preserved across layers?",
+      "What are the computational advantages of the transformer’s attention mechanism compared to recurrent models?",
+      "During inference, how does the transformer generate the next token and what role does the softmax distribution play?",
+      "How do beam search and length penalties influence the quality of generated sequences?",
+      "What are the trade‑offs between greedy decoding and sampling strategies in transformer inference?",
+      "How does the transformer handle very long sequences, and what architectural modifications (e.g., sparse attention) address this?"
+    ]
+  }
+}

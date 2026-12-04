@@ -1,0 +1,168 @@
+{
+  "images": [
+    {
+      "shot_id": "SHOT_028",
+      "model": "gemini-3.1-flash-lite-image",
+      "request_settings": {
+        "type": "image",
+        "aspect_ratio": "16:9",
+        "image_size": "1K"
+      },
+      "prompt_path": "content-first (Phase 1)",
+      "started": "2026-12-02T11:26:15",
+      "status": "ok",
+      "latency_seconds": 7.28,
+      "file": "SHOT_028_flash_lite.jpg",
+      "format": "jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 645357,
+      "usage": {
+        "initial_input_tokens": 469,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 469
+          }
+        ],
+        "output_tokens_by_modality": [
+          {
+            "modality": "image",
+            "tokens": 1120
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_input_tokens": 469,
+        "total_output_tokens": 1659,
+        "total_thought_tokens": 0,
+        "total_tokens": 2128,
+        "total_tool_use_tokens": 0
+      },
+      "cost_usd": 0.03453,
+      "pipeline7_image_problems": []
+    },
+    {
+      "shot_id": "SHOT_028",
+      "model": "gemini-3.1-flash-image",
+      "request_settings": {
+        "type": "image",
+        "aspect_ratio": "16:9",
+        "image_size": "1K"
+      },
+      "prompt_path": "content-first (Phase 1)",
+      "started": "2026-12-02T11:26:22",
+      "status": "ok",
+      "latency_seconds": 12.94,
+      "file": "SHOT_028_flash.jpg",
+      "format": "jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 781057,
+      "usage": {
+        "initial_input_tokens": 469,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 469
+          }
+        ],
+        "output_tokens_by_modality": [
+          {
+            "modality": "image",
+            "tokens": 1120
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_input_tokens": 469,
+        "total_output_tokens": 1653,
+        "total_thought_tokens": 0,
+        "total_tokens": 2122,
+        "total_tool_use_tokens": 0
+      },
+      "cost_usd": 0.06903,
+      "pipeline7_image_problems": []
+    },
+    {
+      "shot_id": "SHOT_036",
+      "model": "gemini-3.1-flash-lite-image",
+      "request_settings": {
+        "type": "image",
+        "aspect_ratio": "16:9",
+        "image_size": "1K"
+      },
+      "prompt_path": "content-first (Phase 1)",
+      "started": "2026-12-02T11:26:35",
+      "status": "ok",
+      "latency_seconds": 5.83,
+      "file": "SHOT_036_flash_lite.jpg",
+      "format": "jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 636310,
+      "usage": {
+        "initial_input_tokens": 458,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 458
+          }
+        ],
+        "output_tokens_by_modality": [
+          {
+            "modality": "image",
+            "tokens": 1120
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_input_tokens": 458,
+        "total_output_tokens": 1631,
+        "total_thought_tokens": 0,
+        "total_tokens": 2089,
+        "total_tool_use_tokens": 0
+      },
+      "cost_usd": 0.03448,
+      "pipeline7_image_problems": []
+    },
+    {
+      "shot_id": "SHOT_036",
+      "model": "gemini-3.1-flash-image",
+      "request_settings": {
+        "type": "image",
+        "aspect_ratio": "16:9",
+        "image_size": "1K"
+      },
+      "prompt_path": "content-first (Phase 1)",
+      "started": "2026-12-02T11:26:41",
+      "status": "ok",
+      "latency_seconds": 13.93,
+      "file": "SHOT_036_flash.jpg",
+      "format": "jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 1021624,
+      "usage": {
+        "initial_input_tokens": 458,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 458
+          }
+        ],
+        "output_tokens_by_modality": [
+          {
+            "modality": "image",
+            "tokens": 1120
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_input_tokens": 458,
+        "total_output_tokens": 1625,
+        "total_thought_tokens": 0,
+        "total_tokens": 2083,
+        "total_tool_use_tokens": 0
+      },
+      "cost_usd": 0.06894,
+      "pipeline7_image_problems": []
+    }
+  ]
+}

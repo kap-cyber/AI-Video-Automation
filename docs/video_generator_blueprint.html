@@ -1,0 +1,1089 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Video Generator V1 Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500&display=swap">
+<style>
+/* Layout: a left-to-right production line drawn like an engineering blueprint —
+   one overview strip, then sections A–G as stacked bands, each stage a spec card. */
+:root {
+  --bg: #F3F6F7;
+  --surface: #FFFFFF;
+  --sunken: #E8EEF0;
+  --ink: #13212B;
+  --ink-2: #44535E;
+  --ink-3: #6B7984;
+  --line: #CCD6DB;
+  --grid: rgba(19, 33, 43, 0.045);
+
+  --done: #1E7F55;
+  --done-bg: #E1F2E9;
+  --now: #B8650F;
+  --now-bg: #FCEBD5;
+  --next: #5A6B7B;
+  --next-bg: #E4E9EE;
+  --ext: #5B4BC4;
+  --ext-bg: #ECE9FA;
+  --local: #0B7480;
+  --local-bg: #DDF1F2;
+  --warn: #A23A2A;
+  --warn-bg: #F8E3DF;
+
+  --f-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --f-hindi: "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif;
+
+  --r: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E161C; --surface: #15212A; --sunken: #1B2933; --ink: #E4ECF0; --ink-2: #AFBEC7; --ink-3: #85959F;
+    --line: #2B3D49; --grid: rgba(228, 236, 240, 0.04);
+    --done: #4CC48C; --done-bg: #143326; --now: #F2A54A; --now-bg: #3A2710; --next: #93A4B4; --next-bg: #222F3A;
+    --ext: #A497F2; --ext-bg: #262145; --local: #4FC3CC; --local-bg: #103136; --warn: #F08A78; --warn-bg: #3A1D18;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E161C; --surface: #15212A; --sunken: #1B2933; --ink: #E4ECF0; --ink-2: #AFBEC7; --ink-3: #85959F;
+  --line: #2B3D49; --grid: rgba(228, 236, 240, 0.04);
+  --done: #4CC48C; --done-bg: #143326; --now: #F2A54A; --now-bg: #3A2710; --next: #93A4B4; --next-bg: #222F3A;
+  --ext: #A497F2; --ext-bg: #262145; --local: #4FC3CC; --local-bg: #103136; --warn: #F08A78; --warn-bg: #3A1D18;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+  display: grid;
+  gap: 56px;
+}
+h1, h2, h3, h4 { font-family: var(--f-display); margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2rem, 4.4vw, 3.4rem); font-weight: 800; line-height: 1.04; }
+h2 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 700; line-height: 1.15; }
+h3 { font-size: 1.12rem; font-weight: 700; line-height: 1.25; }
+h4 { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); font-family: var(--f-body); }
+p { margin: 0; }
+.mono { font-family: var(--f-mono); }
+.hi { font-family: var(--f-hindi); }
+.lede { color: var(--ink-2); max-width: 68ch; font-size: 1.05rem; }
+.muted { color: var(--ink-3); }
+.small { font-size: 0.84rem; }
+ul.clean { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+ul.dots { margin: 0; padding-left: 18px; display: grid; gap: 2px; }
+ul.dots li::marker { color: var(--ink-3); }
+
+/* ---------- Pills, tags, legend ---------- */
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--f-mono); font-size: 0.72rem; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+  border: 1px solid transparent;
+}
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.p-done { color: var(--done); background: var(--done-bg); }
+.p-now { color: var(--now); background: var(--now-bg); border-color: var(--now); }
+.p-next { color: var(--next); background: var(--next-bg); }
+.tag {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: var(--f-mono); font-size: 0.7rem; padding: 2px 7px; border-radius: 4px;
+  white-space: nowrap; border: 1px dashed currentColor;
+}
+.t-ext { color: var(--ext); background: var(--ext-bg); }
+.t-local { color: var(--local); background: var(--local-bg); }
+.chip {
+  display: inline-block; font-family: var(--f-mono); font-size: 0.76rem;
+  padding: 3px 8px; border-radius: 5px; background: var(--sunken); color: var(--ink-2);
+  border: 1px solid var(--line); white-space: nowrap;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.legend {
+  display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center;
+  padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r);
+}
+.legend b { font-family: var(--f-body); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); font-weight: 600; margin-right: 4px; }
+
+/* ---------- Header ---------- */
+header.hero { display: grid; gap: 22px; }
+.eyebrow { font-family: var(--f-mono); font-size: 0.78rem; color: var(--ink-3); letter-spacing: 0.08em; text-transform: uppercase; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: end; }
+.prompt-box {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r);
+  padding: 16px 18px; display: grid; gap: 10px;
+}
+.prompt-box .q { font-family: var(--f-mono); font-size: 0.95rem; color: var(--ink); }
+.prompt-box .q::before { content: "> "; color: var(--ext); }
+.progress { display: grid; gap: 8px; }
+.bar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: var(--next-bg); border: 1px solid var(--line); }
+.bar span { display: block; height: 100%; }
+.bar .b-done { background: var(--done); }
+.bar .b-now { background: var(--now); }
+.progress-row { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.84rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+/* ---------- Overview flow strip ---------- */
+.scroll-x { overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; }
+.flow { display: flex; align-items: stretch; gap: 0; min-width: 1240px; }
+.node {
+  flex: 1 1 0; min-width: 0;
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: 8px;
+  padding: 10px 10px 9px; display: grid; gap: 6px; align-content: start; position: relative;
+}
+.node .n { font-family: var(--f-mono); font-size: 0.68rem; color: var(--ink-3); }
+.node .nm { font-family: var(--f-display); font-weight: 700; font-size: 0.92rem; line-height: 1.15; }
+.node svg { width: 22px; height: 22px; }
+.node.s-done { border-color: var(--done); }
+.node.s-done svg { color: var(--done); }
+.node.s-now { border-color: var(--now); border-width: 2.5px; background: var(--now-bg); }
+.node.s-now svg { color: var(--now); }
+.node.s-next { border-style: dashed; }
+.node.s-next svg { color: var(--next); }
+.node.s-user { border-color: var(--ink-3); }
+.node.s-user svg, .node.s-out svg { color: var(--ink); }
+.node.s-out { border-color: var(--ink); border-width: 2px; }
+.arrow { flex: 0 0 18px; display: grid; place-items: center; color: var(--ink-3); }
+.arrow svg { width: 16px; height: 16px; }
+.lanes { display: flex; min-width: 1240px; margin-top: 8px; gap: 6px; font-family: var(--f-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.lane { padding: 5px 8px; border-radius: 5px; text-align: center; border-top: 2px solid; }
+.lane.l-a { flex: 2; color: var(--ink-2); border-color: var(--ink-3); background: var(--sunken); }
+.lane.l-b { flex: 4; color: var(--ext); border-color: var(--ext); background: var(--ext-bg); }
+.lane.l-c { flex: 3; color: var(--ink-2); border-color: var(--next); background: var(--next-bg); }
+.lane.l-d { flex: 2; color: var(--local); border-color: var(--local); background: var(--local-bg); }
+.lane.l-e { flex: 1; color: var(--ink); border-color: var(--ink); background: var(--sunken); }
+
+/* ---------- Section frame ---------- */
+section.band { display: grid; gap: 20px; }
+.band-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; align-items: baseline; border-bottom: 1.5px solid var(--ink); padding-bottom: 10px; }
+.band-head .letter {
+  font-family: var(--f-display); font-weight: 800; font-size: 0.9rem;
+  width: 34px; height: 34px; display: grid; place-items: center;
+  border: 2px solid var(--ink); border-radius: 6px; grid-row: span 2; align-self: center;
+}
+.band-head p { color: var(--ink-2); grid-column: 2; }
+
+/* ---------- Spec cards ---------- */
+.cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r);
+  padding: 16px; display: grid; gap: 12px; align-content: start; min-width: 0;
+}
+.card.s-now { border: 2.5px solid var(--now); }
+.card.s-next { border-style: dashed; }
+.card-top { display: flex; justify-content: space-between; gap: 10px; align-items: start; }
+.card-top .id { display: grid; gap: 2px; }
+.card-top .stage { font-family: var(--f-mono); font-size: 0.72rem; color: var(--ink-3); }
+.card-top svg { width: 26px; height: 26px; flex: none; }
+.s-done .card-top svg { color: var(--done); }
+.s-now .card-top svg { color: var(--now); }
+.s-next .card-top svg { color: var(--next); }
+.io { display: grid; gap: 10px; }
+.io > div { display: grid; gap: 4px; }
+.io .out {
+  font-family: var(--f-mono); font-size: 0.82rem; color: var(--ink);
+  background: var(--sunken); border-radius: 6px; padding: 6px 9px; border: 1px solid var(--line);
+}
+.meta-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.note {
+  font-size: 0.85rem; padding: 9px 12px; border-radius: 7px;
+  background: var(--warn-bg); color: var(--warn); border: 1px solid currentColor;
+}
+.note strong { font-weight: 600; }
+.note.info { background: var(--sunken); color: var(--ink-2); border-color: var(--line); }
+
+/* ---------- Section A ---------- */
+.a-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) 44px minmax(0, 1.6fr); gap: 14px; align-items: center; }
+.a-arrow { display: grid; place-items: center; color: var(--ink-3); }
+.a-arrow svg { width: 30px; height: 30px; }
+.fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 6px; }
+.field { display: flex; justify-content: space-between; gap: 8px; font-family: var(--f-mono); font-size: 0.78rem; padding: 5px 8px; border-radius: 5px; background: var(--sunken); border: 1px solid var(--line); min-width: 0; }
+.field span:first-child { color: var(--ink); overflow-wrap: anywhere; }
+.field span:last-child { color: var(--ink-3); white-space: nowrap; }
+
+/* ---------- Storyboard feature ---------- */
+.feature {
+  background: var(--surface); border: 2.5px solid var(--now); border-radius: 14px;
+  padding: 20px; display: grid; gap: 20px;
+}
+.feature-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: start; }
+.feature-head .t { display: grid; gap: 6px; }
+.now-flag {
+  font-family: var(--f-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--bg); background: var(--now); padding: 6px 12px; border-radius: 6px; font-weight: 500;
+}
+.feature-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 20px; }
+.inputs { display: grid; gap: 8px; }
+.input-box { display: flex; gap: 10px; align-items: center; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--sunken); font-size: 0.9rem; }
+.input-box .mono { font-size: 0.78rem; color: var(--ink-3); margin-left: auto; }
+.shot-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.shot-fields .field span:last-child { white-space: normal; text-align: right; }
+.relation {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
+  padding: 14px; border-radius: 10px; border: 1.5px dashed var(--now); background: var(--now-bg);
+  font-family: var(--f-display); font-weight: 700; font-size: 1.05rem;
+}
+.relation .op { color: var(--now); font-family: var(--f-mono); font-weight: 500; }
+.split { display: grid; gap: 10px; }
+.scene-src {
+  padding: 12px 14px; border-radius: 8px; background: var(--sunken); border: 1px solid var(--line);
+  display: grid; gap: 6px;
+}
+.scene-src .hi { font-size: 0.98rem; line-height: 1.75; }
+.seg-a { background: color-mix(in srgb, var(--ext) 18%, transparent); border-radius: 3px; padding: 1px 2px; }
+.seg-b { background: color-mix(in srgb, var(--local) 20%, transparent); border-radius: 3px; padding: 1px 2px; }
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.shot { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); display: grid; min-width: 0; }
+.shot .meta { padding: 10px 12px; display: grid; gap: 6px; font-size: 0.84rem; }
+.shot .meta .hi { font-size: 0.9rem; line-height: 1.6; padding: 4px 6px; border-radius: 4px; }
+.shot.a .meta .hi { background: color-mix(in srgb, var(--ext) 14%, transparent); }
+.shot.b .meta .hi { background: color-mix(in srgb, var(--local) 16%, transparent); }
+.kv { display: flex; gap: 8px; font-family: var(--f-mono); font-size: 0.75rem; color: var(--ink-3); flex-wrap: wrap; }
+.kv b { color: var(--ink); font-weight: 500; }
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+/* placeholder "generated images" — always depict deep space, so they keep their own dark look in both themes */
+.img {
+  aspect-ratio: 16 / 9; max-width: 100%; position: relative; overflow: hidden;
+  background: #070B1A; color: #E8EEF8;
+}
+.img::after {
+  content: attr(data-label); position: absolute; left: 8px; bottom: 6px;
+  font-family: var(--f-mono); font-size: 0.68rem; color: #E8EEF8; background: rgba(7, 11, 26, 0.7);
+  padding: 2px 6px; border-radius: 3px;
+}
+.stars { position: absolute; inset: 0; background-image:
+  radial-gradient(1px 1px at 12% 22%, #fff 50%, transparent 51%),
+  radial-gradient(1px 1px at 72% 18%, #fff 50%, transparent 51%),
+  radial-gradient(1.5px 1.5px at 38% 74%, #cfe1ff 50%, transparent 51%),
+  radial-gradient(1px 1px at 86% 64%, #fff 50%, transparent 51%),
+  radial-gradient(1px 1px at 56% 40%, #fff 50%, transparent 51%),
+  radial-gradient(1.2px 1.2px at 22% 58%, #ffe9c4 50%, transparent 51%),
+  radial-gradient(1px 1px at 92% 34%, #fff 50%, transparent 51%); }
+.i-star { background: radial-gradient(circle at 50% 52%, #fff7d6 0 9%, #ffcf6b 14%, #ff8a1f 24%, rgba(255, 110, 20, 0.25) 36%, transparent 52%), #070B1A; }
+.i-collapse { background: radial-gradient(circle at 50% 52%, #fff 0 3%, #ffb347 6%, rgba(255, 120, 30, 0.5) 12%, rgba(120, 60, 200, 0.25) 24%, transparent 42%), #070B1A; }
+.i-hole { background:
+  radial-gradient(circle at 50% 52%, #000 0 13%, rgba(0, 0, 0, 0) 13.5%),
+  radial-gradient(ellipse 40% 9% at 50% 54%, rgba(255, 150, 40, 0) 30%, #ff9a2e 48%, #ffd28a 54%, rgba(255, 120, 20, 0.4) 64%, transparent 72%),
+  radial-gradient(circle at 50% 52%, rgba(0, 174, 239, 0.0) 12%, rgba(0, 174, 239, 0.55) 14.5%, transparent 19%),
+  #070B1A; }
+.i-horizon { background:
+  radial-gradient(circle at 50% 50%, #000 0 22%, rgba(120, 200, 255, 0.9) 23.5%, rgba(120, 200, 255, 0) 27%),
+  radial-gradient(circle at 50% 50%, rgba(91, 75, 196, 0.35) 0 40%, transparent 60%),
+  #070B1A; }
+
+/* ---------- Section C / D ---------- */
+.media-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.thumbs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.thumbs .img { border-radius: 5px; }
+.wave-list { display: grid; gap: 6px; }
+.wave-row { display: grid; grid-template-columns: 82px minmax(0, 1fr) 52px; gap: 8px; align-items: center; font-family: var(--f-mono); font-size: 0.74rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.wave { height: 22px; display: flex; align-items: center; gap: 2px; }
+.wave i { flex: 1; background: var(--ext); border-radius: 2px; opacity: 0.85; }
+.kb { position: relative; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 6px; overflow: hidden; }
+.kb .img { position: absolute; inset: 0; aspect-ratio: auto; transform-origin: 50% 52%; }
+.kb .frame { position: absolute; inset: 12%; border: 1.5px dashed #ffd28a; border-radius: 3px; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .kb .img { animation: kenburns 7s ease-in-out infinite alternate; }
+}
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.28) translate(-3%, 1%); } }
+.formula { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-family: var(--f-mono); font-size: 0.78rem; }
+.formula .op { color: var(--ink-3); }
+
+.timing { display: grid; gap: 8px; }
+.trow { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 10px; align-items: center; font-size: 0.8rem; }
+.trow > span { font-family: var(--f-mono); font-size: 0.74rem; color: var(--ink-2); }
+.tbar { display: flex; gap: 3px; height: 26px; }
+.tbar div { border-radius: 4px; display: grid; place-items: center; font-family: var(--f-mono); font-size: 0.68rem; color: var(--ink); white-space: nowrap; overflow: hidden; font-variant-numeric: tabular-nums; }
+.tbar.est div { background: var(--sunken); border: 1px dashed var(--ink-3); }
+.tbar.act div { background: var(--done-bg); border: 1px solid var(--done); }
+
+.prod-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.tracks { display: grid; gap: 6px; }
+.track { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px; align-items: center; font-family: var(--f-mono); font-size: 0.72rem; color: var(--ink-2); }
+.track .lanebar { height: 20px; border-radius: 4px; position: relative; background: var(--sunken); border: 1px solid var(--line); overflow: hidden; }
+.lanebar .seg { position: absolute; top: 2px; bottom: 2px; border-radius: 3px; }
+.lanebar .vo { background: var(--ext); opacity: 0.8; }
+.lanebar .mu { background: var(--local); opacity: 0.55; }
+.lanebar .fx { background: var(--now); opacity: 0.85; }
+.lanebar .mix { background: linear-gradient(90deg, var(--ext), var(--local)); opacity: 0.75; }
+.spec { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; font-size: 0.86rem; }
+.spec dt { font-family: var(--f-mono); font-size: 0.76rem; color: var(--ink-3); padding-top: 2px; }
+.spec dd { margin: 0; font-weight: 500; }
+.trans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.trans div { display: grid; gap: 4px; justify-items: center; font-family: var(--f-mono); font-size: 0.7rem; color: var(--ink-2); }
+.trans svg { width: 100%; height: 34px; }
+
+/* ---------- Section E ---------- */
+.final {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 22px; align-items: center;
+  background: var(--surface); border: 2px solid var(--ink); border-radius: 14px; padding: 20px;
+}
+.player { border-radius: 8px; overflow: hidden; border: 1px solid var(--line); display: grid; }
+.player .img { border-radius: 0; }
+.player .ctrl { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--sunken); font-family: var(--f-mono); font-size: 0.74rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.player .track-line { flex: 1; height: 4px; border-radius: 2px; background: var(--line); position: relative; }
+.player .track-line::before { content: ""; position: absolute; inset: 0 62% 0 0; background: var(--ink); border-radius: 2px; }
+.features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; }
+.features li { display: flex; gap: 8px; align-items: baseline; }
+.features li::before { content: "▸"; color: var(--ink-3); font-size: 0.8rem; }
+
+/* ---------- Section F ---------- */
+.status-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr); gap: 14px; }
+.col { border-radius: var(--r); padding: 16px; display: grid; gap: 12px; align-content: start; background: var(--surface); border: 1px solid var(--line); }
+.col.c-done { border-top: 4px solid var(--done); }
+.col.c-now { border-top: 4px solid var(--now); }
+.col.c-next { border-top: 4px solid var(--next); }
+.col h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.col h3 .count { font-family: var(--f-mono); font-size: 0.8rem; color: var(--ink-3); font-weight: 400; }
+.checklist li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 6px; font-size: 0.9rem; }
+.checklist li::before { font-family: var(--f-mono); }
+.c-done .checklist li::before { content: "✓"; color: var(--done); font-weight: 600; }
+.c-now .checklist li::before { content: "◐"; color: var(--now); }
+ol.next-list { margin: 0; padding: 0; list-style: none; counter-reset: n; display: grid; gap: 3px; }
+ol.next-list li { counter-increment: n; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 6px; font-size: 0.88rem; }
+ol.next-list li::before { content: counter(n, decimal-leading-zero); font-family: var(--f-mono); font-size: 0.74rem; color: var(--ink-3); padding-top: 2px; }
+ol.next-list li.grp { grid-template-columns: 1fr; margin-top: 6px; }
+ol.next-list li.grp::before { content: none; }
+ol.next-list li.grp span { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); font-weight: 600; }
+
+.phases { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; min-width: 980px; position: relative; }
+.phase { display: grid; gap: 8px; padding: 0 10px; align-content: start; position: relative; }
+.phase .dot { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-family: var(--f-mono); font-size: 0.78rem; font-weight: 500; border: 2px solid var(--next); background: var(--surface); color: var(--next); position: relative; z-index: 1; }
+.phase.ph-now .dot { border-color: var(--now); background: var(--now); color: var(--bg); }
+.phase::before { content: ""; position: absolute; top: 15px; left: 0; right: 0; height: 2px; background: var(--line); }
+.phase:first-child::before { left: 25px; }
+.phase:last-child::before { right: calc(100% - 25px); }
+.phase h4 { color: var(--ink); font-size: 0.8rem; }
+.phase p { font-size: 0.84rem; color: var(--ink-2); }
+
+/* ---------- Section G ---------- */
+.stack { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.stack .card { gap: 10px; }
+.stack li { display: flex; justify-content: space-between; gap: 6px; font-size: 0.88rem; align-items: baseline; }
+.stack li .tag { font-size: 0.64rem; }
+.not-used { display: flex; flex-wrap: wrap; gap: 6px; }
+.not-used span { font-family: var(--f-mono); font-size: 0.74rem; padding: 3px 8px; border-radius: 5px; border: 1px solid var(--line); color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--warn); }
+
+.code-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+pre.tree {
+  margin: 0; font-family: var(--f-mono); font-size: 0.8rem; line-height: 1.6;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r);
+  padding: 16px 18px; overflow-x: auto; color: var(--ink-2);
+}
+pre.tree b { color: var(--ink); font-weight: 500; }
+pre.tree .d { color: var(--done); }
+pre.tree .w { color: var(--now); }
+.layers { display: grid; gap: 10px; }
+.layer { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.layer .mono { font-size: 0.8rem; color: var(--ink); font-weight: 500; }
+.layer p { font-size: 0.88rem; color: var(--ink-2); }
+
+.decisions { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 10px; }
+.decision { padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; display: grid; gap: 4px; align-content: start; }
+.decision .k { font-family: var(--f-mono); font-size: 0.68rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.08em; }
+.decision p { font-weight: 600; font-family: var(--f-display); font-size: 0.98rem; line-height: 1.3; }
+.decision.no p { color: var(--warn); }
+
+footer { color: var(--ink-3); font-size: 0.82rem; border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .stack { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .media-grid, .prod-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .status-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .status-grid .c-next { grid-column: 1 / -1; }
+}
+@media (max-width: 860px) {
+  .hero-grid, .feature-grid, .final, .code-grid { grid-template-columns: minmax(0, 1fr); }
+  .a-grid { grid-template-columns: minmax(0, 1fr); }
+  .a-arrow { transform: rotate(90deg); }
+  .stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .wrap { gap: 44px; padding-block: 28px 48px; }
+  .media-grid, .prod-grid, .status-grid, .stack, .opts, .shots, .shot-fields, .features { grid-template-columns: minmax(0, 1fr); }
+  .status-grid .c-next { grid-column: auto; }
+  .layer { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .trow { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .feature { padding: 14px; }
+}
+a { color: var(--ext); }
+:focus-visible { outline: 2px solid var(--ext); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v4h4M9 12h6M9 15.5h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-script" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 9h17M8 4v5M13 4v5" stroke="currentColor" stroke-width="1.8"/><path d="M7 13h10M7 16.5h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 1.8-.8 1.8-1.6 0-1.2-1-1.4-1-2.5 0-.9.7-1.4 1.6-1.4H17a3.5 3.5 0 0 0 3.5-3.5C20.5 7 16.7 3.5 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="11" r="1.3" fill="currentColor"/><circle cx="11" cy="7.6" r="1.3" fill="currentColor"/><circle cx="15.3" cy="8.4" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-frames" viewBox="0 0 24 24"><rect x="3" y="5" width="8" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="5" width="8" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13" width="8" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="8" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="9.5" r="1.8" fill="currentColor"/><path d="M4 17l5-4.5 3.5 3 3-2.5 4.5 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10M21 12h0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-motion" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="8" y="8.5" width="8" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/><path d="M5.5 7l2.5 2M18.5 7L16 9M5.5 17l2.5-2M18.5 17L16 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-mix" viewBox="0 0 24 24"><path d="M6 4v16M12 4v16M18 4v16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="4" y="13" width="4" height="3" rx="1" fill="currentColor"/><rect x="10" y="7" width="4" height="3" rx="1" fill="currentColor"/><rect x="16" y="11" width="4" height="3" rx="1" fill="currentColor"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 4v16M16.5 4v16M3.5 8h4M3.5 12h4M3.5 16h4M16.5 8h4M16.5 12h4M16.5 16h4" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></symbol>
+    <symbol id="i-trans" viewBox="0 0 24 24"><rect x="3" y="6" width="9" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="12" y="6" width="9" height="12" rx="1.5" fill="currentColor" opacity="0.35"/><path d="M12 6v12" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+  <!-- ================= HEADER ================= -->
+  <header class="hero">
+    <div class="eyebrow">video_generation · V1 architecture &amp; roadmap</div>
+    <div class="hero-grid">
+      <div style="display:grid; gap:14px">
+        <h1>AI Educational Video Generator</h1>
+        <p class="lede">One prompt in, one finished Hindi educational MP4 out. LLM pipelines plan, research, script and storyboard the video. AI images and Hindi text-to-speech supply the media, and FFmpeg animates, mixes and assembles it on the local machine.</p>
+      </div>
+      <div style="display:grid; gap:14px">
+        <div class="prompt-box">
+          <h4>Example user prompt</h4>
+          <p class="q">Explain how black holes work in Hindi in a one-minute educational video.</p>
+        </div>
+        <div class="progress">
+          <div class="bar" role="img" aria-label="5 of 12 production stages complete, 1 in progress, 6 upcoming">
+            <span class="b-done" style="width:41.67%"></span><span class="b-now" style="width:8.33%"></span>
+          </div>
+          <div class="progress-row">
+            <span><b style="color:var(--done)">5</b> stages completed</span>
+            <span><b style="color:var(--now)">1</b> in progress (Storyboard)</span>
+            <span><b>6</b> upcoming</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="legend" aria-label="Legend">
+      <b>Legend</b>
+      <span class="pill p-done">Completed</span>
+      <span class="pill p-now">Currently developing</span>
+      <span class="pill p-next">Upcoming</span>
+      <span class="tag t-ext">◆ External AI service</span>
+      <span class="tag t-local">■ Local processing</span>
+    </div>
+
+    <!-- Overview flow -->
+    <div class="scroll-x" role="region" aria-label="End-to-end flow" tabindex="0">
+      <div class="flow">
+        <div class="node s-user"><svg><use href="#i-chat"/></svg><span class="n">INPUT</span><span class="nm">User Prompt</span></div>
+        <div class="arrow"><svg><use href="#i-arrow"/></svg></div>
+        <div class="node s-done"><svg><use href="#i-list"/></svg><span class="n">01 · LLM</span><span class="nm">Video Requirements</span></div>
+        <div class="arrow"><svg><use href="#i-arrow"/></svg></div>
+        <div class="node s-done"><svg><use href="#i-search"/></svg><span class="n">02–03 · LLM</span><span class="nm">Research</span></div>
+        <div class="arrow"><svg><use href="#i-arrow"/></svg></div>
+        <div class="node s-done"><svg><use href="#i-script"/></svg><span class="n">04 · LLM</span><span class="nm">Hindi Script</span></div>
+        <div class="arrow"><svg><use href="#i-arrow"/></svg></div>
+        <div class="node s-done"><svg><use href="#i-palette"/></svg><span class="n">05 · LLM</span><span class="nm">Visual Planning</span></div>
+        <div class="arrow"><svg><use href="#i-arrow"/></svg></div>
+        <div class="node s-now"><svg><use href="#i-frames"/></svg><span class="n">06 · LLM · NOW</span><span class="nm">Storyboard</span></div>
+        <div class="arrow"><svg><use href="#i-arrow"/></svg></div>
+        <div class="node s-next"><svg><use href="#i-image"/></svg><span class="n">07 · API</span><span class="nm">Image Generation</span></div>
+        <div class="arrow"><svg><use href="#i-arrow"/></svg></div>
+        <div class="node s-next"><svg><use href="#i-wave"/></svg><span class="n">08 · TTS API</span><span class="nm">Narration</span></div>
+        <div class="arrow"><svg><use href="#i-arrow"/></svg></div>
+        <div class="node s-next"><svg><use href="#i-motion"/></svg><span class="n">09 · FFmpeg</span><span class="nm">Image Animation</span></div>
+        <div class="arrow"><svg><use href="#i-arrow"/></svg></div>
+        <div class="node s-next"><svg><use href="#i-mix"/></svg><span class="n">10 · FFmpeg</span><span class="nm">Audio Mixing</span></div>
+        <div class="arrow"><svg><use href="#i-arrow"/></svg></div>
+        <div class="node s-next"><svg><use href="#i-film"/></svg><span class="n">11 · FFmpeg</span><span class="nm">Video Assembly</span></div>
+        <div class="arrow"><svg><use href="#i-arrow"/></svg></div>
+        <div class="node s-out"><svg><use href="#i-play"/></svg><span class="n">OUTPUT</span><span class="nm">Final MP4</span></div>
+      </div>
+      <div class="lanes" aria-hidden="true">
+        <div class="lane l-a">A · Input</div>
+        <div class="lane l-b">B · AI content pipeline</div>
+        <div class="lane l-c">C · Media generation</div>
+        <div class="lane l-d">D · Video production</div>
+        <div class="lane l-e">E · Output</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= SECTION A ================= -->
+  <section class="band" aria-labelledby="sec-a">
+    <div class="band-head">
+      <span class="letter">A</span>
+      <h2 id="sec-a">User input</h2>
+      <p>The user writes one prompt. The first LLM stage turns it into a structured <span class="mono">VideoRequirements</span> object that every later stage reads.</p>
+    </div>
+    <div class="a-grid">
+      <div class="card">
+        <h4>Single prompt</h4>
+        <p class="mono" style="font-size:0.92rem">"Explain how black holes work in Hindi in a one-minute educational video."</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">LangChain</span><span class="chip">LLM</span><span class="chip">Pydantic structured output</span></div>
+      </div>
+      <div class="a-arrow"><svg><use href="#i-arrow"/></svg></div>
+      <div class="card s-done">
+        <div class="card-top">
+          <div class="id"><span class="stage">schemas/video_requirements_schema.py</span><h3>VideoRequirements</h3></div>
+          <span class="pill p-done">Completed</span>
+        </div>
+        <div class="fields">
+          <div class="field"><span>topic</span><span>str</span></div>
+          <div class="field"><span>main_objective</span><span>str</span></div>
+          <div class="field"><span>category</span><span>str</span></div>
+          <div class="field"><span>key_points</span><span>list</span></div>
+          <div class="field"><span>narration_language</span><span>Hindi</span></div>
+          <div class="field"><span>duration_minutes</span><span>1–15</span></div>
+          <div class="field"><span>target_audience</span><span>str</span></div>
+          <div class="field"><span>depth_level</span><span>beginner…</span></div>
+          <div class="field"><span>orientation</span><span>landscape</span></div>
+          <div class="field"><span>visual_style</span><span>str</span></div>
+          <div class="field"><span>tone</span><span>str</span></div>
+          <div class="field"><span>examples_required</span><span>bool</span></div>
+          <div class="field"><span>research_required</span><span>bool</span></div>
+          <div class="field"><span>special_instructions</span><span>str | null</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION B ================= -->
+  <section class="band" aria-labelledby="sec-b">
+    <div class="band-head">
+      <span class="letter">B</span>
+      <h2 id="sec-b">AI content planning &amp; generation</h2>
+      <p>Six LangChain stages run in order. Each one is a prompt, a Pydantic schema and a chain, and each has its own independent test. All of them call <span class="mono">GPT-OSS 20B</span> on Groq.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card s-done">
+        <div class="card-top"><div class="id"><span class="stage">STAGE 1 · video_requirements.py</span><h3>Video Requirements</h3></div><svg><use href="#i-list"/></svg></div>
+        <div class="io">
+          <div><h4>Input</h4><p>User prompt</p></div>
+          <div><h4>Process</h4><ul class="dots small"><li>Understand user intent</li><li>Identify the educational topic</li><li>Determine video objectives</li><li>Extract video settings</li></ul></div>
+          <div><h4>Output</h4><span class="out">VideoRequirements</span></div>
+        </div>
+        <div class="meta-row"><span class="pill p-done">Completed</span><span class="tag t-ext">◆ Groq LLM</span></div>
+      </article>
+
+      <article class="card s-done">
+        <div class="card-top"><div class="id"><span class="stage">STAGE 2 · research_planning.py</span><h3>Research Planning</h3></div><svg><use href="#i-search"/></svg></div>
+        <div class="io">
+          <div><h4>Input</h4><p>Video requirements</p></div>
+          <div><h4>Process</h4><ul class="dots small"><li>Identify research questions</li><li>Identify key areas to cover</li><li>Pick important facts to include</li><li>Scale depth to the video duration</li></ul></div>
+          <div><h4>Output</h4><span class="out">ResearchPlan</span></div>
+        </div>
+        <div class="meta-row"><span class="pill p-done">Completed</span><span class="tag t-ext">◆ Groq LLM</span></div>
+      </article>
+
+      <article class="card s-done">
+        <div class="card-top"><div class="id"><span class="stage">STAGE 3 · research_report.py</span><h3>Research Report</h3></div><svg><use href="#i-doc"/></svg></div>
+        <div class="io">
+          <div><h4>Input</h4><p>Video requirements · Research plan</p></div>
+          <div><h4>Process</h4><ul class="dots small"><li>Write detailed educational content</li><li>Organize facts, concepts and examples</li></ul></div>
+          <div><h4>Output</h4><span class="out">Research Report (text)</span></div>
+        </div>
+        <p class="note"><strong>V1 limitation:</strong> research is written by the LLM and isn't checked against sources automatically. It has to be fact-checked by hand.</p>
+        <div class="meta-row"><span class="pill p-done">Completed</span><span class="tag t-ext">◆ Groq LLM</span></div>
+      </article>
+
+      <article class="card s-done">
+        <div class="card-top"><div class="id"><span class="stage">STAGE 4 · script_generation.py</span><h3>Hindi Video Script</h3></div><svg><use href="#i-script"/></svg></div>
+        <div class="io">
+          <div><h4>Input</h4><p>Video requirements · Research report</p></div>
+          <div><h4>Process</h4><ul class="dots small"><li>Turn research into narration</li><li>Split it into scenes: introduction, main content, conclusion</li><li>Keep a logical story flow</li></ul></div>
+          <div><h4>Output</h4><span class="out">VideoScript → scenes[ ] · narration · key_message</span></div>
+        </div>
+        <div class="meta-row"><span class="pill p-done">Completed</span><span class="tag t-ext">◆ Groq LLM</span></div>
+      </article>
+
+      <article class="card s-done">
+        <div class="card-top"><div class="id"><span class="stage">STAGE 5 · visual_style_guide.py</span><h3>Visual Style Guide</h3></div><svg><use href="#i-palette"/></svg></div>
+        <div class="io">
+          <div><h4>Input</h4><p>Video requirements · Research report · Video script</p></div>
+          <div><h4>Defines the look of the whole video</h4>
+            <div class="chips"><span class="chip">art_style</span><span class="chip">color_palette</span><span class="chip">lighting_style</span><span class="chip">environment_style</span><span class="chip">visual_mood</span><span class="chip">composition_guidelines</span><span class="chip">consistency_rules</span></div>
+          </div>
+          <div><h4>Output</h4><span class="out">VisualStyleGuide</span></div>
+        </div>
+        <p class="note info">Every image follows the same style, but backgrounds and framing can change from scene to scene.</p>
+        <div class="meta-row"><span class="pill p-done">Completed</span><span class="tag t-ext">◆ Groq LLM</span></div>
+      </article>
+
+      <article class="card s-now">
+        <div class="card-top"><div class="id"><span class="stage">STAGE 6 · storyboard_generation.py</span><h3>Storyboard Generation</h3></div><svg><use href="#i-frames"/></svg></div>
+        <div class="io">
+          <div><h4>Input</h4><p>Video requirements · Complete script · Visual style guide</p></div>
+          <div><h4>Process</h4><ul class="dots small"><li>Split script scenes into shots</li><li>Assign each shot its exact narration</li><li>Write an image prompt for each shot</li><li>Plan camera movement and transitions</li></ul></div>
+          <div><h4>Output</h4><span class="out">Storyboard → shots[ ]</span></div>
+        </div>
+        <div class="meta-row"><span class="pill p-now">In progress</span><span class="tag t-ext">◆ Groq LLM</span></div>
+      </article>
+    </div>
+
+    <!-- Storyboard feature -->
+    <div class="feature" aria-labelledby="sb-title">
+      <div class="feature-head">
+        <div class="t">
+          <span class="eyebrow">Stage 6 · current development stage</span>
+          <h2 id="sb-title">Storyboard: how the script becomes shots</h2>
+          <p class="lede">The LLM decides how many shots each scene needs. Each scene's narration is split into consecutive segments without rewriting it, and each segment is paired with one image.</p>
+        </div>
+        <span class="now-flag">◐ Building now</span>
+      </div>
+
+      <div class="relation" role="img" aria-label="One shot equals one narration segment equals one AI image">
+        <span>1 Shot</span><span class="op">→</span><span>1 Narration segment</span><span class="op">→</span><span>1 AI image</span><span class="op">→</span><span>1 Audio clip</span>
+      </div>
+
+      <div class="feature-grid">
+        <div style="display:grid; gap:16px; align-content:start">
+          <div class="inputs">
+            <h4>Pipeline inputs</h4>
+            <div class="input-box"><svg width="18" height="18"><use href="#i-list"/></svg>Video requirements<span class="mono">{video_requirements}</span></div>
+            <div class="input-box"><svg width="18" height="18"><use href="#i-script"/></svg>Complete video script<span class="mono">{video_script}</span></div>
+            <div class="input-box"><svg width="18" height="18"><use href="#i-palette"/></svg>Visual style guide<span class="mono">{visual_style_guide}</span></div>
+          </div>
+          <div style="display:grid; gap:8px">
+            <h4>Every StoryboardShot contains</h4>
+            <div class="shot-fields">
+              <div class="field"><span>shot_id</span><span>SHOT_001</span></div>
+              <div class="field"><span>script_scene_number</span><span>int</span></div>
+              <div class="field"><span>narration_segment</span><span>exact text</span></div>
+              <div class="field"><span>visual_description</span><span>str</span></div>
+              <div class="field"><span>image_prompt</span><span>str</span></div>
+              <div class="field"><span>camera_movement</span><span>str</span></div>
+              <div class="field"><span>transition</span><span>str</span></div>
+              <div class="field"><span>estimated_duration_seconds</span><span>float</span></div>
+            </div>
+          </div>
+          <div class="opts">
+            <div style="display:grid; gap:6px"><h4>Camera movement</h4><div class="chips"><span class="chip">Zoom in</span><span class="chip">Zoom out</span><span class="chip">Pan left</span><span class="chip">Pan right</span><span class="chip">Pan up</span><span class="chip">Pan down</span><span class="chip">Static</span></div></div>
+            <div style="display:grid; gap:6px"><h4>Transition</h4><div class="chips"><span class="chip">Cut</span><span class="chip">Fade</span><span class="chip">Crossfade</span><span class="chip">None</span></div></div>
+          </div>
+        </div>
+
+        <div class="split">
+          <h4>Example · script scene 2 split into two shots</h4>
+          <div class="scene-src">
+            <span class="mono small muted">VideoScript · scene 2 · "Formation of Black Holes"</span>
+            <p class="hi"><span class="seg-a">जब एक बहुत विशाल तारा अपना ईंधन समाप्त कर देता है, तो उसका केंद्र गुरुत्वाकर्षण के कारण सिकुड़ सकता है।</span> <span class="seg-b">यदि पर्याप्त द्रव्यमान एक छोटे क्षेत्र में केंद्रित हो जाए, तो ब्लैक होल बन सकता है।</span></p>
+          </div>
+          <div class="shots">
+            <div class="shot a">
+              <div class="img i-collapse" data-label="SHOT_003"><div class="stars"></div></div>
+              <div class="meta">
+                <p class="hi">जब एक बहुत विशाल तारा … सिकुड़ सकता है।</p>
+                <p class="small">A massive star's core collapsing inward under its own gravity.</p>
+                <div class="kv"><span>camera <b>zoom in</b></span><span>transition <b>crossfade</b></span><span>est <b>6.0 s</b></span></div>
+              </div>
+            </div>
+            <div class="shot b">
+              <div class="img i-hole" data-label="SHOT_004"><div class="stars"></div></div>
+              <div class="meta">
+                <p class="hi">यदि पर्याप्त द्रव्यमान … ब्लैक होल बन सकता है।</p>
+                <p class="small">A newly formed black hole with a glowing accretion disk.</p>
+                <div class="kv"><span>camera <b>zoom out</b></span><span>transition <b>cut</b></span><span>est <b>5.5 s</b></span></div>
+              </div>
+            </div>
+          </div>
+          <p class="small muted">Illustrative example based on the storyboard test script. The images are placeholders, not generated output.</p>
+        </div>
+      </div>
+
+      <div style="display:grid; gap:8px">
+        <h4>Validation still to build</h4>
+        <div class="chips">
+          <span class="chip">Every scene has ≥ 1 shot</span>
+          <span class="chip">Narration covered once, in order</span>
+          <span class="chip">Unique SHOT_### IDs</span>
+          <span class="chip">Image prompts complete</span>
+          <span class="chip">Allowed camera movements</span>
+          <span class="chip">Allowed transitions · final shot "None"</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION C ================= -->
+  <section class="band" aria-labelledby="sec-c">
+    <div class="band-head">
+      <span class="letter">C</span>
+      <h2 id="sec-c">Media generation</h2>
+      <p>Each storyboard shot gets its own image and its own narration audio clip. The motion comes from FFmpeg, not from an AI video model.</p>
+    </div>
+
+    <div class="media-grid">
+      <article class="card s-next">
+        <div class="card-top"><div class="id"><span class="stage">STAGE 7 · Image generation</span><h3>One image per shot</h3></div><svg><use href="#i-image"/></svg></div>
+        <div class="io">
+          <div><h4>Input</h4><p class="small">Shot image prompt · Visual style guide · Shot composition · Video orientation</p></div>
+          <div><h4>Process</h4><ul class="dots small"><li>Generate one image for each shot</li><li>Follow the style guide for consistency</li><li>Compose for the 16:9 frame</li></ul></div>
+        </div>
+        <div class="thumbs">
+          <div class="img i-star" data-label="Shot_001.png"><div class="stars"></div></div>
+          <div class="img i-collapse" data-label="Shot_002.png"><div class="stars"></div></div>
+          <div class="img i-hole" data-label="Shot_003.png"><div class="stars"></div></div>
+          <div class="img i-horizon" data-label="Shot_004.png"><div class="stars"></div></div>
+        </div>
+        <div class="meta-row"><span class="pill p-next">Upcoming</span><span class="tag t-ext">◆ Image generation API</span></div>
+      </article>
+
+      <article class="card s-next">
+        <div class="card-top"><div class="id"><span class="stage">STAGE 8 · Narration generation</span><h3>Hindi TTS per segment</h3></div><svg><use href="#i-wave"/></svg></div>
+        <div class="io">
+          <div><h4>Input</h4><p class="small">Narration segment · Language: Hindi · Voice settings</p></div>
+          <div><h4>Process</h4><ul class="dots small"><li>Text-to-speech for each segment</li><li>Save a separate audio file</li><li>Measure the real audio length</li></ul></div>
+        </div>
+        <div class="wave-list" aria-label="Example audio files">
+          <div class="wave-row"><span>Shot_001.wav</span><span class="wave"><i style="height:40%"></i><i style="height:75%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:60%"></i><i style="height:35%"></i><i style="height:80%"></i><i style="height:50%"></i><i style="height:70%"></i><i style="height:30%"></i></span><span>4.8 s</span></div>
+          <div class="wave-row"><span>Shot_002.wav</span><span class="wave"><i style="height:55%"></i><i style="height:85%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:95%"></i><i style="height:50%"></i><i style="height:65%"></i><i style="height:40%"></i><i style="height:75%"></i><i style="height:55%"></i></span><span>6.3 s</span></div>
+          <div class="wave-row"><span>Shot_003.wav</span><span class="wave"><i style="height:35%"></i><i style="height:60%"></i><i style="height:80%"></i><i style="height:50%"></i><i style="height:70%"></i><i style="height:90%"></i><i style="height:45%"></i><i style="height:60%"></i><i style="height:30%"></i><i style="height:50%"></i></span><span>5.1 s</span></div>
+        </div>
+        <p class="note info"><strong>Timing rule:</strong> the measured audio length becomes the final shot length. The storyboard's estimate is only a starting guess.</p>
+        <div class="meta-row"><span class="pill p-next">Upcoming</span><span class="tag t-ext">◆ Text-to-speech API</span></div>
+      </article>
+
+      <article class="card s-next">
+        <div class="card-top"><div class="id"><span class="stage">STAGE 9 · Image animation</span><h3>Still image → moving clip</h3></div><svg><use href="#i-motion"/></svg></div>
+        <div class="io">
+          <div><h4>Input</h4><p class="small">Generated image · Camera movement · Measured narration length</p></div>
+          <div><h4>FFmpeg motion</h4><div class="chips"><span class="chip">Ken Burns</span><span class="chip">Zoom in/out</span><span class="chip">Pan L/R</span><span class="chip">Pan up/down</span><span class="chip">Static</span></div></div>
+        </div>
+        <div class="kb" aria-label="Ken Burns zoom illustration">
+          <div class="img i-hole" data-label="zoom in · 5.1 s"><div class="stars"></div></div>
+          <div class="frame"></div>
+        </div>
+        <div class="formula"><span class="chip">Shot_003.png</span><span class="op">+</span><span class="chip">zoom in</span><span class="op">+</span><span class="chip">5.1 s</span><span class="op">→</span><span class="chip">clip_003.mp4</span></div>
+        <div class="meta-row"><span class="pill p-next">Upcoming</span><span class="tag t-local">■ FFmpeg</span></div>
+      </article>
+    </div>
+
+    <div class="card" style="gap:12px">
+      <h3>How shot timing is resolved</h3>
+      <div class="timing" aria-label="Estimated versus measured shot durations">
+        <div class="trow"><span>Storyboard estimate</span>
+          <div class="tbar est"><div style="flex:5">SHOT_001 · 5.0</div><div style="flex:6">SHOT_002 · 6.0</div><div style="flex:5.5">SHOT_003 · 5.5</div></div></div>
+        <div class="trow"><span>Measured TTS audio</span>
+          <div class="tbar act"><div style="flex:4.8">4.8 s</div><div style="flex:6.3">6.3 s</div><div style="flex:5.1">5.1 s</div></div></div>
+      </div>
+      <p class="small muted">Example values. Each clip's length follows its measured audio, so images change exactly when the narration moves to the next segment.</p>
+    </div>
+  </section>
+
+  <!-- ================= SECTION D ================= -->
+  <section class="band" aria-labelledby="sec-d">
+    <div class="band-head">
+      <span class="letter">D</span>
+      <h2 id="sec-d">Video production</h2>
+      <p>Python automates FFmpeg on the local machine to join the animated shots, apply transitions, mix three audio layers and encode the final file.</p>
+    </div>
+
+    <div class="prod-grid">
+      <article class="card s-next">
+        <div class="card-top"><div class="id"><span class="stage">STAGE 10a · Transitions</span><h3>Between animated shots</h3></div><svg><use href="#i-trans"/></svg></div>
+        <div class="io"><div><h4>Input</h4><p class="small">Animated clips · Storyboard transition for each shot</p></div></div>
+        <div class="trans" aria-label="Transition types">
+          <div><svg viewBox="0 0 60 34"><rect x="2" y="4" width="27" height="26" rx="3" fill="var(--next-bg)" stroke="var(--next)"/><rect x="31" y="4" width="27" height="26" rx="3" fill="var(--next)" opacity="0.7"/></svg>Cut</div>
+          <div><svg viewBox="0 0 60 34"><defs><linearGradient id="gf" x1="0" x2="1"><stop offset="0" stop-color="var(--next)"/><stop offset="0.5" stop-color="var(--ink)"/><stop offset="1" stop-color="var(--next)"/></linearGradient></defs><rect x="2" y="4" width="56" height="26" rx="3" fill="url(#gf)" opacity="0.75"/></svg>Fade</div>
+          <div><svg viewBox="0 0 60 34"><defs><linearGradient id="gc" x1="0" x2="1"><stop offset="0" stop-color="var(--next-bg)"/><stop offset="1" stop-color="var(--next)"/></linearGradient></defs><rect x="2" y="4" width="56" height="26" rx="3" fill="url(#gc)" stroke="var(--next)"/></svg>Crossfade</div>
+          <div><svg viewBox="0 0 60 34"><rect x="2" y="4" width="56" height="26" rx="3" fill="var(--next-bg)" stroke="var(--next)"/><path d="M50 10v14" stroke="var(--ink)" stroke-width="2"/></svg>None (end)</div>
+        </div>
+        <div class="io"><div><h4>Output</h4><span class="out">Transition-ready clips</span></div></div>
+        <div class="meta-row"><span class="pill p-next">Upcoming</span><span class="tag t-local">■ FFmpeg</span></div>
+      </article>
+
+      <article class="card s-next">
+        <div class="card-top"><div class="id"><span class="stage">STAGE 10b · Audio processing</span><h3>Three layers → one mix</h3></div><svg><use href="#i-mix"/></svg></div>
+        <div class="tracks" aria-label="Audio layers">
+          <div class="track"><span>Narration</span><div class="lanebar"><span class="seg vo" style="left:1%;width:30%"></span><span class="seg vo" style="left:33%;width:38%"></span><span class="seg vo" style="left:73%;width:26%"></span></div></div>
+          <div class="track"><span>Music</span><div class="lanebar"><span class="seg mu" style="left:0;width:100%"></span></div></div>
+          <div class="track"><span>Sound FX</span><div class="lanebar"><span class="seg fx" style="left:30%;width:4%"></span><span class="seg fx" style="left:70%;width:5%"></span></div></div>
+          <div class="track"><span style="color:var(--ink)">Final mix</span><div class="lanebar"><span class="seg mix" style="left:0;width:100%"></span></div></div>
+        </div>
+        <ul class="dots small">
+          <li><b>Primary:</b> Hindi narration from the script</li>
+          <li><b>Music:</b> educational background, kept quieter than the narration</li>
+          <li><b>Sound effects:</b> optional, scene-specific</li>
+          <li>Sync · volume adjustment · fade in/out</li>
+        </ul>
+        <div class="io"><div><h4>Output</h4><span class="out">Final synchronized audio track</span></div></div>
+        <div class="meta-row"><span class="pill p-next">Upcoming</span><span class="tag t-local">■ FFmpeg · audio tools</span></div>
+      </article>
+
+      <article class="card s-next">
+        <div class="card-top"><div class="id"><span class="stage">STAGE 11 · Video assembly</span><h3>Encode the final MP4</h3></div><svg><use href="#i-film"/></svg></div>
+        <div class="io">
+          <div><h4>Inputs</h4><p class="small">Animated clips · Transitions · Narration · Background music · Sound effects</p></div>
+          <div><h4>Process</h4><ul class="dots small"><li>Arrange shots in storyboard order</li><li>Sync each shot with its narration</li><li>Apply transitions and combine audio</li><li>Set resolution and frame rate, then encode</li></ul></div>
+        </div>
+        <dl class="spec">
+          <dt>Resolution</dt><dd>1280 × 720</dd>
+          <dt>Aspect</dt><dd>16:9 landscape</dd>
+          <dt>Format</dt><dd>MP4</dd>
+          <dt>Audio</dt><dd>Hindi narration + music + FX</dd>
+        </dl>
+        <div class="meta-row"><span class="pill p-next">Upcoming</span><span class="tag t-local">■ FFmpeg · Python</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= SECTION E ================= -->
+  <section class="band" aria-labelledby="sec-e">
+    <div class="band-head">
+      <span class="letter">E</span>
+      <h2 id="sec-e">Final output</h2>
+      <p>One prompt in, one finished educational video out.</p>
+    </div>
+    <div class="final">
+      <div class="player" aria-label="Final video illustration">
+        <div class="img i-horizon" data-label="Final Educational Video.mp4"><div class="stars"></div></div>
+        <div class="ctrl"><svg width="16" height="16"><use href="#i-play"/></svg><span>0:23</span><span class="track-line"></span><span>1:00</span><span>720p</span></div>
+      </div>
+      <div style="display:grid; gap:12px">
+        <h3>AI-generated educational video</h3>
+        <ul class="clean features">
+          <li>Educational content</li>
+          <li>Hindi narration</li>
+          <li>AI-generated visuals</li>
+          <li>Animated still images</li>
+          <li>Camera movement</li>
+          <li>Scene transitions</li>
+          <li>Background music</li>
+          <li>Sound effects</li>
+          <li>720p landscape, 16:9</li>
+          <li>MP4 file</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION F ================= -->
+  <section class="band" aria-labelledby="sec-f">
+    <div class="band-head">
+      <span class="letter">F</span>
+      <h2 id="sec-f">Project status</h2>
+      <p>Each pipeline is built and tested on its own before the pipelines are connected in <span class="mono">main.py</span>.</p>
+    </div>
+
+    <div class="status-grid">
+      <div class="col c-done">
+        <h3>Completed <span class="count">6</span></h3>
+        <ul class="clean checklist">
+          <li>Video Requirements pipeline</li>
+          <li>Research Planning pipeline</li>
+          <li>Research Report pipeline</li>
+          <li>Hindi Script Generation pipeline</li>
+          <li>Visual Style Guide pipeline</li>
+          <li>Independent tests for completed pipelines</li>
+        </ul>
+      </div>
+      <div class="col c-now">
+        <h3>Currently developing <span class="count">7</span></h3>
+        <ul class="clean checklist">
+          <li>Storyboard generation</li>
+          <li>Shot segmentation</li>
+          <li>Narration segment mapping</li>
+          <li>Image prompt generation</li>
+          <li>Camera movement planning</li>
+          <li>Transition planning</li>
+          <li>Storyboard validation</li>
+        </ul>
+      </div>
+      <div class="col c-next">
+        <h3>Next <span class="count">17 steps</span></h3>
+        <ol class="next-list">
+          <li class="grp"><span>Finish the storyboard</span></li>
+          <li>Finalize the storyboard pipeline</li>
+          <li>Test the storyboard independently</li>
+          <li>Validate scene coverage</li>
+          <li>Validate narration coverage and order</li>
+          <li>Validate shot IDs</li>
+          <li>Validate image prompts</li>
+          <li>Validate camera movements</li>
+          <li>Validate transitions</li>
+          <li class="grp"><span>Integrate</span></li>
+          <li>Connect the finished pipelines in main.py</li>
+          <li class="grp"><span>Media &amp; production</span></li>
+          <li>AI image generation</li>
+          <li>Hindi TTS generation</li>
+          <li>Image animation with FFmpeg</li>
+          <li>Transitions</li>
+          <li>Audio mixing</li>
+          <li>Full video assembly</li>
+          <li>Export the final MP4</li>
+          <li>Full end-to-end testing</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card" style="gap:16px">
+      <h3>Development strategy</h3>
+      <div class="scroll-x" role="region" aria-label="Development phases" tabindex="0">
+        <div class="phases">
+          <div class="phase ph-now"><span class="dot">1</span><h4>Build pipelines one at a time</h4><p>Develop and test each AI pipeline on its own.</p></div>
+          <div class="phase"><span class="dot">2</span><h4>Validate outputs</h4><p>Review real generated output and fix prompt and schema issues.</p></div>
+          <div class="phase"><span class="dot">3</span><h4>Integration</h4><p>Connect the pipelines through main.py.</p></div>
+          <div class="phase"><span class="dot">4</span><h4>Media generation</h4><p>Image generation and Hindi narration.</p></div>
+          <div class="phase"><span class="dot">5</span><h4>Video processing</h4><p>Animation, transitions, audio mixing, FFmpeg assembly.</p></div>
+          <div class="phase"><span class="dot">6</span><h4>End-to-end validation</h4><p>Start with videos of about one minute.</p></div>
+          <div class="phase"><span class="dot">7</span><h4>Optimization</h4><p>Quality, consistency, reliability, accuracy, speed, cost.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION G ================= -->
+  <section class="band" aria-labelledby="sec-g">
+    <div class="band-head">
+      <span class="letter">G</span>
+      <h2 id="sec-g">Technology &amp; software architecture</h2>
+      <p>A local Python application. API keys come from environment variables, files go to the local filesystem, and there are no servers to run.</p>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <h4>AI / LLM layer</h4>
+        <ul class="clean">
+          <li>Python <span class="tag t-local">local</span></li>
+          <li>LangChain <span class="tag t-local">local</span></li>
+          <li>Groq API <span class="tag t-ext">in use</span></li>
+          <li>GPT-OSS 20B <span class="tag t-ext">model</span></li>
+          <li>Gemini API <span class="chip">to evaluate</span></li>
+          <li>Ollama <span class="chip">local option</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Structured data</h4>
+        <ul class="clean">
+          <li>Pydantic schemas</li>
+          <li>JSON</li>
+          <li>Structured LLM output <span class="chip">json_schema</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>AI media generation</h4>
+        <ul class="clean">
+          <li>Image generation API <span class="tag t-ext">planned</span></li>
+          <li>Text-to-speech API <span class="tag t-ext">planned</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Video processing</h4>
+        <ul class="clean">
+          <li>FFmpeg <span class="tag t-local">local</span></li>
+          <li>Python automation</li>
+          <li>Ken Burns animation</li>
+          <li>Transitions</li>
+          <li>Audio sync &amp; mixing</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Infrastructure</h4>
+        <ul class="clean">
+          <li>Local Python app</li>
+          <li>Local filesystem</li>
+          <li>.env for API keys</li>
+        </ul>
+        <div class="not-used" aria-label="Not used in V1"><span>Database</span><span>Redis</span><span>Celery</span><span>Kubernetes</span><span>Cloud rendering</span></div>
+      </div>
+    </div>
+
+    <div class="code-grid">
+      <pre class="tree" aria-label="Project folder structure"><b>video_generation/</b>
+│
+├── <b>config/</b>
+│   └── llm_config.py
+│
+├── <b>schemas/</b>
+│   ├── video_requirements_schema.py   <span class="d">✓</span>
+│   ├── research_schema.py             <span class="d">✓</span>
+│   ├── script_schema.py               <span class="d">✓</span>
+│   ├── visual_style_guide_schema.py   <span class="d">✓</span>
+│   └── storyboard_schema.py           <span class="w">◐</span>
+│
+├── <b>prompts/</b>
+│   ├── video_requirements_prompt.py   <span class="d">✓</span>
+│   ├── research_planning_prompt.py    <span class="d">✓</span>
+│   ├── research_report_prompt.py      <span class="d">✓</span>
+│   ├── script_generation_prompt.py    <span class="d">✓</span>
+│   ├── visual_style_guide_prompt.py   <span class="d">✓</span>
+│   └── storyboard_prompt.py           <span class="w">◐</span>
+│
+├── <b>pipelines/</b>
+│   ├── video_requirements.py          <span class="d">✓</span>
+│   ├── research_planning.py           <span class="d">✓</span>
+│   ├── research_report.py             <span class="d">✓</span>
+│   ├── script_generation.py           <span class="d">✓</span>
+│   ├── visual_style_guide.py          <span class="d">✓</span>
+│   └── storyboard_generation.py       <span class="w">◐</span>
+│
+├── <b>tests/</b>          independent pipeline tests
+├── main.py         orchestration (later)
+├── .env            API keys
+└── requirements.txt</pre>
+
+      <div class="layers">
+        <h4>How the code is organized</h4>
+        <div class="layer"><span class="mono">schemas/</span><p>Pydantic models that define the structured output of each stage.</p></div>
+        <div class="layer"><span class="mono">prompts/</span><p>The LangChain prompt templates: the instructions each LLM stage receives.</p></div>
+        <div class="layer"><span class="mono">pipelines/</span><p>Each file builds one chain: prompt → LLM → structured output.</p></div>
+        <div class="layer"><span class="mono">config/</span><p>Creates the Groq, Gemini or Ollama model and reads API keys from <span class="mono">.env</span>.</p></div>
+        <div class="layer"><span class="mono">tests/</span><p>Runs each pipeline on its own with sample input.</p></div>
+        <div class="layer"><span class="mono">main.py</span><p>Will eventually run every stage in order, from prompt to MP4.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DECISIONS ================= -->
+  <section class="band" aria-labelledby="sec-dec">
+    <div class="band-head">
+      <span class="letter">★</span>
+      <h2 id="sec-dec">V1 architecture decisions</h2>
+      <p>Fixed scope for the first version, kept simple and cost-conscious.</p>
+    </div>
+    <div class="decisions">
+      <div class="decision"><span class="k">Scope</span><p>Educational videos only</p></div>
+      <div class="decision"><span class="k">Language</span><p>Hindi narration</p></div>
+      <div class="decision"><span class="k">Format</span><p>720p landscape, 16:9 MP4</p></div>
+      <div class="decision no"><span class="k">Excluded</span><p>No subtitles</p></div>
+      <div class="decision no"><span class="k">Excluded</span><p>No text overlays inside images</p></div>
+      <div class="decision no"><span class="k">Excluded</span><p>No AI video generation APIs</p></div>
+      <div class="decision"><span class="k">Visuals</span><p>One AI image per storyboard shot</p></div>
+      <div class="decision"><span class="k">Motion</span><p>Animate still images with FFmpeg</p></div>
+      <div class="decision no"><span class="k">Limitation</span><p>LLM research needs manual fact-checking</p></div>
+      <div class="decision"><span class="k">Testing</span><p>Start with videos of about one minute</p></div>
+      <div class="decision"><span class="k">Process</span><p>Test each pipeline before integration</p></div>
+      <div class="decision"><span class="k">Runtime</span><p>Python on the local filesystem</p></div>
+      <div class="decision no"><span class="k">Infrastructure</span><p>No unnecessary infrastructure</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>AI Educational Video Generator · V1 blueprint</span>
+    <span>Status as of November 2026 · Stage 6 (Storyboard) in progress</span>
+  </footer>
+</div>
+</body>
+</html>

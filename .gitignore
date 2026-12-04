@@ -1,0 +1,47 @@
+# Secrets: API keys live only in the local .env
+.env
+.env.*
+# ...but the key-free template is shared
+!.env.example
+
+# Other credential files
+credentials*.json
+service-account*.json
+*.pem
+*.key
+*.p12
+
+# Local environment and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+cache/
+
+# Shared stock-video library (downloaded clips + library.json)
+assets/stock_videos/
+
+# Generated runs, final videos and test artifacts
+output/
+videos/
+tests/output/
+
+# Generated media
+*.mp4
+*.mov
+*.wav
+*.mp3
+model_comparison/**/*.jpg
+model_comparison/**/*.png
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Editor and OS files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

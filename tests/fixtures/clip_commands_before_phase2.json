@@ -1,0 +1,112 @@
+{
+ "note": "Pipeline 10 clip commands captured before Phase 2A; effects-disabled rendering must stay byte-identical.",
+ "shots": {
+  "legacy": {
+   "shot_id": "SHOT_001",
+   "image_size": [
+    1376,
+    768
+   ],
+   "crop": [
+    1365,
+    767
+   ],
+   "render_frames": 300,
+   "camera_move": "pan_right"
+  },
+  "phase1": {
+   "shot_id": "SHOT_001",
+   "image_size": [
+    1376,
+    768
+   ],
+   "crop": [
+    1365,
+    767
+   ],
+   "render_frames": 300,
+   "camera_move": "pan_right",
+   "animation": "focus_sequence",
+   "focus_points": [
+    [
+     "a",
+     0.25,
+     0.4
+    ],
+    [
+     "b",
+     0.75,
+     0.6
+    ]
+   ],
+   "beats": [
+    [
+     1,
+     "a"
+    ],
+    [
+     2,
+     "b"
+    ]
+   ],
+   "beat_frames": [
+    0,
+    150
+   ]
+  }
+ },
+ "commands": {
+  "legacy": [
+   "-hide_banner",
+   "-y",
+   "-loop",
+   "1",
+   "-framerate",
+   "30",
+   "-i",
+   "images\\SHOT_001.jpg",
+   "-vf",
+   "crop=1365:767:5:0,scale=2560:1440:flags=lanczos:out_range=tv,zoompan=z='1.15':x='(iw-iw/zoom)*on/299':y='ih/2-(ih/zoom/2)':d=1:s=1280x720:fps=30,format=yuv420p,setsar=1",
+   "-frames:v",
+   "300",
+   "-r",
+   "30",
+   "-c:v",
+   "libx264",
+   "-preset",
+   "veryfast",
+   "-crf",
+   "12",
+   "-pix_fmt",
+   "yuv420p",
+   "-an",
+   "clips\\SHOT_001.mp4"
+  ],
+  "phase1": [
+   "-hide_banner",
+   "-y",
+   "-loop",
+   "1",
+   "-framerate",
+   "30",
+   "-i",
+   "images\\SHOT_001.jpg",
+   "-vf",
+   "crop=1365:767:5:0,scale=2560:1440:flags=lanczos:out_range=tv,zoompan=z='if(lt(on,132),1.2,if(lt(on,168),1.2,if(lt(on,299),1.2,1.2)))':x='max(0,min(iw-iw/zoom,if(lt(on,132),0.4167,if(lt(on,168),(0.4167+(0.1666)*((on-132)/36)*((on-132)/36)*(3-2*((on-132)/36))),if(lt(on,299),0.5833,0.5833)))*iw-iw/zoom/2))':y='max(0,min(ih-ih/zoom,if(lt(on,132),0.4167,if(lt(on,168),(0.4167+(0.1666)*((on-132)/36)*((on-132)/36)*(3-2*((on-132)/36))),if(lt(on,299),0.5833,0.5833)))*ih-ih/zoom/2))':d=1:s=1280x720:fps=30,format=yuv420p,setsar=1",
+   "-frames:v",
+   "300",
+   "-r",
+   "30",
+   "-c:v",
+   "libx264",
+   "-preset",
+   "veryfast",
+   "-crf",
+   "12",
+   "-pix_fmt",
+   "yuv420p",
+   "-an",
+   "clips\\SHOT_001.mp4"
+  ]
+ }
+}

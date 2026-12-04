@@ -1,0 +1,1349 @@
+{
+  "shots": [
+    {
+      "shot_id": "SHOT_001",
+      "script_scene_number": 1,
+      "narration_segment": "जब पैरों के नीचे की ज़मीन अचानक कांपने लगती है, तो ऐसा लगता है जैसे सब कुछ डोल गया हो।",
+      "visual_description": "A quiet suburban street and park ground trembling as small cracks form in the asphalt and soil.",
+      "image_prompt": "Ground-level view of a suburban asphalt road and adjacent grassy park undergoing ground shaking, with subtle surface fissures opening in the soil, fallen leaves scattering, and parked cars tilting slightly.",
+      "camera_movement": "zoom_in",
+      "transition": "cut",
+      "estimated_duration_seconds": 9.2,
+      "key_concept": "Ground shaking phenomenon",
+      "must_show": [
+        "fissures appearing on the asphalt road",
+        "trembling soil along grass border"
+      ],
+      "must_avoid": [
+        "bottomless chasm",
+        "volcanic lava"
+      ],
+      "focus_points": [
+        {
+          "label": "fissured road surface",
+          "x": 0.5,
+          "y": 0.7
+        }
+      ],
+      "animation": "push_to_focus"
+    },
+    {
+      "shot_id": "SHOT_002",
+      "script_scene_number": 1,
+      "narration_segment": "लेकिन भूकंप कोई रहस्यमयी घटना नहीं, बल्कि हमारी पृथ्वी की गहराइयों में चलने वाली एक स्वाभाविक भूगर्भीय प्रक्रिया है।",
+      "visual_description": "A cross-section cutaway showing subterranean rock formations stretching deep into the upper lithosphere.",
+      "image_prompt": "Geological cutaway view revealing the subsurface crust with layered sedimentary and crystalline rock strata descending deep beneath a peaceful mountain landscape.",
+      "camera_movement": "pan_down",
+      "transition": "cut",
+      "estimated_duration_seconds": 8.8,
+      "key_concept": "Subterranean geological origin",
+      "must_show": [
+        "stratified rocky crust layers",
+        "mountain terrain on top surface"
+      ],
+      "must_avoid": [
+        "magma explosion",
+        "magical symbols"
+      ],
+      "focus_points": [
+        {
+          "label": "rock strata cross-section",
+          "x": 0.5,
+          "y": 0.6
+        }
+      ],
+      "animation": "slow_drift"
+    },
+    {
+      "shot_id": "SHOT_003",
+      "script_scene_number": 1,
+      "narration_segment": "जब चट्टानों में खिंचाव की सीमा टूटती है, तो भारी ऊर्जा बाहर निकलती है।",
+      "visual_description": "Deep rock strata snapping along a fracture line as radiant amber energy bursts outward.",
+      "image_prompt": "Close-up cutaway of a deep tectonic rock fault fracturing under immense pressure, with fractured jagged bedrock edges releasing a bright spherical rupture glow.",
+      "camera_movement": "zoom_in",
+      "transition": "cut",
+      "estimated_duration_seconds": 6.5,
+      "key_concept": "Rupture releasing stored energy",
+      "must_show": [
+        "jagged fractured fault plane",
+        "burst of radial energy"
+      ],
+      "must_avoid": [
+        "smooth unbroken rock"
+      ],
+      "focus_points": [
+        {
+          "label": "fracture rupture zone",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "animation": "push_to_focus"
+    },
+    {
+      "shot_id": "SHOT_004",
+      "script_scene_number": 1,
+      "narration_segment": "इस वीडियो में हम समझेंगे कि भूकंप वास्तव में कैसे आते हैं, पृथ्वी की अंदरूनी बनावट इनमें क्या भूमिका निभाती है, और ज़मीन के भीतर पैदा हुई लहरें सतह तक कैसे पहुंचती हैं।",
+      "visual_description": "Wide isometric cutaway of Earth showing concentric shockwaves propagating from a deep focal point toward surface cities.",
+      "image_prompt": "Wide isometric geological cross-section of Earth's crust showing concentric spherical wave ripples traveling upward from a subterranean hypocenter point to rolling hills and a miniature city skyline on the surface.",
+      "camera_movement": "zoom_out",
+      "transition": "crossfade",
+      "estimated_duration_seconds": 15.2,
+      "key_concept": "Subterranean waves reaching surface",
+      "must_show": [
+        "subsurface hypocenter point",
+        "concentric wave arcs traveling to surface",
+        "surface landscape with settlements"
+      ],
+      "must_avoid": [
+        "flat 2D map"
+      ],
+      "focus_points": [
+        {
+          "label": "deep energy source",
+          "x": 0.5,
+          "y": 0.75
+        },
+        {
+          "label": "surface settlements",
+          "x": 0.5,
+          "y": 0.2
+        }
+      ],
+      "animation": "pull_back_reveal"
+    },
+    {
+      "shot_id": "SHOT_005",
+      "script_scene_number": 2,
+      "narration_segment": "भूकंप की शुरुआत पृथ्वी की गहरी परतों से होती है। सबसे ऊपर चट्टानों की पतली सख्त परत है जिसे क्रस्ट कहते हैं।",
+      "visual_description": "A cross-section wedge of the entire planet highlighting the thin solid crust at the very outer edge.",
+      "image_prompt": "A planetary quarter-pie cutaway of Earth floating in dark space, with sharp focus on the thin, brittle outermost crust layer composed of continental landmasses and oceanic basins.",
+      "camera_movement": "zoom_in",
+      "transition": "cut",
+      "estimated_duration_seconds": 10.2,
+      "key_concept": "Earth's outer crust layer",
+      "must_show": [
+        "thin brittle crust layer on the perimeter",
+        "Earth planetary cutaway wedge"
+      ],
+      "must_avoid": [
+        "atmosphere clouds blocking geology"
+      ],
+      "focus_points": [
+        {
+          "label": "outer crust perimeter",
+          "x": 0.5,
+          "y": 0.25
+        }
+      ],
+      "animation": "push_to_focus"
+    },
+    {
+      "shot_id": "SHOT_006",
+      "script_scene_number": 2,
+      "narration_segment": "इसके नीचे गर्म और गाढ़े पिघले पत्थर जैसा मैंटल है।",
+      "visual_description": "A cutaway view showing the massive mantle layer beneath the crust with dense viscous rock.",
+      "image_prompt": "Planetary cross-section focusing on the thick semi-solid rocky mantle situated directly below the thin crust, exhibiting dense silicate mineral texture and deep subterranean mass.",
+      "camera_movement": "pan_down",
+      "transition": "cut",
+      "estimated_duration_seconds": 4.6,
+      "key_concept": "The mantle layer",
+      "must_show": [
+        "thick mantle layer",
+        "distinct crust-mantle boundary"
+      ],
+      "must_avoid": [
+        "liquid ocean mantle",
+        "hollow earth"
+      ],
+      "focus_points": [
+        {
+          "label": "dense mantle zone",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "animation": "slow_drift"
+    },
+    {
+      "shot_id": "SHOT_007",
+      "script_scene_number": 2,
+      "narration_segment": "और गहराई में पिघले लोहे और निकल का बाहरी कोर है, जिसके केंद्र में ठोस धातु का भीतरी कोर मौजूद है।",
+      "visual_description": "A cutaway revealing the liquid outer core surrounding the dense solid metallic inner core.",
+      "image_prompt": "Deep geological planetary cutaway displaying the molten liquid iron-nickel outer core enclosing a solid crystalline metallic inner core sphere at the precise center of Earth.",
+      "camera_movement": "zoom_in",
+      "transition": "cut",
+      "estimated_duration_seconds": 9.7,
+      "key_concept": "Earth's core structure",
+      "must_show": [
+        "fluid outer core layer",
+        "solid spherical inner core"
+      ],
+      "must_avoid": [
+        "gaseous hollow core"
+      ],
+      "focus_points": [
+        {
+          "label": "fluid outer core",
+          "x": 0.35,
+          "y": 0.55
+        },
+        {
+          "label": "solid inner core center",
+          "x": 0.65,
+          "y": 0.55
+        }
+      ],
+      "animation": "focus_sequence",
+      "beats": [
+        {
+          "sentence": 1,
+          "focus": "solid inner core center"
+        }
+      ]
+    },
+    {
+      "shot_id": "SHOT_008",
+      "script_scene_number": 2,
+      "narration_segment": "सन उन्नीस सौ छत्तीस में वैज्ञानिक इंगे लेहमान ने भूकंपीय तरंगों के जरिए ही इस ठोस भीतरी कोर की खोज की थी।",
+      "visual_description": "Seismic refraction paths curving and bouncing across the boundary between the outer core and solid inner core.",
+      "image_prompt": "Planetary cutaway diagrammatic cross-section showing curved seismic wave refraction paths deflecting across the boundary between the liquid outer core and the dense solid inner core sphere.",
+      "camera_movement": "zoom_in",
+      "transition": "cut",
+      "estimated_duration_seconds": 10.2,
+      "key_concept": "Seismic wave discovery of inner core",
+      "must_show": [
+        "curved wave ray trajectories traversing the interior",
+        "distinct boundary of inner core"
+      ],
+      "must_avoid": [
+        "text labels",
+        "historical portrait drawings"
+      ],
+      "focus_points": [
+        {
+          "label": "inner core boundary deflection",
+          "x": 0.5,
+          "y": 0.55
+        }
+      ],
+      "animation": "push_to_focus"
+    },
+    {
+      "shot_id": "SHOT_009",
+      "script_scene_number": 2,
+      "narration_segment": "पृथ्वी के भीतर की जबरदस्त गर्मी मैंटल में संवहन धाराएं बनाती है, जो ऊपर की सतह को धीरे-धीरे हिलाती रहती हैं।",
+      "visual_description": "Slow circular convection loops churning inside the hot mantle beneath the fractured crust.",
+      "image_prompt": "A cross-sectional view of Earth's mantle illustrating huge slow convective circulation loops rising toward the lithosphere and descending back down into the depths.",
+      "camera_movement": "pan_up",
+      "transition": "crossfade",
+      "estimated_duration_seconds": 9.7,
+      "key_concept": "Mantle convection currents",
+      "must_show": [
+        "circular convective flow patterns in mantle",
+        "overlying tectonic crust blocks"
+      ],
+      "must_avoid": [
+        "surface weather clouds",
+        "surface fire"
+      ],
+      "focus_points": [
+        {
+          "label": "rising mantle convection loop",
+          "x": 0.5,
+          "y": 0.6
+        }
+      ],
+      "animation": "slow_drift"
+    },
+    {
+      "shot_id": "SHOT_010",
+      "script_scene_number": 3,
+      "narration_segment": "क्रस्ट और ऊपरी मैंटल मिलकर कई बड़े और छोटे टुकड़ों में बंटे हैं, जिन्हें टेक्टोनिक प्लेटें कहते हैं।",
+      "visual_description": "Earth's lithosphere segmented like a puzzle into distinct continental and oceanic tectonic plates.",
+      "image_prompt": "Global isometric perspective of Earth showing lithospheric tectonic plates separated by deep jagged boundary fissures across oceans and continental masses like an interlocking spherical puzzle.",
+      "camera_movement": "zoom_out",
+      "transition": "cut",
+      "estimated_duration_seconds": 8.3,
+      "key_concept": "Tectonic plate mosaic",
+      "must_show": [
+        "interlocking tectonic plate boundaries",
+        "continental and oceanic crust segments"
+      ],
+      "must_avoid": [
+        "country borders",
+        "political flags"
+      ],
+      "focus_points": [
+        {
+          "label": "interlocking plate boundary seam",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "animation": "pull_back_reveal"
+    },
+    {
+      "shot_id": "SHOT_011",
+      "script_scene_number": 3,
+      "narration_segment": "ये विशाल प्लेटें नीचे की अर्ध-तरल परत पर तैरते हुए हर साल कुछ सेंटीमीटर खिसकती हैं।",
+      "visual_description": "Massive tectonic slab slowly gliding across the semi-ductile asthenosphere layer.",
+      "image_prompt": "Side profile cutaway of a massive tectonic lithospheric slab floating and creeping laterally across the warmer, ductile asthenosphere beneath it.",
+      "camera_movement": "pan_right",
+      "transition": "cut",
+      "estimated_duration_seconds": 7.4,
+      "key_concept": "Slow tectonic drift over asthenosphere",
+      "must_show": [
+        "thick rigid lithospheric slab",
+        "semi-ductile asthenosphere layer beneath"
+      ],
+      "must_avoid": [
+        "rapid tumbling rocks"
+      ],
+      "focus_points": [
+        {
+          "label": "gliding lithospheric plate",
+          "x": 0.5,
+          "y": 0.4
+        }
+      ],
+      "animation": "slow_drift"
+    },
+    {
+      "shot_id": "SHOT_012",
+      "script_scene_number": 3,
+      "narration_segment": "कहीं ये प्लेटें दूर हटती हैं, कहीं आपस में टकराती हैं, और कहीं एक-दूसरे से रगड़ खाते हुए बगल से गुजरती हैं।",
+      "visual_description": "Three distinct plate boundaries: pulling apart, colliding head-on, and sliding horizontally past each other.",
+      "image_prompt": "Three-part geological isometric comparison showing a divergent rift opening, a convergent mountain-building collision zone, and a transform fault sliding side-by-side in adjoining rock blocks.",
+      "camera_movement": "pan_right",
+      "transition": "cut",
+      "estimated_duration_seconds": 10.2,
+      "key_concept": "Three types of plate boundaries",
+      "must_show": [
+        "rift separation zone",
+        "convergent crumpling zone",
+        "lateral transform fault"
+      ],
+      "must_avoid": [
+        "text names",
+        "arrows with letters"
+      ],
+      "focus_points": [
+        {
+          "label": "convergent collision",
+          "x": 0.2,
+          "y": 0.5
+        },
+        {
+          "label": "lateral transform fault",
+          "x": 0.8,
+          "y": 0.5
+        }
+      ],
+      "animation": "focus_sequence",
+      "beats": [
+        {
+          "sentence": 1,
+          "focus": "lateral transform fault"
+        }
+      ]
+    },
+    {
+      "shot_id": "SHOT_013",
+      "script_scene_number": 3,
+      "narration_segment": "जैसे कैलिफोर्निया का सैन एंड्रियास फॉल्ट, जहां दो प्लेटें अगल-बगल रगड़ती हैं।",
+      "visual_description": "Aerial view of a long straight strike-slip fault trace cutting across an arid hilly landscape.",
+      "image_prompt": "Aerial high-angle perspective of a prominent transform fault line cutting straight through dry scrub hills and offset river valleys, showing horizontal displacement of the terrain.",
+      "camera_movement": "pan_left",
+      "transition": "cut",
+      "estimated_duration_seconds": 5.5,
+      "key_concept": "Strike-slip transform fault landscape",
+      "must_show": [
+        "continuous linear fault trace dividing terrain",
+        "offset riverbeds or ridges"
+      ],
+      "must_avoid": [
+        "vertical cliff drop-off",
+        "magma vents"
+      ],
+      "focus_points": [
+        {
+          "label": "linear fault furrow",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "animation": "slow_drift"
+    },
+    {
+      "shot_id": "SHOT_014",
+      "script_scene_number": 3,
+      "narration_segment": "मैंटल की धाराओं का खिंचाव इन प्लेटों को हमेशा गतिशील रखता है।",
+      "visual_description": "Mantle convection current dragging the underside of two drifting lithospheric plates.",
+      "image_prompt": "Cross-sectional perspective showing the interface where viscous convection flows in the sub-lithospheric mantle pull along the underside of overlying crustal plates.",
+      "camera_movement": "zoom_in",
+      "transition": "crossfade",
+      "estimated_duration_seconds": 5.5,
+      "key_concept": "Convective drag driving plate motion",
+      "must_show": [
+        "basal traction dragging plate bottom",
+        "mantle flow direction underneath"
+      ],
+      "must_avoid": [
+        "unconnected levitating plates"
+      ],
+      "focus_points": [
+        {
+          "label": "basal traction interface",
+          "x": 0.5,
+          "y": 0.6
+        }
+      ],
+      "animation": "push_to_focus"
+    },
+    {
+      "shot_id": "SHOT_015",
+      "script_scene_number": 4,
+      "narration_segment": "टेक्टोनिक प्लेटों के किनारे बिल्कुल चिकने नहीं होते, बल्कि खुरदुरे होते हैं।",
+      "visual_description": "Close-up cutaway of the jagged, interlocking rough asperities along a subterranean fault boundary.",
+      "image_prompt": "Macro geological cross-section of a fault contact zone showing jagged, interlocking rock teeth, coarse crystalline grains, and irregular frictional asperities binding two rock masses.",
+      "camera_movement": "zoom_in",
+      "transition": "cut",
+      "estimated_duration_seconds": 5.5,
+      "key_concept": "Rough fault asperities",
+      "must_show": [
+        "interlocking jagged rock asperities",
+        "tight contact interface between two plates"
+      ],
+      "must_avoid": [
+        "polished smooth glassy surfaces"
+      ],
+      "focus_points": [
+        {
+          "label": "interlocked rock teeth",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "animation": "push_to_focus"
+    },
+    {
+      "shot_id": "SHOT_016",
+      "script_scene_number": 4,
+      "narration_segment": "भारी दबाव और घर्षण की वजह से ये किनारे आपस में बुरी तरह अटक जाते हैं।",
+      "visual_description": "Immense tectonic friction pinning a localized fault patch completely motionless under extreme pressure.",
+      "image_prompt": "Subterranean cross-section showing an immovable locked fault patch wedged under high compressive tectonic forces, with micro-fractures forming around the stuck contact point.",
+      "camera_movement": "static",
+      "transition": "cut",
+      "estimated_duration_seconds": 7.4,
+      "key_concept": "Fault locked by friction",
+      "must_show": [
+        "heavily jammed contact point",
+        "micro-cracks under compression"
+      ],
+      "must_avoid": [
+        "slipping rocks"
+      ],
+      "focus_points": [
+        {
+          "label": "jammed asperity patch",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "animation": "static_hold"
+    },
+    {
+      "shot_id": "SHOT_017",
+      "script_scene_number": 4,
+      "narration_segment": "हालांकि पूरी प्लेट आगे बढ़ने की कोशिश करती रहती है, लेकिन अटका हुआ हिस्सा वहीं रुका रहता है।",
+      "visual_description": "A wide plate block continuing its lateral crawl while its center remains stubbornly pinned in place.",
+      "image_prompt": "Isometric cutaway block diagram showing the main body of two tectonic plates creeping in opposite lateral directions while a central jagged fault patch remains rigidly stuck.",
+      "camera_movement": "pan_right",
+      "transition": "cut",
+      "estimated_duration_seconds": 8.3,
+      "key_concept": "Plate moving while patch remains stuck",
+      "must_show": [
+        "moving far-field plate margins",
+        "stationary locked central fault section"
+      ],
+      "must_avoid": [
+        "freely sliding boundary"
+      ],
+      "focus_points": [
+        {
+          "label": "locked central patch",
+          "x": 0.5,
+          "y": 0.55
+        },
+        {
+          "label": "drifting plate edge",
+          "x": 0.8,
+          "y": 0.35
+        }
+      ],
+      "animation": "focus_sequence",
+      "beats": [
+        {
+          "sentence": 1,
+          "focus": "locked central patch"
+        }
+      ]
+    },
+    {
+      "shot_id": "SHOT_018",
+      "script_scene_number": 4,
+      "narration_segment": "दशकों या सदियों तक यह तनाव बढ़ता जाता है और आसपास की चट्टानें मुड़ने लगती हैं।",
+      "visual_description": "Rock layers near the locked fault visibly warping and bending under accumulated tectonic strain.",
+      "image_prompt": "Cross-section showing normally straight horizontal and vertical geological strata bowing and warping into an S-curve shape adjacent to a locked fault zone due to accumulated elastic strain.",
+      "camera_movement": "zoom_in",
+      "transition": "cut",
+      "estimated_duration_seconds": 7.4,
+      "key_concept": "Bending rock under centuries of stress",
+      "must_show": [
+        "warped curved rock strata",
+        "strained fault boundary"
+      ],
+      "must_avoid": [
+        "fractured broken gap"
+      ],
+      "focus_points": [
+        {
+          "label": "curved strained rock strata",
+          "x": 0.45,
+          "y": 0.5
+        }
+      ],
+      "animation": "push_to_focus"
+    },
+    {
+      "shot_id": "SHOT_019",
+      "script_scene_number": 4,
+      "narration_segment": "किसी खींचे हुए रबर बैंड की तरह, यह मुड़ी हुई चट्टान भारी मात्रा में तनाव की ऊर्जा जमा कर लेती है।",
+      "visual_description": "Deeply warped rock strata holding extreme elastic potential energy like a tautly stretched elastic band.",
+      "image_prompt": "Geological cutaway illustrating heavily deformed, bowed crustal rock storing immense elastic potential energy, with visible internal strain gradients concentrated around the locked fault.",
+      "camera_movement": "zoom_in",
+      "transition": "crossfade",
+      "estimated_duration_seconds": 9.7,
+      "key_concept": "Accumulation of elastic strain energy",
+      "must_show": [
+        "severely bowed elastic rock deformation",
+        "tense locked fault interface"
+      ],
+      "must_avoid": [
+        "released shockwaves",
+        "already broken fault"
+      ],
+      "focus_points": [
+        {
+          "label": "maximum strain concentration",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "animation": "push_to_focus"
+    },
+    {
+      "shot_id": "SHOT_020",
+      "script_scene_number": 5,
+      "narration_segment": "जब चट्टान में जमा तनाव घर्षण की ताकत को पार कर जाता है, तो अटका हुआ हिस्सा अचानक टूट जाता है।",
+      "visual_description": "The locked fault asperity violently shattering as the strain overcomes frictional resistance.",
+      "image_prompt": "High-impact subterranean cutaway showing the catastrophic rupture of the stuck fault patch, with rock fragments splintering and an explosive amber flash of released kinetic friction along the fault plane.",
+      "camera_movement": "zoom_in",
+      "transition": "cut",
+      "estimated_duration_seconds": 9.7,
+      "key_concept": "Sudden fault rupture",
+      "must_show": [
+        "shattered fault asperity",
+        "violent rupture flash along fault plane"
+      ],
+      "must_avoid": [
+        "peaceful static rocks"
+      ],
+      "focus_points": [
+        {
+          "label": "catastrophic rupture flash",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "animation": "push_to_focus"
+    },
+    {
+      "shot_id": "SHOT_021",
+      "script_scene_number": 5,
+      "narration_segment": "सन उन्नीस सौ दस में हैरी फील्डिंग रीड ने इलास्टिक रिबाउंड सिद्धांत दिया था।",
+      "visual_description": "Geological diagrammatic cutaway illustrating the mechanical rebound concept with warped rock releasing its bend.",
+      "image_prompt": "Isometric cutaway diagram of bent subterranean crust blocks in the precise instant of snapping back into unbent, relaxed geometry along a displaced fault line.",
+      "camera_movement": "zoom_out",
+      "transition": "cut",
+      "estimated_duration_seconds": 6.5,
+      "key_concept": "Elastic rebound principle",
+      "must_show": [
+        "straightened rock blocks on either side of fault",
+        "offset fault line"
+      ],
+      "must_avoid": [
+        "text labels",
+        "historical portrait drawings"
+      ],
+      "focus_points": [
+        {
+          "label": "rebounding fault blocks",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "animation": "pull_back_reveal"
+    },
+    {
+      "shot_id": "SHOT_022",
+      "script_scene_number": 5,
+      "narration_segment": "जैसे रबर बैंड छूटते ही तेजी से अपने सामान्य आकार में लौटता है, वैसे ही मुड़ी हुई चट्टानें पल भर में वापस सीधी हो जाती हैं।",
+      "visual_description": "Bent geological rock strata snapping back straight, shifting roads and fences on the surface above.",
+      "image_prompt": "Split-level view showing deep warped strata instantly snapping straight while a surface road and fence line above are cleanly sheared and offset laterally by several meters.",
+      "camera_movement": "pan_up",
+      "transition": "cut",
+      "estimated_duration_seconds": 12.0,
+      "key_concept": "Rocks snapping back to original shape",
+      "must_show": [
+        "unbending strata beneath",
+        "offset sheared fence and road on surface"
+      ],
+      "must_avoid": [
+        "smooth continuous road"
+      ],
+      "focus_points": [
+        {
+          "label": "sheared road and fence",
+          "x": 0.5,
+          "y": 0.25
+        },
+        {
+          "label": "straightened deep strata",
+          "x": 0.5,
+          "y": 0.75
+        }
+      ],
+      "animation": "focus_sequence",
+      "beats": [
+        {
+          "sentence": 1,
+          "focus": "straightened deep strata"
+        }
+      ]
+    },
+    {
+      "shot_id": "SHOT_023",
+      "script_scene_number": 5,
+      "narration_segment": "इस झटके से जमा ऊर्जा भयानक तरंगों के रूप में छूटती है।",
+      "visual_description": "Luminous amber shockwaves blasting radially through the rock strata away from the rupture zone.",
+      "image_prompt": "Cutaway view of the subterranean crust filled with intense spherical ripples of glowing amber seismic shockwaves radiating outward through solid rock strata from the ruptured fault zone.",
+      "camera_movement": "zoom_out",
+      "transition": "cut",
+      "estimated_duration_seconds": 5.5,
+      "key_concept": "Seismic shockwave release",
+      "must_show": [
+        "translucent amber shockwave fronts",
+        "radial expansion through rocky layers"
+      ],
+      "must_avoid": [
+        "volcanic magma flow"
+      ],
+      "focus_points": [
+        {
+          "label": "expanding amber wavefronts",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "animation": "pull_back_reveal"
+    },
+    {
+      "shot_id": "SHOT_024",
+      "script_scene_number": 5,
+      "narration_segment": "बड़े भूकंपों में यह खिसकाव एक मीटर से लेकर लगभग दस मीटर तक हो सकता है।",
+      "visual_description": "Close aerial view of a huge multi-meter horizontal ground displacement along a fault scarp in open country.",
+      "image_prompt": "Aerial high-angle view of a dramatic fault scarp showing a clear five-meter horizontal and vertical offset in agricultural fields, orchard tree rows, and a rural dirt track.",
+      "camera_movement": "pan_right",
+      "transition": "crossfade",
+      "estimated_duration_seconds": 7.4,
+      "key_concept": "Surface fault displacement scale",
+      "must_show": [
+        "offset rows of orchard trees",
+        "sharp fault scarp step across landscape"
+      ],
+      "must_avoid": [
+        "endless black void"
+      ],
+      "focus_points": [
+        {
+          "label": "offset tree rows",
+          "x": 0.45,
+          "y": 0.5
+        }
+      ],
+      "animation": "slow_drift"
+    },
+    {
+      "shot_id": "SHOT_025",
+      "script_scene_number": 6,
+      "narration_segment": "वैज्ञानिक भूकंप के उद्गम को दो बिंदुओं से समझते हैं।",
+      "visual_description": "A vertical 3D terrain slice displaying both the deep underground origin and the corresponding surface point above.",
+      "image_prompt": "Isometric vertical cross-section of Earth's crust showing a deep subterranean geological focal point connected by an illuminated vertical axis to the ground surface directly above it.",
+      "camera_movement": "zoom_in",
+      "transition": "cut",
+      "estimated_duration_seconds": 4.6,
+      "key_concept": "Dual reference points of an earthquake",
+      "must_show": [
+        "vertical subterranean crust slice",
+        "connected vertical alignment between deep point and surface"
+      ],
+      "must_avoid": [
+        "flat 2D map with text"
+      ],
+      "focus_points": [
+        {
+          "label": "vertical geological axis",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "animation": "push_to_focus"
+    },
+    {
+      "shot_id": "SHOT_026",
+      "script_scene_number": 6,
+      "narration_segment": "ज़मीन के भीतर वह असली बिंदु जहां चट्टान सबसे पहले टूटती है, उसे हाइपोसेंटर या फोकस कहते हैं। यहीं से ऊर्जा बाहर निकलना शुरू होती है।",
+      "visual_description": "Detailed close-up on the subterranean hypocenter deep inside the fault plane where the initial rupture ignites.",
+      "image_prompt": "Subterranean cross-section focused on the hypocenter (focus) deep within crystalline rock, where a pinpoint fracture burst begins emitting the earliest spherical seismic wave ripples.",
+      "camera_movement": "zoom_in",
+      "transition": "cut",
+      "estimated_duration_seconds": 12.0,
+      "key_concept": "The hypocenter or focus",
+      "must_show": [
+        "pinpoint rupture origin point",
+        "first concentric spherical wave pulses"
+      ],
+      "must_avoid": [
+        "surface buildings"
+      ],
+      "focus_points": [
+        {
+          "label": "hypocenter rupture source",
+          "x": 0.5,
+          "y": 0.6
+        }
+      ],
+      "animation": "push_to_focus"
+    },
+    {
+      "shot_id": "SHOT_027",
+      "script_scene_number": 6,
+      "narration_segment": "इसके ठीक ऊपर, ज़मीन की सतह पर स्थित बिंदु को एपिसेंटर कहा जाता है।",
+      "visual_description": "The epicenter point on the surface landscape situated precisely above the subterranean focus.",
+      "image_prompt": "Surface perspective of a hilly landscape and settlement showing concentric ground disturbance radiating from the epicenter point positioned vertically above the subterranean hypocenter.",
+      "camera_movement": "pan_down",
+      "transition": "cut",
+      "estimated_duration_seconds": 6.5,
+      "key_concept": "The epicenter on Earth surface",
+      "must_show": [
+        "surface epicenter ground location",
+        "subsurface vertical alignment"
+      ],
+      "must_avoid": [
+        "red bullseye target rings",
+        "text label 'epicenter'"
+      ],
+      "focus_points": [
+        {
+          "label": "surface epicenter point",
+          "x": 0.5,
+          "y": 0.3
+        }
+      ],
+      "animation": "slow_drift"
+    },
+    {
+      "shot_id": "SHOT_028",
+      "script_scene_number": 6,
+      "narration_segment": "एपिसेंटर नक्शे पर भूकंप की स्थिति दर्शाता है, जबकि हाइपोसेंटर की गहराई यह तय करती है कि सतह पर झटके कितने विनाशकारी होंगे।",
+      "visual_description": "Side-by-side geological comparison of shallow versus deep hypocenters and their varying destruction radii on the surface.",
+      "image_prompt": "Dual isometric geological cutaway comparing a shallow earthquake focus producing concentrated violent surface shaking against a deep focus producing wider, dissipated shaking on surface structures.",
+      "camera_movement": "pan_right",
+      "transition": "crossfade",
+      "estimated_duration_seconds": 10.6,
+      "key_concept": "Hypocenter depth versus surface impact",
+      "must_show": [
+        "shallow focus with concentrated surface disturbance",
+        "deep focus with widely dispersed wave arcs"
+      ],
+      "must_avoid": [
+        "flat 2D infographic chart"
+      ],
+      "focus_points": [
+        {
+          "label": "shallow focus model",
+          "x": 0.25,
+          "y": 0.5
+        },
+        {
+          "label": "deep focus model",
+          "x": 0.75,
+          "y": 0.5
+        }
+      ],
+      "animation": "focus_sequence",
+      "beats": [
+        {
+          "sentence": 1,
+          "focus": "shallow focus model"
+        }
+      ]
+    },
+    {
+      "shot_id": "SHOT_029",
+      "script_scene_number": 7,
+      "narration_segment": "हाइपोसेंटर से ऊर्जा तरंगों के रूप में फैलती है, ठीक वैसे ही जैसे शांत तालाब में पत्थर फेंकने पर लहरें उठती हैं।",
+      "visual_description": "Concentric waves expanding outwards through rock strata just like circular ripples spreading in a calm pond.",
+      "image_prompt": "Cutaway view showing rhythmic concentric amber wavefronts expanding outward through solid subterranean geology, mirroring the ripple rings produced by a pebble dropped into calm water.",
+      "camera_movement": "zoom_out",
+      "transition": "cut",
+      "estimated_duration_seconds": 10.2,
+      "key_concept": "Wave expansion like water ripples",
+      "must_show": [
+        "expanding concentric wave rings",
+        "homogeneous rock propagation medium"
+      ],
+      "must_avoid": [
+        "chaotic erratic zigzags"
+      ],
+      "focus_points": [
+        {
+          "label": "concentric wave crests",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "animation": "pull_back_reveal"
+    },
+    {
+      "shot_id": "SHOT_030",
+      "script_scene_number": 7,
+      "narration_segment": "पृथ्वी के भीतर चलने वाली ये तरंगें दो प्रकार की होती हैं।",
+      "visual_description": "Cross-section showing body waves propagating through the deep three-dimensional interior volume of Earth.",
+      "image_prompt": "Deep crust and mantle cutaway revealing seismic body waves traveling as volumetric waves through the deep interior subterranean bedrock.",
+      "camera_movement": "zoom_in",
+      "transition": "cut",
+      "estimated_duration_seconds": 5.5,
+      "key_concept": "Internal body waves",
+      "must_show": [
+        "volumetric waves inside deep strata",
+        "undisturbed outer surface boundary"
+      ],
+      "must_avoid": [
+        "surface ripples only"
+      ],
+      "focus_points": [
+        {
+          "label": "internal body wave fronts",
+          "x": 0.5,
+          "y": 0.55
+        }
+      ],
+      "animation": "push_to_focus"
+    },
+    {
+      "shot_id": "SHOT_031",
+      "script_scene_number": 7,
+      "narration_segment": "प्राथमिक यानी पी-तरंगें सबसे तेज चलती हैं और ठोस, द्रव तथा गैस तीनों से गुजर सकती हैं। इनमें कण आगे-पीछे खिंचते हैं।",
+      "visual_description": "A cutaway slice illustrating primary P-waves with alternating compressed and stretched bands of rock particles.",
+      "image_prompt": "Horizontal geological cutaway showing a Primary (P) wave propagating, with alternating dense compressed bands and dilated expanded bands of rock particles vibrating parallel to the direction of travel.",
+      "camera_movement": "pan_right",
+      "transition": "cut",
+      "estimated_duration_seconds": 10.2,
+      "key_concept": "Primary (P) compressional waves",
+      "must_show": [
+        "alternating compression and rarefaction rock bands",
+        "fast straight wavefront propagation"
+      ],
+      "must_avoid": [
+        "transverse wave wiggles"
+      ],
+      "focus_points": [
+        {
+          "label": "compressed rock zone",
+          "x": 0.35,
+          "y": 0.5
+        },
+        {
+          "label": "rarefied rock zone",
+          "x": 0.65,
+          "y": 0.5
+        }
+      ],
+      "animation": "focus_sequence",
+      "beats": [
+        {
+          "sentence": 1,
+          "focus": "compressed rock zone"
+        },
+        {
+          "sentence": 2,
+          "focus": "rarefied rock zone"
+        }
+      ]
+    },
+    {
+      "shot_id": "SHOT_032",
+      "script_scene_number": 7,
+      "narration_segment": "दूसरी हैं सेकेंडरी यानी एस-तरंगें, जो थोड़ी धीमी होती हैं और केवल ठोस पदार्थों में चल सकती हैं। ये चट्टानों को अगल-बगल और ऊपर-नीचे हिलाती हैं।",
+      "visual_description": "A cutaway slice showing secondary S-waves shearing rock particles side-to-side and up-and-down perpendicular to travel.",
+      "image_prompt": "Geological cutaway showing a Secondary (S) shear wave propagating through solid rock, displaying pronounced sinusoidal transverse undulations shearing rock particles up and down and side to side.",
+      "camera_movement": "pan_right",
+      "transition": "crossfade",
+      "estimated_duration_seconds": 12.0,
+      "key_concept": "Secondary (S) shear waves",
+      "must_show": [
+        "transverse sinusoidal shear crests and troughs in rock",
+        "solid rock medium"
+      ],
+      "must_avoid": [
+        "passage through liquid outer core"
+      ],
+      "focus_points": [
+        {
+          "label": "sheared wave crest",
+          "x": 0.4,
+          "y": 0.4
+        },
+        {
+          "label": "sheared wave trough",
+          "x": 0.65,
+          "y": 0.6
+        }
+      ],
+      "animation": "focus_sequence",
+      "beats": [
+        {
+          "sentence": 1,
+          "focus": "sheared wave crest"
+        },
+        {
+          "sentence": 2,
+          "focus": "sheared wave trough"
+        }
+      ]
+    },
+    {
+      "shot_id": "SHOT_033",
+      "script_scene_number": 8,
+      "narration_segment": "जब ये तरंगें सतह पर पहुंचती हैं, तो सतही तरंगें बनती हैं।",
+      "visual_description": "Body waves emerging at the surface of Earth and morphing into sprawling surface wave crests.",
+      "image_prompt": "Subsurface cross-section showing upward-traveling body waves meeting the atmosphere boundary at the ground surface and converting into high-amplitude surface wave ripples along the top layer.",
+      "camera_movement": "zoom_in",
+      "transition": "cut",
+      "estimated_duration_seconds": 5.5,
+      "key_concept": "Generation of surface waves",
+      "must_show": [
+        "waves hitting surface boundary",
+        "concentrated high-amplitude ground waves"
+      ],
+      "must_avoid": [
+        "underwater marine creatures"
+      ],
+      "focus_points": [
+        {
+          "label": "surface boundary wave conversion",
+          "x": 0.5,
+          "y": 0.35
+        }
+      ],
+      "animation": "push_to_focus"
+    },
+    {
+      "shot_id": "SHOT_034",
+      "script_scene_number": 8,
+      "narration_segment": "लव तरंगें ज़मीन को दाएं-बाएं झटका देती हैं, जिनकी गणना सन उन्नीस सौ ग्यारह में ऑगस्टस लव ने की थी।",
+      "visual_description": "Ground surface undergoing sharp horizontal side-to-side snake-like shearing from Love waves.",
+      "image_prompt": "Isometric terrain view showing a Love wave causing horizontal lateral shearing across a dirt road and building foundations, shifting the ground purely side-to-side with no vertical displacement.",
+      "camera_movement": "pan_left",
+      "transition": "cut",
+      "estimated_duration_seconds": 9.2,
+      "key_concept": "Love waves horizontal motion",
+      "must_show": [
+        "horizontal side-to-side ground shearing",
+        "distorted linear road lines"
+      ],
+      "must_avoid": [
+        "vertical oceanic crests",
+        "text labels"
+      ],
+      "focus_points": [
+        {
+          "label": "laterally sheared road surface",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "animation": "slow_drift"
+    },
+    {
+      "shot_id": "SHOT_035",
+      "script_scene_number": 8,
+      "narration_segment": "दूसरी रेले तरंगें ज़मीन को गोल लहरों की तरह ऊपर-नीचे घुमाती हैं।",
+      "visual_description": "Ground surface rolling in retrograde elliptical ocean-like waves from Rayleigh waves.",
+      "image_prompt": "Isometric terrain cutaway showing Rayleigh wave ground motion, with ground particles moving in retrograde vertical ellipses like ocean swells, undulating hills and paved surfaces up and down.",
+      "camera_movement": "pan_up",
+      "transition": "cut",
+      "estimated_duration_seconds": 5.5,
+      "key_concept": "Rayleigh waves elliptical rolling motion",
+      "must_show": [
+        "undulating rolling ground surface",
+        "elliptical particle motion profile in topsoil"
+      ],
+      "must_avoid": [
+        "flat unmoved surface"
+      ],
+      "focus_points": [
+        {
+          "label": "rolling ground swell",
+          "x": 0.5,
+          "y": 0.45
+        }
+      ],
+      "animation": "push_to_focus"
+    },
+    {
+      "shot_id": "SHOT_036",
+      "script_scene_number": 8,
+      "narration_segment": "हालांकि सतही तरंगें धीमी होती हैं, लेकिन इनकी कंपन सबसे ज्यादा तबाही लाती है।",
+      "visual_description": "Surface wave amplitudes rocking houses and bending roads with massive destructive sway.",
+      "image_prompt": "Ground-level view of a town street experiencing high-amplitude surface wave motion, with building foundations tilting, pavement buckling in rolling waves, and power poles swaying heavily.",
+      "camera_movement": "zoom_out",
+      "transition": "cut",
+      "estimated_duration_seconds": 6.5,
+      "key_concept": "Surface wave destruction",
+      "must_show": [
+        "buckled wavy pavement",
+        "tilted building facades"
+      ],
+      "must_avoid": [
+        "apocalyptic firestorm",
+        "military weapons"
+      ],
+      "focus_points": [
+        {
+          "label": "buckled rolling pavement",
+          "x": 0.5,
+          "y": 0.65
+        }
+      ],
+      "animation": "pull_back_reveal"
+    },
+    {
+      "shot_id": "SHOT_037",
+      "script_scene_number": 8,
+      "narration_segment": "साल दो हज़ार चार के हिंद महासागर भूकंप में पी-तरंगें बाईस मिनट में पृथ्वी के दूसरी तरफ पहुंच गई थीं, जबकि रेले तरंगों को करीब सौ मिनट लगे थे।",
+      "visual_description": "A global hemisphere view showing fast P-waves crossing the globe far ahead of trailing Rayleigh waves.",
+      "image_prompt": "Global cutaway perspective of the Indian Ocean region showing rapid interior P-wave fronts already arriving at the far antipodal side of Earth, while slower Rayleigh surface wave ripples slowly crawl across the ocean basin.",
+      "camera_movement": "pan_right",
+      "transition": "crossfade",
+      "estimated_duration_seconds": 13.4,
+      "key_concept": "Seismic wave velocity comparison",
+      "must_show": [
+        "deep P-waves reaching opposite side of globe",
+        "slow surface waves still near epicenter basin"
+      ],
+      "must_avoid": [
+        "clock illustrations",
+        "written numerals"
+      ],
+      "focus_points": [
+        {
+          "label": "distant fast P-wave front",
+          "x": 0.8,
+          "y": 0.5
+        },
+        {
+          "label": "lagging slow surface waves",
+          "x": 0.3,
+          "y": 0.5
+        }
+      ],
+      "animation": "focus_sequence",
+      "beats": [
+        {
+          "sentence": 1,
+          "focus": "distant fast P-wave front"
+        }
+      ]
+    },
+    {
+      "shot_id": "SHOT_038",
+      "script_scene_number": 9,
+      "narration_segment": "भूकंप की हलचल को सिस्मोग्राफ से दर्ज किया जाता है, जिसमें लगा भारी वजन अपनी जगह स्थिर रहता है और बाकी यंत्र हिलता है।",
+      "visual_description": "Mechanical seismograph showing its heavy suspended pendulum mass staying still while the vibrating frame draws squiggles.",
+      "image_prompt": "Close-up of a classic mechanical seismograph instrument anchored to rock, where an isolated heavy suspended pendulum mass stays stationary by inertia while the rumbling base and drum shake beneath it, etching jagged seismogram waves.",
+      "camera_movement": "zoom_in",
+      "transition": "cut",
+      "estimated_duration_seconds": 11.1,
+      "key_concept": "Seismograph inertial recording",
+      "must_show": [
+        "heavy suspended pendulum weight",
+        "revolving drum with zigzag wave traces"
+      ],
+      "must_avoid": [
+        "digital computer screen",
+        "flat printed charts"
+      ],
+      "focus_points": [
+        {
+          "label": "stationary suspended pendulum mass",
+          "x": 0.4,
+          "y": 0.4
+        },
+        {
+          "label": "etched seismogram drum",
+          "x": 0.65,
+          "y": 0.6
+        }
+      ],
+      "animation": "focus_sequence",
+      "beats": [
+        {
+          "sentence": 1,
+          "focus": "stationary suspended pendulum mass"
+        }
+      ]
+    },
+    {
+      "shot_id": "SHOT_039",
+      "script_scene_number": 9,
+      "narration_segment": "तीन अलग स्टेशनों से डेटा मिलाकर वैज्ञानिक एपिसेंटर की जगह खोजते हैं।",
+      "visual_description": "Three seismic monitoring stations on a topographical map with their distance circles intersecting at a single epicenter point.",
+      "image_prompt": "Top-down perspective of a relief landscape featuring three distinct seismic recording stations, each projecting a translucent glowing radial distance circle that all intersect at a single precise epicenter point.",
+      "camera_movement": "zoom_in",
+      "transition": "cut",
+      "estimated_duration_seconds": 5.5,
+      "key_concept": "Seismic triangulation",
+      "must_show": [
+        "three seismic stations",
+        "three intersecting distance circles pinpointing one focal node"
+      ],
+      "must_avoid": [
+        "text labels",
+        "coordinate numbers"
+      ],
+      "focus_points": [
+        {
+          "label": "three-circle intersection point",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "animation": "push_to_focus"
+    },
+    {
+      "shot_id": "SHOT_040",
+      "script_scene_number": 9,
+      "narration_segment": "ज़मीन पर जब कंपन की गति किसी इमारत की स्वाभाविक आवृत्ति से मिलती है, तो वह गिर सकती है।",
+      "visual_description": "A multi-story building violently resonating and cracking as ground vibration frequency matches its natural period.",
+      "image_prompt": "Urban street perspective of a reinforced concrete multi-story building violently swaying and developing diagonal shear cracks as the ground vibration matches its natural resonance frequency, while shorter adjacent structures remain stable.",
+      "camera_movement": "zoom_in",
+      "transition": "cut",
+      "estimated_duration_seconds": 8.8,
+      "key_concept": "Resonance frequency building damage",
+      "must_show": [
+        "swaying building with diagonal shear cracks",
+        "shaking ground foundation"
+      ],
+      "must_avoid": [
+        "demolition explosions"
+      ],
+      "focus_points": [
+        {
+          "label": "resonating cracking building",
+          "x": 0.5,
+          "y": 0.45
+        }
+      ],
+      "animation": "push_to_focus"
+    },
+    {
+      "shot_id": "SHOT_041",
+      "script_scene_number": 9,
+      "narration_segment": "गीली मिट्टी में यह कंपन ज़मीन को दलदल बना देता है।",
+      "visual_description": "Soil liquefaction turning solid waterlogged ground into bubbling mud that causes a heavy structure to tilt.",
+      "image_prompt": "Cutaway view of saturated sandy ground undergoing soil liquefaction during seismic shaking, with pore water pressurizing upward, sand boils erupting on the surface, and a heavy building foundation sinking unevenly.",
+      "camera_movement": "pan_down",
+      "transition": "cut",
+      "estimated_duration_seconds": 5.1,
+      "key_concept": "Soil liquefaction",
+      "must_show": [
+        "sand boils venting muddy slurry",
+        "foundation tilting in liquefied soil"
+      ],
+      "must_avoid": [
+        "dry cracked desert"
+      ],
+      "focus_points": [
+        {
+          "label": "sinking tilted foundation",
+          "x": 0.45,
+          "y": 0.4
+        },
+        {
+          "label": "erupting sand boil",
+          "x": 0.75,
+          "y": 0.65
+        }
+      ],
+      "animation": "focus_sequence",
+      "beats": [
+        {
+          "sentence": 1,
+          "focus": "sinking tilted foundation"
+        }
+      ]
+    },
+    {
+      "shot_id": "SHOT_042",
+      "script_scene_number": 9,
+      "narration_segment": "लेकिन फिल्मों की तरह ज़मीन में पाताल जैसी गहरी खाई कभी नहीं फटती, और न ही मौसम का भूकंप से कोई संबंध होता है।",
+      "visual_description": "A realistic shallow ground rupture scarp under clear sunny skies, refuting earthquake myths.",
+      "image_prompt": "Realistic wide landscape showing a genuine earthquake ground rupture with a clean one-meter fault scarp and shallow lateral fractures under a crisp, sunny sky with gentle clouds, showing realistic geology.",
+      "camera_movement": "pan_right",
+      "transition": "crossfade",
+      "estimated_duration_seconds": 11.1,
+      "key_concept": "Dispelling earthquake myths",
+      "must_show": [
+        "realistic shallow fault scarp",
+        "normal daylight sunny sky"
+      ],
+      "must_avoid": [
+        "bottomless abyss exposing lava",
+        "stormy tornado weather"
+      ],
+      "focus_points": [
+        {
+          "label": "shallow realistic fault scarp",
+          "x": 0.5,
+          "y": 0.6
+        }
+      ],
+      "animation": "slow_drift"
+    },
+    {
+      "shot_id": "SHOT_043",
+      "script_scene_number": 10,
+      "narration_segment": "भूकंप हमें याद दिलाते हैं कि हमारी पृथ्वी भीतर से निरंतर गतिशील है।",
+      "visual_description": "A cutaway perspective of planet Earth glowing with internal geothermal energy and active tectonic dynamics.",
+      "image_prompt": "Majestic cutaway view of the revolving Earth showing its fiery core heat churning through the mantle and driving constant, living tectonic movement beneath tranquil continents.",
+      "camera_movement": "zoom_out",
+      "transition": "cut",
+      "estimated_duration_seconds": 6.0,
+      "key_concept": "Earth as a living dynamic planet",
+      "must_show": [
+        "active tectonic crust mantle cutaway",
+        "planet continents in orbital view"
+      ],
+      "must_avoid": [
+        "cold dead moon landscape"
+      ],
+      "focus_points": [
+        {
+          "label": "dynamic core-mantle heat engine",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "animation": "pull_back_reveal"
+    },
+    {
+      "shot_id": "SHOT_044",
+      "script_scene_number": 10,
+      "narration_segment": "गहरी गर्मी से लेकर प्लेटों के टकराव और तरंगों के फैलने तक, यह एक जटिल भूगर्भीय प्रक्रिया है।",
+      "visual_description": "Comprehensive cutaway connecting deep mantle thermal currents, plate fault friction, and radiating waves.",
+      "image_prompt": "Complete cutaway schematic landscape connecting deep mantle thermal plumes, colliding plate boundary faults with locked asperities, and radiating waves traveling up to surface topography.",
+      "camera_movement": "pan_up",
+      "transition": "cut",
+      "estimated_duration_seconds": 8.3,
+      "key_concept": "Connected earthquake system",
+      "must_show": [
+        "mantle heat source",
+        "fault rupture zone",
+        "radiating wave paths to surface"
+      ],
+      "must_avoid": [
+        "disconnected abstract shapes"
+      ],
+      "focus_points": [
+        {
+          "label": "central fault rupture zone",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "animation": "slow_drift"
+    },
+    {
+      "shot_id": "SHOT_045",
+      "script_scene_number": 10,
+      "narration_segment": "हालांकि आज भी विज्ञान किसी निश्चित दिन या समय पर भूकंप आने की सटीक भविष्यवाणी नहीं कर सकता।",
+      "visual_description": "Subterranean fault monitoring instruments and sensor grids observing a silent, unpredictable fault line.",
+      "image_prompt": "Close cutaway of a deep geological fault boundary lined with subterranean borehole strainmeters and seismological borehole sensors embedded in silent, highly stressed rock.",
+      "camera_movement": "zoom_in",
+      "transition": "cut",
+      "estimated_duration_seconds": 8.3,
+      "key_concept": "Unpredictability of earthquakes",
+      "must_show": [
+        "borehole monitoring sensors embedded in rock",
+        "quiescent locked fault interface"
+      ],
+      "must_avoid": [
+        "calendar with countdown timer",
+        "crystal ball"
+      ],
+      "focus_points": [
+        {
+          "label": "borehole sensor probe",
+          "x": 0.45,
+          "y": 0.5
+        }
+      ],
+      "animation": "push_to_focus"
+    },
+    {
+      "shot_id": "SHOT_046",
+      "script_scene_number": 10,
+      "narration_segment": "लेकिन इस पूरी प्रणाली को गहराई से समझकर हम सुरक्षित इमारतें बना सकते हैं और इस प्राकृतिक प्रक्रिया के प्रभाव को कम कर सकते हैं।",
+      "visual_description": "A modern resilient city with base-isolated foundations and seismic dampers enduring ground movement safely.",
+      "image_prompt": "Architectural cutaway of a modern seismically engineered building showing large cylindrical base-isolation elastomeric bearings and hydraulic tuned mass dampers absorbing ground oscillations beneath a flourishing cityscape.",
+      "camera_movement": "zoom_out",
+      "transition": "none",
+      "estimated_duration_seconds": 11.5,
+      "key_concept": "Earthquake engineering and human resilience",
+      "must_show": [
+        "base-isolation flexible bearings beneath building",
+        "intact modern city skyline"
+      ],
+      "must_avoid": [
+        "collapsed rubble ruins"
+      ],
+      "focus_points": [
+        {
+          "label": "base-isolation flexible bearings",
+          "x": 0.5,
+          "y": 0.7
+        },
+        {
+          "label": "intact modern building tower",
+          "x": 0.5,
+          "y": 0.3
+        }
+      ],
+      "animation": "pull_back_reveal"
+    }
+  ]
+}

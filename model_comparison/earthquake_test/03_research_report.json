@@ -1,0 +1,197 @@
+{
+  "topic": "How Earthquakes Happen",
+  "overview": "Earthquakes are sudden ground vibrations caused by the rapid release of accumulated strain energy within Earth's rocky outer crust. Driven by convection currents in the underlying mantle, rigid tectonic plates continuously grind past one another, locking along fault boundaries until frictional limits are exceeded. The resulting rupture unleashes mechanical energy as seismic waves that travel through Earth's interior and along its surface, producing ground shaking and structural impacts.",
+  "sections": [
+    {
+      "title": "Earth's internal structure: crust, mantle, outer core, and inner core",
+      "explanation": "Earth is composed of distinct concentric layers defined by composition and mechanical properties. The outermost layer is the brittle, thin rocky crust. Beneath the crust lies the thick mantle, composed of dense silicate rock that behaves as a viscous, semi-solid fluid over geological timescales. Below the mantle sits the molten iron-nickel outer core, which envelops a solid metallic inner core. Heat escaping from Earth's deep interior, driven by residual primordial heat and radioactive decay, creates thermal convection currents within the ductile mantle. These slow, circulating currents act as the thermal engine that drives the dynamic processes observed in the rigid lithosphere above.",
+      "question_numbers": [
+        1
+      ],
+      "related_source_ids": [
+        2
+      ]
+    },
+    {
+      "title": "Tectonic plates and their movement across the globe",
+      "explanation": "The brittle crust and the uppermost rigid mantle together form the lithosphere, which is broken into numerous massive and minor segments called tectonic plates. Floating atop the ductile asthenosphere, these plates move constantly at rates of a few centimeters each year. Plate boundaries are classified by their relative motion: divergent boundaries where plates pull apart, convergent boundaries where plates collide or one subducts beneath another, and transform boundaries where plates slide horizontally past one another. The horizontal dragging force of mantle convection, combined with the downward pull of dense sinking slabs at subduction zones, keeps the plates in perpetual motion across the globe.",
+      "question_numbers": [
+        1
+      ],
+      "related_source_ids": [
+        5
+      ]
+    },
+    {
+      "title": "Plate interactions and stress accumulation along locked fault boundaries",
+      "explanation": "Tectonic plate margins are rarely smooth planes; their contact surfaces are rough and irregular. Because of immense confining pressure and natural frictional resistance along these contact zones, the opposing rock faces cannot slide past each other smoothly. Instead, the fault interface locks in place while the broader tectonic plates continue their relentless journey. This locking prevents continuous displacement, causing shear and compressive stress to accumulate locally over decades or centuries. As stress builds up, the surrounding solid rock warps and undergoes progressive elastic deformation, storing vast quantities of mechanical strain energy without visible surface movement.",
+      "question_numbers": [
+        2
+      ],
+      "related_source_ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "title": "Sudden fault rupture and release of stored elastic energy",
+      "explanation": "The elastic rebound theory explains the transition from accumulated strain to an earthquake. As tectonic forces continuously deform the rock mass along a locked fault, the stored elastic strain eventually surpasses the frictional strength holding the fault surfaces together. When this threshold is breached, the locked interface fails catastrophically in a sudden rupture. The deformed rock on either side snaps back toward its original, unstrained shape in a fraction of a second. This rapid rebound releases the stored strain energy violently, with a fraction dissipated as frictional heat and the remainder radiating outward into the surrounding crust as high-energy seismic waves.",
+      "question_numbers": [
+        3
+      ],
+      "related_source_ids": [
+        5
+      ]
+    },
+    {
+      "title": "Distinction between earthquake focus (hypocenter) and epicenter",
+      "explanation": "Geologists use two distinct terms to pinpoint where an earthquake originates in three-dimensional space. The hypocenter, also called the focus, is the exact point within the Earth's subterranean crust or mantle where the physical rock rupture initiates and strain energy first begins radiating outward. In contrast, the epicenter is the geographic point on Earth's surface directly vertically above the hypocenter. While the epicenter is defined using surface coordinates (latitude and longitude) to map the event geographically, the depth of the hypocenter beneath the epicenter determines how much seismic energy reaches the surface and strongly influences the severity of ground shaking.",
+      "question_numbers": [
+        4
+      ],
+      "related_source_ids": [
+        1,
+        3
+      ]
+    },
+    {
+      "title": "Propagation of seismic body waves (P-waves, S-waves) and surface waves",
+      "explanation": "Seismic energy propagates outward from the hypocenter in distinct wave categories: body waves, which travel through Earth's interior, and surface waves, which travel along the crustal boundary. Primary waves (P-waves) are longitudinal compressional waves that push and pull rock particles in their direction of travel; they are the fastest waves and can penetrate solids, liquids, and gases. Secondary waves (S-waves) are slower transverse shear waves that displace rock particles perpendicular to wave travel and can only propagate through solid matter. When body waves reach the surface, they generate surface waves: Love waves, which shake the ground side-to-side horizontally, and Rayleigh waves, which produce an elliptical rolling motion. Surface waves travel slower than body waves but exhibit larger amplitudes and decay slowly with distance.",
+      "question_numbers": [
+        5
+      ],
+      "related_source_ids": [
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "title": "Detection with seismographs and impacts on landscapes and structures",
+      "explanation": "Seismographs detect ground motion by utilizing an internal suspended mass that remains stationary due to inertia while the instrument housing vibrates with the surrounding earth. Because P-waves travel faster than S-waves, the time difference between their arrivals increases with distance from the source; comparing arrivals recorded across at least three separated seismic stations allows seismologists to triangulate the exact location of the epicenter. At the surface, seismic shaking exerts intense horizontal and vertical acceleration on buildings. Structures can suffer catastrophic structural failure if seismic wave frequencies match the natural vibrational frequency of the building, causing structural resonance. In saturated, loosely packed soils, intense shaking can trigger soil liquefaction, temporarily turning solid ground into a fluid-like slurry and destabilizing building foundations.",
+      "question_numbers": [
+        6
+      ],
+      "related_source_ids": [
+        2,
+        3
+      ]
+    }
+  ],
+  "key_facts": [
+    {
+      "statement": "The elastic rebound theory, formulated by Harry Fielding Reid in 1910, explains that earthquakes occur when tectonic strain overcomes friction, causing deformed rock to snap back into an undeformed state.",
+      "source_ids": [],
+      "status": "Unverified — requires manual review"
+    },
+    {
+      "statement": "Love waves are horizontally polarized surface seismic waves predicted mathematically by Augustus Edward Hough Love in 1911 that travel slower than P- or S-waves but faster than Rayleigh waves.",
+      "source_ids": [
+        6
+      ],
+      "status": "Unverified — requires manual review"
+    },
+    {
+      "statement": "In the 2004 Indian Ocean earthquake, global surface Rayleigh waves exceeded 10 mm in vertical amplitude and traveled to the opposite side of the planet within approximately 100 minutes, whereas compressional P-waves arrived in about 22 minutes.",
+      "source_ids": [],
+      "status": "Unverified — requires manual review"
+    },
+    {
+      "statement": "Seismic wave reflections from earthquakes allowed Danish seismologist Inge Lehmann in 1936 to discover Earth's solid inner core within the surrounding molten outer core.",
+      "source_ids": [
+        2
+      ],
+      "status": "Unverified — requires manual review"
+    },
+    {
+      "statement": "Individual earthquake slip along a fault typically ranges from less than a meter up to around 10 meters for a magnitude 8 event.",
+      "source_ids": [
+        5
+      ],
+      "status": "Unverified — requires manual review"
+    }
+  ],
+  "examples": [
+    {
+      "example": "A stretched rubber band is gradually pulled tighter, storing elastic energy until it snaps and rapidly releases that stored tension.",
+      "concept_explained": "Elastic rebound theory and the sudden release of accumulated strain energy along a fault",
+      "source_ids": [],
+      "status": "Unverified — requires manual review"
+    },
+    {
+      "example": "The San Andreas Fault in California represents a strike-slip boundary where the Pacific and North American tectonic plates grind past each other horizontally, remaining locked along segments for extended periods while strain accumulates.",
+      "concept_explained": "Frictional locking along transform plate boundaries leading to periodic earthquake ruptures",
+      "source_ids": [],
+      "status": "Unverified — requires manual review"
+    },
+    {
+      "example": "Dropping a stone into a still pond generates circular ripples that propagate radially outward across the surface of the water.",
+      "concept_explained": "Radial propagation of seismic waves spreading outward in all directions from an earthquake focus",
+      "source_ids": [],
+      "status": "Unverified — requires manual review"
+    }
+  ],
+  "misconceptions": [
+    {
+      "misconception": "Earthquakes cause the ground to split open into bottomless chasms that swallow people and entire buildings.",
+      "correction": "Earthquakes produce ground displacement, fissures, and surface fault scarps, but the crust is under confining compression and lithostatic pressure, which prevents wide, bottomless voids from opening up.",
+      "source_ids": [],
+      "status": "Unverified — requires manual review"
+    },
+    {
+      "misconception": "Earthquakes are triggered by hot weather, seasonal temperature shifts, or specific atmospheric weather patterns.",
+      "correction": "Earthquakes originate miles beneath Earth's surface where tectonic stresses and temperatures operate completely independently of atmospheric weather or surface climate variations.",
+      "source_ids": [],
+      "status": "Unverified — requires manual review"
+    },
+    {
+      "misconception": "Seismic waves travel at identical velocities and cause the same level of shaking everywhere regardless of local geology.",
+      "correction": "Seismic wave velocity and ground shaking intensity vary drastically depending on the medium; waves travel faster through dense bedrock and slow down in soft sediments, where wave amplitude increases and can induce severe soil liquefaction.",
+      "source_ids": [],
+      "status": "Unverified — requires manual review"
+    }
+  ],
+  "uncertainties": [
+    "Precise short-term earthquake prediction (determining exact day, time, and location) remains beyond the capability of current geological models.",
+    "The microscopic physical conditions governing the transition from slow, silent fault creep to rapid dynamic rupture along locked faults are not fully understood.",
+    "The precise frictional properties and fluid pressures operating along deep fault zones at hypocentral depths cannot be directly measured in situ."
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "title": "1960 Concepción earthquakes",
+      "url": "https://en.wikipedia.org/wiki/1960_Concepción_earthquakes",
+      "excerpt": "The  1960 Concepción earthquakes were a succession of three destructive earthquakes that happened between 21 and 22 May 1960. They formed part of the foreshock sequence for the 1960 Valdivia earthquake, the largest recorded earthquake in history. The first was on May 21 at 06:02 UTC-4. Its epicenter was near Cañete, Arauco Province, Chile, and its magnitude was 8.1  or 8.3MW and 7.3 or 7.5MS. This earthquake, which lasted 35 seconds, destroyed a third of the buildings in the city of Concepción. The second happened on May 22 at 06:30 UTC-4. Its epicenter was in the Nahuelbuta National Park, Malleco Province, Chile, and its magnitude was 7.1 Mw. It was followed by a 6.8 Mw earthquake at 06:32 UTC-4. The third happened the same day at 14:56 UTC-4. Its epicenter was near Purén, Malleco Province, Chile and its magnitude was 7.8 MS or 7.8 Mw. This earthquake happened 15 minutes before the 1960 Valdivia earthquake. The earthquake effectively interrupted and ended Lota's coal miners march on Concepción where they demanded higher salaries."
+    },
+    {
+      "id": 2,
+      "title": "Earth's inner core",
+      "url": "https://en.wikipedia.org/wiki/Earth's_inner_core",
+      "excerpt": "Earth was discovered to have a solid inner core distinct from its molten outer core in 1936, by the Danish seismologist Inge Lehmann's study of seismograms from earthquakes in New Zealand, detected by sensitive seismographs on the Earth's surface. She deduced that the seismic waves reflect off the boundary of the inner core and inferred a radius of 1,400 km (870 mi) for the inner core, not far from the currently accepted value of 1,221 km (759 mi). In 1938, Beno Gutenberg and Charles Richter analyzed a more extensive set of data and estimated the thickness of the outer core as 1,950 km (1,210 mi) with a steep but continuous 300 km (190 mi) thick transition to the inner core, implying a radius between 1,230 and 1,530 km (760 and 950 mi) for the inner core."
+    },
+    {
+      "id": 3,
+      "title": "2004 Indian Ocean earthquake and tsunami",
+      "url": "https://en.wikipedia.org/wiki/2004_Indian_Ocean_earthquake_and_tsunami",
+      "excerpt": "Because of its enormous energy release and shallow rupture depth, the earthquake generated remarkable seismic ground motions around the globe, particularly due to huge Rayleigh (surface) elastic waves that exceeded 10 mm (0.4 in) in vertical amplitude everywhere on Earth. The record section plot displays vertical displacements of the Earth's surface recorded by seismometers from the IRIS/USGS Global Seismographic Network plotted with respect to time (since the earthquake initiation) on the horizontal axis, and vertical displacements of the Earth on the vertical axis (note the 1 cm scale bar at the bottom for scale). The seismograms are arranged vertically by distance from the epicentre in degrees. The earliest, lower amplitude signal is that of the compressional (P) wave, which takes about 22 minutes to reach the other side of the planet (the antipode; in this case near Ecuador). The largest amplitude signals are seismic surface waves that reach the antipode after about 100 minutes."
+    },
+    {
+      "id": 4,
+      "title": "Cascadia subduction zone",
+      "url": "https://en.wikipedia.org/wiki/Cascadia_subduction_zone",
+      "excerpt": "Tremor, a type of slow fault slip, occurs along almost the length of Cascadia at regular intervals of 13–16 months. Tremor occurs deeper on the subduction interface than the locked area where megathrust earthquakes occur. The depth of tremor along the subduction interface in Cascadia ranges from 17 to 28 mi (28 to 45 km), and the motion is so slow that it is not felt at the surface by people or animals, but it can be measured geodetically. The highest density of tremor activity in Cascadia occurs from northern Washington into southern Vancouver Island, and in northern California. Tremor in Cascadia is monitored by the Pacific Northwest Seismic Network's semi-automatic tremor detection system."
+    },
+    {
+      "id": 5,
+      "title": "Earthquake prediction",
+      "url": "https://en.wikipedia.org/wiki/Earthquake_prediction",
+      "excerpt": "Even the stiffest of rock is not perfectly rigid. Given a large force (such as between two immense tectonic plates moving past each other) the Earth's crust will bend or deform. According to the elastic rebound theory of Reid (1910), eventually the deformation (strain) becomes great enough that something breaks, usually at an existing fault. Slippage along the break (an earthquake) allows the rock on each side to rebound to a less deformed state. In the process energy is released in various forms, including seismic waves. The cycle of tectonic force being accumulated in elastic deformation and released in a sudden rebound is then repeated. As the displacement from a single earthquake ranges from less than a meter to around 10 meters (for an M 8 quake), the demonstrated existence of large strike-slip displacements of hundreds of miles shows the existence of a long running earthquake cycle."
+    },
+    {
+      "id": 6,
+      "title": "Love wave",
+      "url": "https://en.wikipedia.org/wiki/Love_wave",
+      "excerpt": "In solid mechanics, Love waves, named after Augustus Edward Hough Love, are horizontally polarized surface waves. The Love wave is a result of the interference of many shear waves (S-waves) guided by an elastic layer, which is welded to an elastic half space on one side while bordering a vacuum on the other side. In seismology, Love waves (also known as Q waves (Quer, lit. \"lateral\" in German)) are surface seismic waves that cause horizontal shifting of the Earth during an earthquake. Augustus Edward Hough Love predicted the existence of Love waves mathematically in 1911.  They form a distinct class, different from other types of seismic waves, such as P-waves and S-waves (both body waves), or Rayleigh waves (another type of surface wave).  Love waves travel with a lower velocity than P- or S- waves, but faster than Rayleigh waves. These waves are observed only when there is a low velocity layer overlying a high velocity layer/sub–layers."
+    }
+  ]
+}

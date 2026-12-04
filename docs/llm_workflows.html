@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LLM Workflow Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a wiring diagram of the six LangChain stages on top (click a stage),
+   the selected stage's full spec below, then chain anatomy, handoff matrix and orchestration. */
+:root {
+  --bg: #F3F6F7; --surface: #FFFFFF; --sunken: #E8EEF0; --ink: #13212B; --ink-2: #44535E; --ink-3: #6B7984;
+  --line: #CCD6DB; --grid: rgba(19, 33, 43, 0.045);
+  --done: #1E7F55; --done-bg: #E1F2E9; --now: #B8650F; --now-bg: #FCEBD5;
+  --data: #5B4BC4; --data-bg: #ECE9FA; --wire: #0B7480; --wire-bg: #DDF1F2;
+  --warn: #A23A2A; --warn-bg: #F8E3DF; --dim: rgba(107, 121, 132, 0.35);
+  --f-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --r: 10px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E161C; --surface: #15212A; --sunken: #1B2933; --ink: #E4ECF0; --ink-2: #AFBEC7; --ink-3: #85959F;
+    --line: #2B3D49; --grid: rgba(228, 236, 240, 0.04);
+    --done: #4CC48C; --done-bg: #143326; --now: #F2A54A; --now-bg: #3A2710;
+    --data: #A497F2; --data-bg: #262145; --wire: #4FC3CC; --wire-bg: #103136;
+    --warn: #F08A78; --warn-bg: #3A1D18; --dim: rgba(133, 149, 159, 0.3);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E161C; --surface: #15212A; --sunken: #1B2933; --ink: #E4ECF0; --ink-2: #AFBEC7; --ink-3: #85959F;
+  --line: #2B3D49; --grid: rgba(228, 236, 240, 0.04);
+  --done: #4CC48C; --done-bg: #143326; --now: #F2A54A; --now-bg: #3A2710;
+  --data: #A497F2; --data-bg: #262145; --wire: #4FC3CC; --wire-bg: #103136;
+  --warn: #F08A78; --warn-bg: #3A1D18; --dim: rgba(133, 149, 159, 0.3);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.55;
+}
+.wrap {
+  max-width: 1320px; margin: 0 auto; display: grid; gap: 52px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+}
+h1, h2, h3 { font-family: var(--f-display); margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2rem, 4.2vw, 3.2rem); font-weight: 800; line-height: 1.05; }
+h2 { font-size: clamp(1.35rem, 2.3vw, 1.8rem); font-weight: 700; line-height: 1.15; }
+h3 { font-size: 1.08rem; font-weight: 700; }
+h4 { margin: 0; font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); }
+p { margin: 0; }
+code, .mono { font-family: var(--f-mono); }
+.lede { color: var(--ink-2); max-width: 70ch; font-size: 1.04rem; }
+.small { font-size: 0.85rem; }
+.muted { color: var(--ink-3); }
+.eyebrow { font-family: var(--f-mono); font-size: 0.78rem; color: var(--ink-3); letter-spacing: 0.08em; text-transform: uppercase; }
+
+.pill { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.p-done { color: var(--done); background: var(--done-bg); }
+.p-now { color: var(--now); background: var(--now-bg); border: 1px solid var(--now); }
+.p-wire { color: var(--wire); background: var(--wire-bg); }
+.p-test { color: var(--ink-3); background: var(--sunken); border: 1px dashed var(--ink-3); }
+.chip { display: inline-block; font-family: var(--f-mono); font-size: 0.76rem; padding: 2px 8px; border-radius: 5px; background: var(--sunken); color: var(--ink-2); border: 1px solid var(--line); white-space: nowrap; }
+.chip.var { color: var(--data); background: var(--data-bg); border-color: transparent; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); font-size: 0.85rem; color: var(--ink-2); }
+.legend b { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); font-weight: 600; }
+.lg { display: inline-flex; align-items: center; gap: 8px; }
+.sw { width: 26px; height: 16px; border-radius: 4px; display: inline-block; }
+.sw.stage-done { border: 2px solid var(--done); background: var(--surface); }
+.sw.stage-now { border: 2.5px solid var(--now); background: var(--now-bg); }
+.sw.data { border-radius: 999px; background: var(--data-bg); border: 1.5px solid var(--data); }
+.ln { width: 30px; height: 0; border-top: 2px solid var(--wire); display: inline-block; }
+.ln.dash { border-top: 2px dashed var(--ink-3); }
+
+.wrap > *, .band > * { min-width: 0; }
+.band { display: grid; gap: 18px; }
+.band-head { display: grid; gap: 6px; border-bottom: 1.5px solid var(--ink); padding-bottom: 10px; }
+.band-head p { color: var(--ink-2); max-width: 80ch; }
+
+/* ---------- Wiring diagram ---------- */
+.diagram { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 8px 4px; }
+.scroll-x { overflow-x: auto; scrollbar-width: thin; }
+#wiring { display: block; width: 1960px; height: auto; max-width: none; }
+#wiring .node { cursor: pointer; }
+#wiring .node:focus { outline: none; }
+#wiring .node:focus-visible rect { stroke-width: 3.5; }
+#wiring text { font-family: var(--f-body); fill: var(--ink); }
+#wiring .t-num { font-family: var(--f-mono); font-size: 11px; fill: var(--ink-3); }
+#wiring .t-name { font-family: var(--f-display); font-weight: 700; font-size: 15px; }
+#wiring .t-var { font-family: var(--f-mono); font-size: 10.5px; fill: var(--data); }
+#wiring .t-data { font-family: var(--f-mono); font-size: 12px; fill: var(--data); font-weight: 500; }
+#wiring .t-edge { font-family: var(--f-mono); font-size: 11px; fill: var(--ink-2); }
+#wiring .t-edge-bg { fill: var(--surface); }
+#wiring .edge { fill: none; stroke: var(--wire); stroke-width: 2; transition: opacity 0.2s, stroke-width 0.2s; }
+#wiring .edge.test { stroke: var(--ink-3); stroke-dasharray: 6 5; }
+#wiring .edge.dim, #wiring .lbl.dim { opacity: 0.18; }
+#wiring .edge.hot { stroke-width: 3.2; }
+#wiring .node.dim { opacity: 0.45; }
+.diagram-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 8px 10px 6px; font-size: 0.82rem; color: var(--ink-3); }
+
+/* ---------- Stage tabs + detail ---------- */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tab {
+  font: 500 0.86rem var(--f-body); color: var(--ink-2); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer;
+  display: inline-flex; gap: 8px; align-items: center;
+}
+.tab .n { font-family: var(--f-mono); font-size: 0.74rem; color: var(--ink-3); }
+.tab:hover { border-color: var(--ink-3); }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.tab[aria-selected="true"] .n { color: var(--bg); opacity: 0.75; }
+.tab.now:not([aria-selected="true"]) { border-color: var(--now); }
+
+.detail { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 22px; }
+.detail.now { border: 2.5px solid var(--now); }
+.d-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: start; }
+.d-head .t { display: grid; gap: 6px; }
+.d-head .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.files { display: flex; flex-wrap: wrap; gap: 6px; }
+.files span { font-family: var(--f-mono); font-size: 0.76rem; color: var(--ink-2); padding: 2px 7px; border-radius: 4px; background: var(--sunken); }
+.d-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+.d-col { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.io-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.io-table th { text-align: left; font-weight: 600; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); padding: 0 8px 6px 0; }
+.io-table td { padding: 7px 8px 7px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.io-table td:first-child { white-space: nowrap; }
+pre.code {
+  margin: 0; font-family: var(--f-mono); font-size: 0.78rem; line-height: 1.6; color: var(--ink-2);
+  background: var(--sunken); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; white-space: pre;
+}
+pre.code .k { color: var(--data); }
+pre.code .s { color: var(--done); }
+pre.code .c { color: var(--ink-3); }
+.sections { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 0.86rem; }
+.sections li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 4px; }
+.sections li::before { content: "§"; color: var(--ink-3); font-family: var(--f-mono); }
+.meter { display: grid; gap: 4px; }
+.meter .track { height: 8px; background: var(--sunken); border-radius: 4px; overflow: hidden; border: 1px solid var(--line); }
+.meter .fill { height: 100%; background: var(--ink-3); }
+.meter .row { display: flex; justify-content: space-between; font-family: var(--f-mono); font-size: 0.74rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.fields { display: grid; gap: 4px; }
+.field { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; font-family: var(--f-mono); font-size: 0.78rem; padding: 5px 8px; border-radius: 5px; background: var(--sunken); border: 1px solid var(--line); }
+.field .nm { color: var(--ink); overflow-wrap: anywhere; }
+.field .ty { color: var(--ink-3); text-align: right; }
+.field.nested { margin-left: 14px; }
+.notes { display: grid; gap: 8px; }
+.note { font-size: 0.86rem; padding: 9px 12px; border-radius: 7px; border: 1px solid; }
+.note.warn { background: var(--warn-bg); color: var(--warn); border-color: currentColor; }
+.note.info { background: var(--sunken); color: var(--ink-2); border-color: var(--line); }
+
+/* ---------- Anatomy ---------- */
+.anatomy { display: flex; align-items: stretch; gap: 0; min-width: 1100px; }
+.an-step { flex: 1 1 0; background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.an-step .k { font-family: var(--f-mono); font-size: 0.7rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; }
+.an-step h3 { font-size: 1rem; }
+.an-step p { font-size: 0.86rem; color: var(--ink-2); }
+.an-step code { font-size: 0.76rem; color: var(--data); overflow-wrap: anywhere; }
+.an-step.wrapper { border-style: dashed; }
+.an-arrow { flex: 0 0 26px; display: grid; place-items: center; color: var(--ink-3); font-family: var(--f-mono); }
+.an-branch { margin-top: 10px; font-size: 0.86rem; color: var(--ink-2); padding: 10px 14px; border: 1px dashed var(--line); border-radius: 8px; background: var(--surface); }
+
+/* ---------- Matrix ---------- */
+.matrix-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+table.matrix { border-collapse: collapse; width: 100%; min-width: 920px; font-size: 0.84rem; }
+.matrix th, .matrix td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.matrix thead th { font-family: var(--f-display); font-size: 0.86rem; font-weight: 700; background: var(--sunken); white-space: nowrap; }
+.matrix thead th .n { display: block; font-family: var(--f-mono); font-weight: 400; font-size: 0.7rem; color: var(--ink-3); }
+.matrix tbody th { font-family: var(--f-mono); font-weight: 500; color: var(--data); white-space: nowrap; }
+.matrix tbody th .by { display: block; color: var(--ink-3); font-weight: 400; font-size: 0.72rem; }
+.cell-out { font-family: var(--f-mono); font-size: 0.74rem; color: var(--done); font-weight: 500; }
+.cell-in { font-family: var(--f-mono); font-size: 0.74rem; padding: 2px 6px; border-radius: 4px; display: inline-block; }
+.cell-in.wire { color: var(--wire); background: var(--wire-bg); }
+.cell-in.test { color: var(--ink-2); border: 1px dashed var(--ink-3); }
+.cell-in.part { color: var(--now); background: var(--now-bg); }
+.empty { color: var(--line); }
+
+/* ---------- Orchestration ---------- */
+.orch { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.runbar { display: grid; gap: 6px; }
+.run { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 7px; border: 1px solid var(--line); font-size: 0.88rem; }
+.run .n { font-family: var(--f-mono); font-size: 0.74rem; color: var(--ink-3); }
+.run.in { background: var(--wire-bg); border-color: var(--wire); }
+.run.out { border-style: dashed; }
+.cfg { display: grid; gap: 8px; }
+.cfg .row { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 0.86rem; padding: 8px 10px; border-radius: 7px; background: var(--sunken); }
+.cfg code { font-size: 0.78rem; }
+
+footer { color: var(--ink-3); font-size: 0.82rem; border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
+
+@media (max-width: 1000px) {
+  .d-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .d-grid .d-col:last-child { grid-column: 1 / -1; }
+  .orch { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .wrap { gap: 40px; padding-block: 28px 48px; }
+  .d-grid { grid-template-columns: minmax(0, 1fr); }
+  .detail { padding: 14px; }
+  .cfg .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+:focus-visible { outline: 2px solid var(--data); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { #wiring .edge { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header style="display:grid; gap:18px">
+    <div class="eyebrow">video_generation · LLM layer · as wired in code, November 2026</div>
+    <h1>LLM Workflow Map</h1>
+    <p class="lede">The six LangChain stages that turn one user prompt into a storyboard. For each stage the map shows which object it reads, which prompt variable that object fills, the schema the model must return, and whether <code>main.py</code> runs it yet. Click any stage in the diagram for its full spec.</p>
+    <div class="legend" aria-label="Legend">
+      <b>Legend</b>
+      <span class="lg"><span class="sw stage-done"></span>Stage · completed</span>
+      <span class="lg"><span class="sw stage-now"></span>Stage · in progress</span>
+      <span class="lg"><span class="sw data"></span>Data object passed on</span>
+      <span class="lg"><span class="ln"></span>Wired in main.py</span>
+      <span class="lg"><span class="ln dash"></span>Test file only, not wired yet</span>
+    </div>
+  </header>
+
+  <!-- ================= WIRING ================= -->
+  <section class="band" aria-labelledby="h-wiring">
+    <div class="band-head">
+      <h2 id="h-wiring">Data wiring</h2>
+      <p>The top row is the main chain. Arcs underneath show objects that skip ahead to later stages. Each label is the prompt variable the object fills.</p>
+    </div>
+    <div class="diagram">
+      <div class="scroll-x" role="region" aria-label="Pipeline wiring diagram" tabindex="0">
+        <svg id="wiring" viewBox="0 0 1960 400" role="img" aria-label="Wiring diagram of six LLM stages and the data objects passed between them">
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--wire)"/></marker>
+            <marker id="ah-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink-3)"/></marker>
+          </defs>
+          <g id="edges"></g>
+          <g id="labels"></g>
+          <g id="nodes"></g>
+        </svg>
+      </div>
+      <div class="diagram-foot"><span>Scroll sideways on small screens.</span><span id="sel-hint">Selected: Stage 1</span></div>
+    </div>
+  </section>
+
+  <!-- ================= STAGE DETAIL ================= -->
+  <section class="band" aria-labelledby="h-detail">
+    <div class="band-head">
+      <h2 id="h-detail">Stage specs</h2>
+      <p>For each stage: its files, the call that runs it, what fills each prompt variable, how the prompt is organized, and the exact output schema.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Stages" id="tabs"></div>
+    <article class="detail" id="detail" role="tabpanel" aria-live="polite"></article>
+  </section>
+
+  <!-- ================= ANATOMY ================= -->
+  <section class="band" aria-labelledby="h-anatomy">
+    <div class="band-head">
+      <h2 id="h-anatomy">Anatomy of one chain</h2>
+      <p>Every pipeline file builds the same five-part LangChain pipe. Research Report is the only stage that skips structured output.</p>
+    </div>
+    <div class="scroll-x" role="region" aria-label="Chain anatomy" tabindex="0">
+      <div class="anatomy">
+        <div class="an-step"><span class="k">1 · input</span><h3>dict of variables</h3><p>Upstream objects are turned into JSON text with <code>.model_dump_json(indent=2)</code>.</p><code>{"video_script": "…"}</code></div>
+        <div class="an-arrow">→</div>
+        <div class="an-step"><span class="k">2 · prompts/</span><h3>ChatPromptTemplate</h3><p>A system message holding the rules, and a human message that inserts the variables.</p><code>("system", rules), ("human", "{var}")</code></div>
+        <div class="an-arrow">→</div>
+        <div class="an-step"><span class="k">3 · config/</span><h3>ChatGroq</h3><p>Calls GPT-OSS 20B on Groq at temperature 0, using the key in <code>.env</code>.</p><code>get_groq_llm("openai/gpt-oss-20b", 0)</code></div>
+        <div class="an-arrow">→</div>
+        <div class="an-step"><span class="k">4 · schemas/</span><h3>Structured output</h3><p>Groq constrains the reply to the JSON schema, then Pydantic checks it and builds the object.</p><code>.with_structured_output(Schema, method="json_schema")</code></div>
+        <div class="an-arrow">→</div>
+        <div class="an-step wrapper"><span class="k">5 · wrapper</span><h3>Retry</h3><p>Re-runs the whole chain up to 3 times, with growing waits between attempts, when the API call or validation fails.</p><code>.with_retry(stop_after_attempt=3, wait_exponential_jitter=True)</code></div>
+      </div>
+    </div>
+    <p class="an-branch"><b>Research Report:</b> step 4 is skipped. The chain returns an <code>AIMessage</code>, and <code>main.py</code> passes <code>research_response.content</code> (plain text) on to the script stage. <b>Visual Style Guide</b> currently has no step 5 (no retry).</p>
+  </section>
+
+  <!-- ================= MATRIX ================= -->
+  <section class="band" aria-labelledby="h-matrix">
+    <div class="band-head">
+      <h2 id="h-matrix">Handoff matrix</h2>
+      <p>Rows are data objects and columns are stages. Each cell shows the prompt variable an object fills in that stage. Read down a column to see everything a stage receives.</p>
+    </div>
+    <div class="matrix-wrap" role="region" aria-label="Handoff matrix" tabindex="0">
+      <table class="matrix" id="matrix"></table>
+    </div>
+    <div class="legend">
+      <span class="lg"><span class="cell-out">creates</span> stage produces this object</span>
+      <span class="lg"><span class="cell-in wire">{var}</span> filled by main.py</span>
+      <span class="lg"><span class="cell-in part">{var}</span> only one field passed</span>
+      <span class="lg"><span class="cell-in test">{var}</span> test file passes hand-written text</span>
+    </div>
+  </section>
+
+  <!-- ================= ORCHESTRATION ================= -->
+  <section class="band" aria-labelledby="h-orch">
+    <div class="band-head">
+      <h2 id="h-orch">Orchestration &amp; model config</h2>
+      <p><code>main.py</code> runs stages 1–4 in a single try/except and prints each result. Stages 5 and 6 only run from their own test files so far.</p>
+    </div>
+    <div class="orch">
+      <div class="card">
+        <h3>main.py run order</h3>
+        <div class="runbar">
+          <div class="run in"><span class="n">1/4</span><span>Video Requirements ← <code>input()</code></span><span class="pill p-wire">wired</span></div>
+          <div class="run in"><span class="n">2/4</span><span>Research Planning ← VideoRequirements JSON</span><span class="pill p-wire">wired</span></div>
+          <div class="run in"><span class="n">3/4</span><span>Research Report ← ResearchPlan JSON</span><span class="pill p-wire">wired</span></div>
+          <div class="run in"><span class="n">4/4</span><span>Script ← report text + duration_minutes</span><span class="pill p-wire">wired</span></div>
+          <div class="run out"><span class="n">5</span><span>Visual Style Guide ← requirements, report, script</span><span class="pill p-test">test only</span></div>
+          <div class="run out"><span class="n">6</span><span>Storyboard ← requirements, script, style guide</span><span class="pill p-test">test only</span></div>
+        </div>
+        <p class="small muted">To wire stages 5 and 6, main.py already holds every input they need: <code>video_requirements</code>, <code>research_report</code> and <code>video_script</code> after step 4.</p>
+      </div>
+      <div class="card">
+        <h3>config/llm_config.py</h3>
+        <div class="cfg">
+          <div class="row"><code>get_groq_llm()</code><span class="small">Used by all six stages</span><span class="pill p-done">in use</span></div>
+          <div class="row"><code>get_ollama_llm()</code><span class="small">Local <code>gpt-oss:20b</code>. Still imported in four pipelines, but each call is commented out.</span><span class="pill p-test">option</span></div>
+          <div class="row"><code>get_gemini_llm()</code><span class="small">Defined, not used by any pipeline</span><span class="pill p-test">option</span></div>
+        </div>
+        <div class="chips"><span class="chip">GROQ_API_KEY</span><span class="chip">GOOGLE_API_KEY</span><span class="chip">temperature = 0</span><span class="chip">openai/gpt-oss-20b</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>AI Educational Video Generator · LLM layer</span>
+    <span>Built from the pipelines/, prompts/, schemas/ and main.py files</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- Stage data (from the code) ---------------- */
+  var STAGES = [
+    {
+      id: 1, name: "Video Requirements", status: "done", wired: true,
+      files: ["pipelines/video_requirements.py", "prompts/video_requirements_prompt.py", "schemas/video_requirements_schema.py"],
+      fn: "create_video_requirements_chain",
+      inputs: [{ v: "user_prompt", src: "Raw text typed by the user", how: "input() in main.py", kind: "wire" }],
+      call: 'requirements_chain.invoke({\n    <span class="s">"user_prompt"</span>: user_prompt\n})',
+      words: 220,
+      sections: ["Priority rules: explicit user values always beat defaults (10 rules)", "Default values: Hindi, General audience, beginner, landscape…", "Final verification: compare every field with the prompt"],
+      human: "{user_prompt}",
+      schema: "VideoRequirements", structured: true, retry: 3,
+      fields: [["topic", "str"], ["main_objective", "str"], ["category", "str"], ["key_points", "list[str]"], ["narration_language", 'Literal["Hindi"]'], ["duration_minutes", "int · 1–15 · default 3"], ["target_audience", "str"], ["depth_level", "beginner | intermediate | advanced"], ["orientation", "landscape | portrait"], ["visual_style", "str"], ["tone", "str"], ["examples_required", "bool"], ["research_required", "bool"], ["special_instructions", "str | None"]],
+      notes: [
+        ["warn", "The default duration is 3 minutes in the schema but 5 minutes in the prompt."],
+        ["warn", "visual_style defaults to \"AI selected\", which the prompt tells the model never to return."]
+      ]
+    },
+    {
+      id: 2, name: "Research Planning", status: "done", wired: true,
+      files: ["pipelines/research_planning.py", "prompts/research_planning_prompt.py", "schemas/research_schema.py"],
+      fn: "create_research_planning_chain",
+      inputs: [{ v: "user_request", src: "VideoRequirements", how: "video_requirements.model_dump_json(indent=2)", kind: "wire" }],
+      call: 'research_planning_chain.invoke({\n    <span class="s">"user_request"</span>: video_requirements.model_dump_json(indent=2)\n})',
+      words: 488,
+      sections: ["Research level: beginner by default", "Understand the request: topic, objective, audience, duration", "Question count scales with duration: 1–3 min → 3–5 · 4–7 min → 5–7 · 8–15 min → 8–12", "Important facts to cover or verify", "Key areas in a beginner-friendly order", "Plan quality checks"],
+      human: "Create a research plan for this video request:\n{user_request}",
+      schema: "ResearchPlan", structured: true, retry: 3,
+      fields: [["topic", "str"], ["objective", "str"], ["research_questions", "list[str]"], ["key_areas", "list[str]"], ["important_facts_to_cover", "list[str]"], ["video_duration_minutes", "int"]],
+      notes: [
+        ["info", "The variable is named user_request, but main.py fills it with the whole VideoRequirements object as JSON, not the user's original words."],
+        ["info", "The prompt tells the model to use beginner level by default, while depth_level from the requirements arrives inside the JSON."]
+      ]
+    },
+    {
+      id: 3, name: "Research Report", status: "done", wired: true,
+      files: ["pipelines/research_report.py", "prompts/research_report_prompt.py", "(no schema: plain text)"],
+      fn: "create_research_report_chain",
+      inputs: [{ v: "research_plan", src: "ResearchPlan", how: "research_plan.model_dump_json(indent=2)", kind: "wire" }],
+      call: 'research_response = research_report_chain.invoke({\n    <span class="s">"research_plan"</span>: research_plan.model_dump_json(indent=2)\n})\nresearch_report = research_response.content',
+      words: 819,
+      sections: ["Understand the research plan", "Beginner-friendly explanations", "Answer every research question", "Important facts + fact accuracy rules", "Examples and real-world connections", "Report structure: overview → concepts → explanations → how it works → facts → examples → misconceptions → conclusion", "Depth by duration: short, medium or long video", "Content quality checks"],
+      human: "Generate a detailed research report using this Research Plan:\n{research_plan}",
+      schema: "AIMessage → .content (str)", structured: false, retry: 3,
+      fields: [["content", "str · free-form English report"]],
+      notes: [
+        ["warn", "The report comes only from what the model already knows. No web search tools are connected, so facts must be checked by hand."],
+        ["info", "This stage never sees VideoRequirements directly. Audience, tone and depth reach it only through the research plan."]
+      ]
+    },
+    {
+      id: 4, name: "Hindi Script", status: "done", wired: true,
+      files: ["pipelines/script_generation.py", "prompts/script_generation_prompt.py", "schemas/script_schema.py"],
+      fn: "create_script_generation_chain",
+      inputs: [
+        { v: "research_report", src: "Research Report", how: "research_response.content (text)", kind: "wire" },
+        { v: "video_duration_minutes", src: "VideoRequirements", how: "video_requirements.duration_minutes (one field)", kind: "part" }
+      ],
+      call: 'script_generation_chain.invoke({\n    <span class="s">"video_duration_minutes"</span>: video_requirements.duration_minutes,\n    <span class="s">"research_report"</span>: research_report\n})',
+      words: 423,
+      sections: ["Language: conversational Hindi, technical terms kept in English", "Factual accuracy: only use facts from the report", "Script structure: introduction → main content → conclusion", "Scene distribution: about 1–2 scenes per minute", "Duration: about 120–140 Hindi words per minute", "Engagement", "Output format"],
+      human: "Target video duration: {video_duration_minutes} minutes\n\nResearch report:\n{research_report}\n\nGenerate the complete Hindi educational video script.",
+      schema: "VideoScript", structured: true, retry: 3,
+      fields: [["title", "str"], ["language", "str"], ["scenes", "list[ScriptScene]"], ["scene_number", "int", 1], ["scene_title", "str", 1], ["scene_type", "introduction | main_content | conclusion", 1], ["narration", "str · Hindi", 1], ["key_message", "str", 1]],
+      notes: [
+        ["info", "Only duration_minutes is passed from the requirements. target_audience, tone, depth_level and key_points don't reach the script prompt."]
+      ]
+    },
+    {
+      id: 5, name: "Visual Style Guide", status: "done", wired: false,
+      files: ["pipelines/visual_style_guide.py", "prompts/visual_style_guide_prompt.py", "schemas/visual_style_guide_schema.py"],
+      fn: "create_visual_style_guide_chain",
+      inputs: [
+        { v: "video_requirements", src: "VideoRequirements", how: "Hand-written text in tests/test_visual_style_guide.py", kind: "test" },
+        { v: "research_report", src: "Research Report", how: "Hand-written text in the test", kind: "test" },
+        { v: "video_script", src: "VideoScript", how: "Hand-written text in the test", kind: "test" }
+      ],
+      call: 'chain.invoke({\n    <span class="s">"video_requirements"</span>: video_requirements,\n    <span class="s">"research_report"</span>: research_report,\n    <span class="s">"video_script"</span>: video_script\n})   <span class="c"># tests/test_visual_style_guide.py</span>',
+      words: 515,
+      sections: ["Pick an art style that suits the topic (cinematic, 3D, 2D, infographic…)", "Color palette, lighting, environment, mood, composition", "Consistency rules for art style, palette, lighting, materials and object look", "Backgrounds and framing may vary from scene to scene", "No storyboard, image prompts, camera moves or transitions", "No subtitles, captions or text overlays"],
+      human: "VIDEO REQUIREMENTS:\n{video_requirements}\n\nRESEARCH REPORT:\n{research_report}\n\nVIDEO SCRIPT:\n{video_script}\n\nCreate a Visual Style Guide for this video.",
+      schema: "VisualStyleGuide", structured: true, retry: 0,
+      fields: [["art_style", "str"], ["color_palette", "list[str]"], ["lighting_style", "str"], ["environment_style", "str"], ["visual_mood", "str"], ["composition_guidelines", "list[str]"], ["consistency_rules", "list[str]"]],
+      notes: [
+        ["warn", "This is the only structured stage without .with_retry(), so a single API or validation failure stops it."],
+        ["info", "Not called from main.py yet. Its test passes hand-written strings instead of real pipeline output."],
+        ["info", "Rules 20 and 22 in the system prompt are identical."]
+      ]
+    },
+    {
+      id: 6, name: "Storyboard", status: "now", wired: false,
+      files: ["pipelines/storyboard_generation.py", "prompts/storyboard_prompt.py", "schemas/storyboard_schema.py"],
+      fn: "create_storyboard_chain",
+      inputs: [
+        { v: "video_requirements", src: "VideoRequirements", how: "Hand-written text in tests/test_storyboard_generation.py", kind: "test" },
+        { v: "video_script", src: "VideoScript", how: "Hand-written text in the test", kind: "test" },
+        { v: "visual_style_guide", src: "VisualStyleGuide", how: "Hand-written text in the test", kind: "test" }
+      ],
+      call: 'storyboard_chain.invoke({\n    <span class="s">"video_requirements"</span>: video_requirements,\n    <span class="s">"video_script"</span>: video_script,\n    <span class="s">"visual_style_guide"</span>: visual_style_guide\n})   <span class="c"># tests/test_storyboard_generation.py</span>',
+      words: 946,
+      sections: ["Split each scene into shots, with the number of shots chosen by the model", "Detailed visual_description and image_prompt following the style guide", "Camera movement and transitions suited to a still image", "Complete scene coverage: every scene gets ≥ 1 shot", "Total duration should match the target video duration", "Narration segments: exact, continuous, in order, never repeated", "Final self-check before returning"],
+      human: "VIDEO REQUIREMENTS:\n{video_requirements}\n\nVIDEO SCRIPT:\n{video_script}\n\nVISUAL STYLE GUIDE:\n{visual_style_guide}\n\nGenerate the complete storyboard for this video.",
+      schema: "Storyboard", structured: true, retry: 3,
+      fields: [["shots", "list[StoryboardShot]"], ["shot_id", "^SHOT_\\d{3}$", 1], ["script_scene_number", "int ≥ 1", 1], ["narration_segment", "str · min 1", 1], ["visual_description", "str · min 1", 1], ["image_prompt", "str · English", 1], ["camera_movement", "zoom_in/out · pan_left/right/up/down · static", 1], ["transition", "cut | fade | crossfade | none", 1], ["estimated_duration_seconds", "float > 0", 1]],
+      notes: [
+        ["warn", "Each shot is checked on its own, but nothing checks the storyboard as a whole: unique shot IDs, every scene covered, narration rebuilding each scene, or the final shot ending with \"none\"."],
+        ["info", "Durations are matched to the target duration, not the narration length, so they can drift from the real audio."],
+        ["info", "Not called from main.py yet. Its test passes hand-written strings instead of real pipeline output."]
+      ]
+    }
+  ];
+
+  /* ---------------- Diagram layout ---------------- */
+  var STEP = 150, W = 112, X0 = 20, TOP = 40, H = 110, MID = TOP + H / 2, BOT = TOP + H;
+  var ORDER = [
+    { key: "P", type: "input", label: "User prompt", sub: "text" },
+    { key: "S1", type: "stage", stage: 1 },
+    { key: "VR", type: "data", label: "VideoRequirements" },
+    { key: "S2", type: "stage", stage: 2 },
+    { key: "RP", type: "data", label: "ResearchPlan" },
+    { key: "S3", type: "stage", stage: 3 },
+    { key: "RR", type: "data", label: "Report text" },
+    { key: "S4", type: "stage", stage: 4 },
+    { key: "VS", type: "data", label: "VideoScript" },
+    { key: "S5", type: "stage", stage: 5 },
+    { key: "VSG", type: "data", label: "VisualStyleGuide" },
+    { key: "S6", type: "stage", stage: 6 },
+    { key: "SB", type: "data", label: "Storyboard" }
+  ];
+  var IDX = {};
+  ORDER.forEach(function (n, i) { IDX[n.key] = i; });
+  function cx(key) { return X0 + IDX[key] * STEP + W / 2; }
+
+  // [from, to, varLabel, wired?, stages it belongs to]
+  var CHAIN = [
+    ["P", "S1", true, [1]], ["S1", "VR", true, [1]], ["VR", "S2", true, [2]], ["S2", "RP", true, [2]],
+    ["RP", "S3", true, [3]], ["S3", "RR", true, [3]], ["RR", "S4", true, [4]], ["S4", "VS", true, [4]],
+    ["VS", "S5", false, [5]], ["S5", "VSG", false, [5]], ["VSG", "S6", false, [6]], ["S6", "SB", false, [6]]
+  ];
+  var ARCS = [
+    ["RR", "S5", "{research_report}", false, [5], 70],
+    ["VS", "S6", "{video_script}", false, [6], 70],
+    ["VR", "S4", "{video_duration_minutes} only", true, [4], 125],
+    ["VR", "S5", "{video_requirements}", false, [5], 175],
+    ["VR", "S6", "{video_requirements}", false, [6], 225]
+  ];
+
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  var gEdges = document.getElementById("edges"), gLabels = document.getElementById("labels"), gNodes = document.getElementById("nodes");
+  var edgeEls = [], nodeEls = {};
+
+  CHAIN.forEach(function (c) {
+    var x1 = X0 + IDX[c[0]] * STEP + W, x2 = X0 + IDX[c[1]] * STEP - 2;
+    var p = el("path", { d: "M" + x1 + "," + MID + " L" + x2 + "," + MID, class: "edge" + (c[2] ? "" : " test"), "marker-end": c[2] ? "url(#ah)" : "url(#ah-t)" }, gEdges);
+    edgeEls.push({ el: p, stages: c[3] });
+  });
+  ARCS.forEach(function (a) {
+    var sx = cx(a[0]), tx = cx(a[1]), d = a[5];
+    var p = el("path", { d: "M" + sx + "," + BOT + " C" + sx + "," + (BOT + d) + " " + tx + "," + (BOT + d) + " " + tx + "," + (BOT + 3), class: "edge" + (a[3] ? "" : " test"), "marker-end": a[3] ? "url(#ah)" : "url(#ah-t)" }, gEdges);
+    var mx = (sx + tx) / 2, my = BOT + d * 0.75;
+    var g = el("g", { class: "lbl" }, gLabels);
+    var t = el("text", { x: mx, y: my + 4, "text-anchor": "middle", class: "t-edge" }, null);
+    t.textContent = a[2];
+    var w = a[2].length * 6.8 + 12;
+    el("rect", { x: mx - w / 2, y: my - 9, width: w, height: 18, rx: 4, class: "t-edge-bg" }, g);
+    g.appendChild(t);
+    edgeEls.push({ el: p, stages: a[4] });
+    edgeEls.push({ el: g, stages: a[4] });
+  });
+
+  ORDER.forEach(function (n, i) {
+    var x = X0 + i * STEP;
+    if (n.type === "stage") {
+      var s = STAGES[n.stage - 1];
+      var g = el("g", { class: "node", tabindex: "0", role: "button", "aria-label": "Stage " + s.id + ": " + s.name }, gNodes);
+      var now = s.status === "now";
+      el("rect", { x: x, y: TOP, width: W, height: H, rx: 9, fill: now ? "var(--now-bg)" : "var(--surface)", stroke: now ? "var(--now)" : "var(--done)", "stroke-width": now ? 2.6 : 2 }, g);
+      var t1 = el("text", { x: x + 10, y: TOP + 18, class: "t-num" }, g); t1.textContent = "STAGE " + s.id + (now ? " · NOW" : "");
+      var words = s.name.split(" ");
+      var t2 = el("text", { x: x + 10, y: TOP + 38, class: "t-name" }, g); t2.textContent = words[0];
+      if (words[1]) { var t3 = el("text", { x: x + 10, y: TOP + 56, class: "t-name" }, g); t3.textContent = words.slice(1).join(" "); }
+      var ty = TOP + 76;
+      s.inputs.slice(0, 3).forEach(function (inp, k) {
+        var tv = el("text", { x: x + 10, y: ty + k * 13, class: "t-var" }, g);
+        var lbl = "{" + inp.v + "}";
+        tv.textContent = lbl.length > 17 ? lbl.slice(0, 16) + "…}" : lbl;
+      });
+      g.addEventListener("click", function () { select(s.id, true); });
+      g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(s.id, true); } });
+      nodeEls[s.id] = g;
+    } else if (n.type === "data") {
+      var gd = el("g", {}, gNodes);
+      el("rect", { x: x, y: MID - 20, width: W, height: 40, rx: 20, fill: "var(--data-bg)", stroke: "var(--data)", "stroke-width": 1.5 }, gd);
+      var td = el("text", { x: x + W / 2, y: MID + 4, "text-anchor": "middle", class: "t-data" }, gd);
+      td.textContent = n.label;
+      if (n.label.length > 12) { td.setAttribute("textLength", W - 16); td.setAttribute("lengthAdjust", "spacingAndGlyphs"); }
+    } else {
+      var gi = el("g", {}, gNodes);
+      el("rect", { x: x, y: MID - 26, width: W, height: 52, rx: 8, fill: "var(--sunken)", stroke: "var(--ink-3)", "stroke-width": 1.5 }, gi);
+      var ti = el("text", { x: x + W / 2, y: MID - 2, "text-anchor": "middle", class: "t-name" }, gi); ti.textContent = n.label;
+      var ts = el("text", { x: x + W / 2, y: MID + 15, "text-anchor": "middle", class: "t-num" }, gi); ts.textContent = "input()";
+    }
+  });
+
+  /* ---------------- Tabs + detail ---------------- */
+  var tabsEl = document.getElementById("tabs"), detailEl = document.getElementById("detail"), hint = document.getElementById("sel-hint");
+  STAGES.forEach(function (s) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "tab" + (s.status === "now" ? " now" : ""); b.setAttribute("role", "tab"); b.id = "tab-" + s.id;
+    b.innerHTML = '<span class="n">' + s.id + "</span>" + s.name;
+    b.addEventListener("click", function () { select(s.id, false); });
+    tabsEl.appendChild(b);
+  });
+
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  function render(s) {
+    var chain = '<span class="k">llm</span> = get_groq_llm(model=<span class="s">"openai/gpt-oss-20b"</span>, temperature=0)\n';
+    if (s.structured) chain += '<span class="k">structured_llm</span> = llm.with_structured_output(' + s.schema + ', method=<span class="s">"json_schema"</span>)\n<span class="k">chain</span> = ' + promptName(s) + " | structured_llm";
+    else chain += '<span class="k">chain</span> = ' + promptName(s) + " | llm";
+    if (s.retry) chain += '\n<span class="k">chain</span> = chain.with_retry(stop_after_attempt=' + s.retry + ", wait_exponential_jitter=True)";
+    else chain += '\n<span class="c"># no .with_retry()</span>';
+
+    var rows = s.inputs.map(function (i) {
+      var cls = i.kind === "wire" ? "wire" : (i.kind === "part" ? "part" : "test");
+      return "<tr><td><span class=\"cell-in " + cls + "\">{" + esc(i.v) + "}</span></td><td><b>" + esc(i.src) + "</b><br><span class=\"muted small\">" + esc(i.how) + "</span></td></tr>";
+    }).join("");
+
+    var fields = s.fields.map(function (f) {
+      return '<div class="field' + (f[2] ? " nested" : "") + '"><span class="nm">' + (f[2] ? "↳ " : "") + esc(f[0]) + '</span><span class="ty">' + esc(f[1]) + "</span></div>";
+    }).join("");
+
+    var notes = s.notes.map(function (n) { return '<p class="note ' + n[0] + '">' + esc(n[1]) + "</p>"; }).join("");
+    var pct = Math.round(s.words / 946 * 100);
+
+    detailEl.className = "detail" + (s.status === "now" ? " now" : "");
+    detailEl.setAttribute("aria-labelledby", "tab-" + s.id);
+    detailEl.innerHTML =
+      '<div class="d-head"><div class="t"><span class="eyebrow">Stage ' + s.id + " · " + esc(s.fn) + "()</span><h2>" + esc(s.name) + '</h2><div class="files">' + s.files.map(function (f) { return "<span>" + esc(f) + "</span>"; }).join("") + "</div></div>" +
+      '<div class="badges"><span class="pill ' + (s.status === "now" ? "p-now" : "p-done") + '">' + (s.status === "now" ? "In progress" : "Completed") + "</span>" +
+      '<span class="pill ' + (s.wired ? "p-wire" : "p-test") + '">' + (s.wired ? "Runs in main.py" : "Test file only") + "</span>" +
+      '<span class="pill p-test">' + (s.structured ? "json_schema" : "plain text") + "</span>" +
+      '<span class="pill p-test">retry ' + (s.retry ? "×" + s.retry : "none") + "</span></div></div>" +
+
+      '<div class="d-grid">' +
+        '<div class="d-col"><h4>Inputs → prompt variables</h4><table class="io-table"><thead><tr><th>Variable</th><th>Filled from</th></tr></thead><tbody>' + rows + "</tbody></table>" +
+        "<h4>Invocation</h4><pre class=\"code\">" + s.call + "</pre>" +
+        "<h4>Chain</h4><pre class=\"code\">" + chain + "</pre></div>" +
+
+        '<div class="d-col"><h4>System prompt</h4><div class="meter"><div class="track"><div class="fill" style="width:' + pct + '%"></div></div><div class="row"><span>' + s.words + " words</span><span>longest: 946 (Storyboard)</span></div></div>" +
+        '<ul class="sections">' + s.sections.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+        "<h4>Human message template</h4><pre class=\"code\">" + esc(s.human).replace(/\{(\w+)\}/g, '<span class="k">{$1}</span>') + "</pre></div>" +
+
+        '<div class="d-col"><h4>Output · ' + esc(s.schema) + '</h4><div class="fields">' + fields + "</div>" +
+        (notes ? '<h4>Notes from the code</h4><div class="notes">' + notes + "</div>" : "") + "</div>" +
+      "</div>";
+  }
+
+  function promptName(s) {
+    return ["video_requirements_prompt", "research_planning_prompt", "research_report_prompt", "script_generation_prompt", "visual_style_guide_prompt", "storyboard_prompt"][s.id - 1];
+  }
+
+  function select(id, fromDiagram) {
+    var s = STAGES[id - 1];
+    render(s);
+    STAGES.forEach(function (x) {
+      var t = document.getElementById("tab-" + x.id);
+      t.setAttribute("aria-selected", x.id === id ? "true" : "false");
+      t.tabIndex = x.id === id ? 0 : -1;
+      nodeEls[x.id].classList.toggle("dim", x.id !== id);
+    });
+    edgeEls.forEach(function (e) {
+      var on = e.stages.indexOf(id) !== -1;
+      e.el.classList.toggle("dim", !on);
+      e.el.classList.toggle("hot", on);
+    });
+    hint.textContent = "Selected: Stage " + id + " · " + s.name;
+    if (fromDiagram) document.getElementById("h-detail").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  }
+
+  tabsEl.addEventListener("keydown", function (e) {
+    var cur = STAGES.findIndex(function (x) { return document.getElementById("tab-" + x.id).getAttribute("aria-selected") === "true"; });
+    var nxt = null;
+    if (e.key === "ArrowRight") nxt = (cur + 1) % STAGES.length;
+    if (e.key === "ArrowLeft") nxt = (cur - 1 + STAGES.length) % STAGES.length;
+    if (nxt !== null) { e.preventDefault(); select(nxt + 1, false); document.getElementById("tab-" + (nxt + 1)).focus(); }
+  });
+
+  /* ---------------- Matrix ---------------- */
+  var OBJ = [
+    { name: "user prompt", by: "user", cells: { 1: ["wire", "user_prompt"] } },
+    { name: "VideoRequirements", by: "Stage 1", out: 1, cells: { 2: ["wire", "user_request"], 4: ["part", "video_duration_minutes"], 5: ["test", "video_requirements"], 6: ["test", "video_requirements"] } },
+    { name: "ResearchPlan", by: "Stage 2", out: 2, cells: { 3: ["wire", "research_plan"] } },
+    { name: "Research report", by: "Stage 3 · text", out: 3, cells: { 4: ["wire", "research_report"], 5: ["test", "research_report"] } },
+    { name: "VideoScript", by: "Stage 4", out: 4, cells: { 5: ["test", "video_script"], 6: ["test", "video_script"] } },
+    { name: "VisualStyleGuide", by: "Stage 5", out: 5, cells: { 6: ["test", "visual_style_guide"] } },
+    { name: "Storyboard", by: "Stage 6", out: 6, cells: {} }
+  ];
+  var m = '<thead><tr><th>Data object</th>' + STAGES.map(function (s) { return '<th><span class="n">STAGE ' + s.id + "</span>" + esc(s.name) + "</th>"; }).join("") + "</tr></thead><tbody>";
+  OBJ.forEach(function (o) {
+    m += '<tr><th scope="row">' + esc(o.name) + '<span class="by">' + esc(o.by) + "</span></th>";
+    STAGES.forEach(function (s) {
+      var c = o.cells[s.id];
+      if (o.out === s.id) m += '<td><span class="cell-out">creates</span></td>';
+      else if (c) m += '<td><span class="cell-in ' + c[0] + '">{' + esc(c[1]) + "}</span></td>";
+      else m += '<td><span class="empty">·</span></td>';
+    });
+    m += "</tr>";
+  });
+  document.getElementById("matrix").innerHTML = m + "</tbody>";
+
+  select(1, false);
+})();
+</script>
+</body>
+</html>

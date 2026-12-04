@@ -1,0 +1,83 @@
+{
+  "heart": {
+    "art_style": "Polished 3D medical-grade anatomical animation style featuring clean, semi-translucent organic muscle shaders, clear cross-sections, and luminous volumetric depth without clinical gore.",
+    "color_palette": [
+      "Oxygenated Red #D32F2F - Left chambers, aorta, and oxygen-rich blood flow",
+      "Deoxygenated Blue #1E88E5 - Right chambers, vena cava, pulmonary artery, and oxygen-depleted blood",
+      "Myocardial Crimson #880E4F - Heart muscular walls and external cardiac tissue",
+      "Fibrous White #ECEFF1 - Heart valves, tendon cords (chordae tendineae), and structural membranes",
+      "Bioelectric Gold #FFD54F - Electrical conduction system, sinoatrial node, and impulse pathways",
+      "Studio Slate #0B132B - Clean, dark neutral backdrop providing contrast for anatomical illumination"
+    ],
+    "lighting_style": "Soft studio key lighting combined with subtle edge rim lights, utilizing gentle subsurface scattering through muscle walls and faint interior backlighting to clearly illuminate valves and chambers.",
+    "environment_style": "Minimalist deep navy-to-black medical studio void with very faint, out-of-focus volumetric dust and soft dark gradients, keeping total focus on the cardiac structures.",
+    "visual_mood": "Visually captivating, scientifically accurate, educational, and clear, evoking awe at biological mechanics.",
+    "composition_guidelines": [
+      "Every image is composed strictly for a 16:9 landscape frame with comfortable negative space around the edges.",
+      "One clear focal subject per frame, positioned centrally or along rule-of-thirds intersections to guide instant comprehension.",
+      "Cross-sectional cuts must follow anatomical perspective conventions, keeping interior chambers clearly distinguishable.",
+      "Balanced depth of field with the primary cardiac structure in crisp focus and peripheral background softly out of focus."
+    ],
+    "consistency_rules": [
+      "Images must contain no text, labels, numbers, diagrammatic arrows, letters, watermarks, or logos under any circumstances.",
+      "Oxygenated blood and left-side structures must consistently appear in vibrant red, while deoxygenated blood and right-side structures consistently appear in rich blue.",
+      "Cardiac electrical impulses and pacemaker nodes must always be rendered in the same glowing golden-yellow hue.",
+      "All tissue surfaces must maintain the same smooth, clean semi-gloss 3D shader quality across all frames, avoiding graphic or hyper-gory realism.",
+      "Heart valve leaflets and interior chord structures must consistently maintain fibrous pearl-white coloring across open and closed states."
+    ]
+  },
+  "ai_beginners": {
+    "art_style": "Clean 2D vector technical illustration with crisp geometric contours, smooth flat fills, and subtle soft gradients",
+    "color_palette": [
+      "Deep Navy #1A2238 - Used for tech canvases, deep backdrops, and foundational structures",
+      "Electric Cyan #00D2D3 - Used for active data pathways, digital connections, and network flow",
+      "Vibrant Coral #FF6B6B - Used for highlighted predictions, classifications, and primary focal elements",
+      "Soft Slate #7B8CA3 - Used for inactive nodes, baseline architecture, and neutral boundary lines",
+      "Pure Ivory #F7F9FC - Used for central icons, key contrast elements, and high-visibility data points"
+    ],
+    "lighting_style": "Soft ambient studio illumination with gentle inner luminescent glows along key pathways and processing nodes, avoiding hard shadows",
+    "environment_style": "Abstract digital schematic planes with minimalist grid textures, modular diagrammatic layouts, and tidy technological spaces",
+    "visual_mood": "Friendly, intellectually stimulating, structured, and easily digestible for beginners",
+    "composition_guidelines": [
+      "Every image is composed strictly for a 16:9 landscape frame, featuring one prominent central focal subject",
+      "Generous negative space is maintained around primary elements to ensure clarity and effortless panning",
+      "Flow of inputs, processing, and prediction outputs moves logically from left to right across the landscape plane",
+      "Essential components are positioned along rule-of-thirds intersections to keep visual balance clean and open"
+    ],
+    "consistency_rules": [
+      "Images contain no text, labels, numbers, code snippets, logos, or watermarks under any circumstances",
+      "All diagrammatic mechanisms must convey mathematical and machine learning concepts purely through visual metaphor, color differentiation, and abstract geometry",
+      "Recurring concepts such as data packets, network nodes, and predictive outputs must maintain identical geometric shapes and color codes across all scenes",
+      "Vector line weight must remain uniform and stroke styling must stay consistently smooth across all foreground assets",
+      "Visual depth must remain strictly constrained to flat 2D orthographic perspective, avoiding realistic 3D rendering or photorealistic textures"
+    ]
+  },
+  "transformers": {
+    "art_style": "Clean 2D vector technical illustration with crisp geometric shapes, precision schematic line work, modular block diagrams, and subtle smooth gradients for depth.",
+    "color_palette": [
+      "Deep Slate #0F172A - canvas backgrounds and dark structural framework containers",
+      "Electric Cyan #06B6D4 - query vectors, attention connection paths, and primary active nodes",
+      "Vibrant Amber #F59E0B - key vectors, positional wave representations, and scaling matrices",
+      "Emerald Mint #10B981 - value vectors, successful output tokens, and forward data flows",
+      "Soft Violet #8B5CF6 - multi-head projections, intermediate embeddings, and attention heat patterns"
+    ],
+    "lighting_style": "Even, soft studio illumination across flat diagrammatic planes with gentle edge luminescence and neon-like accent glows highlighting active computational paths.",
+    "environment_style": "Abstract dark computational canvas with faint, ultra-fine coordinate grids, floating data bus ribbons, and layered schematic planes indicating dimensional space.",
+    "visual_mood": "Sophisticated, analytical, and intellectually engaging, projecting precision engineering and state-of-the-art computational logic.",
+    "composition_guidelines": [
+      "Every image is composed strictly for a 16:9 landscape frame with balanced negative space on outer thirds.",
+      "Each composition centers on one clear focal subject, such as a specific tensor matrix, attention projection, or encoding flow.",
+      "Data flows and signal pipelines travel logically from left-to-right or bottom-to-top to intuitively guide the viewer's eye.",
+      "Maintain high visual contrast between glowing active vector nodes and muted background grid structures.",
+      "Keep critical focal components within the center 70 percent safe area to ensure clarity across all display formats."
+    ],
+    "consistency_rules": [
+      "Images must contain absolutely no text, numbers, alphabetic characters, mathematical equations, labels, logos, or watermarks.",
+      "Data streams, matrices, and vectors must be visualized using pure geometry, distinct abstract color-coding, and relational iconography without relying on written annotations.",
+      "Query, Key, and Value concepts must maintain identical recurring signature colors across every scene (Cyan for Query, Amber for Key, Mint for Value).",
+      "All geometric nodes, matrix cells, and pipeline blocks must share uniform corner radiuses and 2D vector line weights throughout the entire series.",
+      "The dark slate background grid and aesthetic lighting ambience must remain identical in value and tone across all illustrations."
+    ]
+  },
+  "note": "Pipeline 5 guides generated with gemini-3.8-flash; copied from tests/output/style_guides_gemini.json"
+}

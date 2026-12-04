@@ -1,0 +1,31 @@
+Topic: How Earthquakes Happen – Understanding the Power Beneath Earth's Surface
+Create an engaging, scientifically accurate educational video explaining how earthquakes occur, why tectonic plates move, and how seismic waves cause the ground to shake.
+Cover the following concepts in a logical visual sequence:
+
+1. Introduction to Earth's structure: crust, mantle, outer core, and inner core.
+2. Earth's tectonic plates and their movement.
+3. How tectonic plates interact at fault boundaries.
+4. How stress builds up along locked faults.
+5. Sudden fault movement and the release of stored energy.
+6. The focus (hypocenter) and epicenter of an earthquake.
+7. How P-waves and S-waves travel through Earth.
+8. How surface waves cause ground shaking and damage.
+9. How earthquakes affect buildings, roads, and landscapes.
+10. How seismographs detect and record seismic waves.
+
+Visual direction:
+
+* Use high-quality, realistic 3D scientific illustrations.
+* Show detailed geological cross-sections of Earth.
+* Visualize tectonic plates moving beneath the surface.
+* Show fault lines and the release of underground stress.
+* Clearly distinguish the earthquake focus and epicenter.
+* Illustrate seismic waves propagating through the ground.
+* Include cinematic scenes of ground shaking and geological changes.
+* Maintain consistent geological structures, colors, lighting, and visual style across related shots.
+* Use scientifically accurate plate movement and wave propagation.
+* Avoid unrealistic underground explosions or incorrect geological structures.
+* Avoid unnecessary text, labels, watermarks, and interface elements inside generated images.
+
+Narration: Hindi (Devanagari), with clear, engaging educational storytelling.
+The video should take viewers from Earth's internal structure to tectonic movement, earthquake formation, seismic waves, and their effects on the surface.

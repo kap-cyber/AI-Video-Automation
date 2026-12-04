@@ -1,0 +1,42 @@
+{
+  "topic": "How Earthquakes Happen",
+  "objective": "Explain the geological mechanisms that generate earthquakes, covering Earth's internal layers, plate tectonic dynamics, stress accumulation and elastic release along fault lines, wave propagation mechanics, and structural and surface consequences.",
+  "video_duration_minutes": 6,
+  "key_areas": [
+    "Earth's internal structure: crust, mantle, outer core, and inner core",
+    "Tectonic plates and their movement across the globe",
+    "Plate interactions and stress accumulation along locked fault boundaries",
+    "Sudden fault rupture and release of stored elastic energy",
+    "Distinction between earthquake focus (hypocenter) and epicenter",
+    "Propagation of seismic body waves (P-waves, S-waves) and surface waves",
+    "Detection with seismographs and impacts on landscapes and structures"
+  ],
+  "important_facts_to_cover": [
+    "Convection currents in the semi-solid mantle driving tectonic plate displacement",
+    "Frictional locking mechanisms preventing continuous movement along fault interfaces",
+    "Elastic rebound theory explaining strain energy buildup and sudden rupture",
+    "Geometric relationship and depth difference between the hypocenter and epicenter",
+    "Velocity and particle motion differences between primary (P) and secondary (S) body waves",
+    "Amplitude, arrival time, and destructive potential of Love and Rayleigh surface waves",
+    "Triangulation principles used with seismograph readings to locate epicenters",
+    "Soil liquefaction and seismic resonance influencing damage to landscapes and human-made structures"
+  ],
+  "examples_to_research": [
+    "Stretched rubber band analogy to illustrate elastic rebound and sudden energy release along a fault",
+    "San Andreas Fault strike-slip boundary to demonstrate locked tectonic plates and stress accumulation",
+    "Ripples expanding across a pond when a pebble is dropped to illustrate radial seismic wave propagation"
+  ],
+  "misconceptions_to_clarify": [
+    "The ground splits open into deep bottomless chasms during major earthquakes",
+    "Earthquakes only occur in hot weather or specific climatic conditions",
+    "Seismic waves travel at equal speeds and cause identical ground motion regardless of geology"
+  ],
+  "research_questions": [
+    "How does Earth's internal structure, particularly mantle convection, drive tectonic plate movement across the globe?",
+    "Why do tectonic plate interactions cause friction and stress accumulation along locked fault boundaries?",
+    "What physical mechanism triggers sudden fault rupture and the release of stored elastic strain energy?",
+    "How do geologists define and differentiate between an earthquake's focus (hypocenter) and its epicenter?",
+    "How do seismic body waves (P-waves, S-waves) and surface waves differ in propagation speed, directional motion, and medium penetration?",
+    "How do seismographs detect and measure ground vibrations, and how does this wave energy impact surface landscapes and structures?"
+  ]
+}

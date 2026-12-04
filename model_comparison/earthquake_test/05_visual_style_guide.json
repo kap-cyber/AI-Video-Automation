@@ -1,0 +1,26 @@
+{
+  "art_style": "Realistic 3D scientific geological cutaway illustration with physically based rock textures, detailed stratigraphy, and volumetric energy rendering",
+  "color_palette": [
+    "Mantle Magma Orange #D35400 - used for hot convective currents, deep heat sources, and molten internal layers",
+    "Tectonic Slate Brown #4A3B32 - used for brittle crustal rock, fault planes, and dense lithospheric layers",
+    "Seismic Wave Amber #F39C12 - used for elastic strain releases, hypocenter shockwaves, and radiating wavefronts",
+    "Surface Terrestrial Green #2E7D32 - used for ground vegetation, topsoil, and above-ground landscapes",
+    "Deep Abyssal Blue #1B2631 - used for surrounding void space, oceanic crust, and high-contrast cutaway backdrops"
+  ],
+  "lighting_style": "Volumetric directional key lighting with crisp rim highlights along cutaway geological edges, accented by an internal glow emanating from deep subterranean energy points and wavefronts",
+  "environment_style": "Cross-sectional subterranean crustal slices and isometric terrain models showing Earth's rocky layers transitioning from deep mantle heat to realistic surface topography",
+  "visual_mood": "Scientifically rigorous, awe-inspiring, and dynamic, capturing the tremendous physical forces and stored power within Earth's crust",
+  "composition_guidelines": [
+    "Every image is composed strictly for a 16:9 landscape frame, maintaining balanced negative space for broad geological scale.",
+    "Each frame features one clear focal subject, such as a locked fault boundary, a plate interface, or an expanding wave front.",
+    "Subterranean cross-sections utilize three-quarter isometric cutaway framing to clearly display both underground mechanics and surface effects simultaneously.",
+    "Visual depth is prioritized by establishing distinct foreground rock textures, midground seismic activity, and softly diffused atmospheric backgrounds."
+  ],
+  "consistency_rules": [
+    "Images contain no text, labels, annotations, callout lines, numbers, logos, or watermarks; all geological phenomena must be intuitively understandable through visual cues alone.",
+    "Seismic energy, shockwaves, and rupture bursts must consistently appear as glowing, translucent amber waves emanating radially from the focus point.",
+    "Rock strata, tectonic plates, and subterranean crust materials must maintain consistent physical surface roughness, color tone, and textural fidelity across all scenes.",
+    "The color hierarchy must be strictly preserved across all visuals, reserving intense orange and amber glows strictly for thermal movement and kinetic earthquake energy releases.",
+    "Human-made structures and ground surface elements must maintain a consistent realistic architectural and environmental scale relative to tectonic landscape features."
+  ]
+}
