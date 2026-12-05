@@ -83,6 +83,20 @@ ASSEMBLE_VIDEO = True
 # output/<run>/effects_plan.json (edit it before rendering if needed). Off by
 # default. A shot whose effects fail to render is re-rendered without them.
 ENVIRONMENT_EFFECTS = True
+# M3 stock video: must stay None. main.py always makes a NEW run, and an M2 stock
+# selection can only be made from a run's own 06_storyboard.json after that run exists.
+# To add approved stock clips to a finished run, use the offline tool (P10 only, no API calls):
+#   .venv\Scripts\python.exe tools\render_stock_video.py output\run-XXXX output\stock-selection-XXXX
+STOCK_VIDEO_SELECTION = None
+# M4 automatic stock video (separate from the frozen M3-D guard above).
+#   "off"  = image-only, unchanged (default).
+#   "auto" = after P6, search Pixabay (<= 3 shots labelled `stock`, M1 cache); after P9,
+#            automatically choose and download the first M2-ranked clip per shot that passes
+#            hard checks, the visual-rejection registry and the suitability rules; P10
+#            renders stock + AI images. No manual approval. Any Pixabay SEARCH error stops
+#            the run (D7). Every decision: output/<run>/stock_auto_report.json.
+#            Clips are NOT visually reviewed: watch the result. Needs PIXABAY_API_KEY in .env.
+STOCK_MODE = "off"  # "off" | "auto"
 
 
 # ==========================================
@@ -173,6 +187,26 @@ for stream in (sys.stdout, sys.stderr):
     if hasattr(stream, "reconfigure"):
         stream.reconfigure(encoding="utf-8", errors="replace")
 
+# Fail fast, before any folder is made or any paid API call: stock clips are never part
+# of a main.py run (see STOCK_VIDEO_SELECTION above).
+if STOCK_VIDEO_SELECTION is not None:
+    sys.exit("STOCK_VIDEO_SELECTION must be None in main.py (nothing was run, no API calls made).\n"
+             "main.py always creates a new run, and an M2 stock selection can only match a run that\n"
+             "already exists. Run main.py image-only, make the M2 selection from that run's\n"
+             "06_storyboard.json (tools/stock_videos.py), then render offline with:\n"
+             "  .venv\\Scripts\\python.exe tools\\render_stock_video.py output\\run-XXXX "
+             "output\\stock-selection-XXXX")
+
+# M4: validate STOCK_MODE (and, in auto mode, preflight) before any folder or paid API call.
+if STOCK_MODE not in ("off", "auto"):
+    sys.exit(f'STOCK_MODE must be "off" or "auto", not {STOCK_MODE!r} (nothing was run, no API calls made).')
+if STOCK_MODE == "auto":
+    from pipelines import stock_auto_selection as stock_auto
+    stock_problems = stock_auto.preflight()
+    if stock_problems:
+        sys.exit("STOCK_MODE = \"auto\" cannot start (nothing was run, no API calls made):\n  - "
+                 + "\n  - ".join(stock_problems))
+
 out_dir = run_folder("run", IMAGE_RUN_NAME)
 if (out_dir / "run_info.json").exists():
     sys.exit(f"{out_dir} already holds a run (run_info.json). Choose a new IMAGE_RUN_NAME.")
@@ -200,6 +234,8 @@ run_info = {
     "final_video": None,
     "final_video_destination": None,
 }
+if STOCK_MODE == "auto":                      # "off" adds nothing to run_info
+    run_info["configuration"]["stock_mode"] = STOCK_MODE
 
 
 def save_run_info():
@@ -428,6 +464,10 @@ try:
     print(f"   Shots: {len(storyboard.shots)} | estimated narration: "
           f"{sum(s.estimated_duration_seconds for s in storyboard.shots):.1f} s")
 
+    stock_state, stock_job = None, None
+    if STOCK_MODE == "auto":   # M4 S1-S2: classify + search; a search error stops the run (D7)
+        stock_state = stock_auto.main_search(out_dir, storyboard, video_requirements, run_info, save_run_info)
+
     # ==========================================
     # STEP 7: IMAGE GENERATION (opt-in)
     # ==========================================
@@ -494,6 +534,10 @@ try:
     else:
         finish(9, "skipped", note="images and/or audio not generated")
 
+    if stock_state is not None and (out_dir / "sync_manifest.json").is_file():
+        # M4 S3-S4: automatic choice + M2 download; problems fall back to AI images (U1)
+        stock_job = stock_auto.main_select(out_dir, stock_state, run_info, save_run_info)
+
     # ==========================================
     # STEP 10: VIDEO ASSEMBLY & QC (opt-in, local FFmpeg)
     # ==========================================
@@ -505,8 +549,14 @@ try:
         finish(10, "skipped", note="no sync_manifest.json")
     else:
         start(10, "local FFmpeg (no API calls)", "Rendering clips, joining, encoding, then automated QC...")
-        qc = assemble_video(storyboard, visual_style_guide, video_requirements, out_dir,
-                            environment_effects=ENVIRONMENT_EFFECTS)
+        if stock_job is None:
+            qc = assemble_video(storyboard, visual_style_guide, video_requirements, out_dir,
+                                environment_effects=ENVIRONMENT_EFFECTS)
+        else:                  # M4 auto: M3-C stock path with the automatically chosen clips
+            qc = assemble_video(storyboard, visual_style_guide, video_requirements, out_dir,
+                                environment_effects=ENVIRONMENT_EFFECTS, stock_selection=stock_job)
+        if stock_state is not None:
+            stock_auto.main_finalise(out_dir, stock_state, run_info, save_run_info)
         run_info["final_video"] = (out_dir / "final_video.mp4").as_posix()
         show(10, qc, f"\n   QC: {'PASSED' if qc['passed'] else 'FAILED'} "
                      f"({sum(c['passed'] for c in qc['checks'])}/{len(qc['checks'])} checks)",

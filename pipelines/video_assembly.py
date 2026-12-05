@@ -26,6 +26,12 @@ Timing (source of truth: sync_manifest.json, i.e. measured narration):
     with silence to the exact video length.
   - Hindi subtitles (pipelines/subtitles.py) are burned in by the final encode,
     timed from pauses in each shot's WAV inside the shot's measured window.
+
+M3 stock video (opt-in: stock_selection=<M2 job folder>; default None = image-only,
+unchanged): pipelines/stock_video_integration.py validates the job and decides per
+shot_id. A stock shot is rendered by stock_clip_command (same frame count, 1280x720,
+30 fps, silent, no camera move or effects); if FFmpeg fails on it, the shot is
+rendered from its own image instead. The outcome is published as visual_assets.json.
 """
 
 import json
@@ -75,6 +81,15 @@ REQUIRED_FILTERS = ("crop", "scale", "zoompan", "format", "setsar", "settb", "fp
 REQUIRED_ENCODERS = ("libx264", "aac")
 CAMERA_MOVES = get_args(CameraMovement)
 TRANSITIONS = get_args(Transition)
+# M3 stock video (opt-in, stock_selection=<M2 job folder>; off = unchanged image-only P10)
+STOCK_FILTERS = ("tpad",)                   # needed only when stock clips are rendered
+STOCK_PAD_SECONDS = 0.1                     # last-frame safety margin; -frames:v cuts it off unless
+                                            # frame-rate rounding left the clip a frame short
+STOCK_MANUAL_REVIEW = [
+    "Stock clips show what their narration describes and sit well next to the generated images",
+    "Stock footage has no visible text, logos or watermarks competing with the subtitles",
+    "Stock motion looks smooth after the conversion to 30 fps (no stutter); held last frames are not distracting",
+]
 
 
 class AssemblyError(RuntimeError):
@@ -369,6 +384,25 @@ def clip_command(shot: dict, image_path: Path, out_path: Path, fps: int = FPS) -
             "-pix_fmt", "yuv420p", "-an", str(out_path)]
 
 
+def stock_clip_command(shot: dict, source_path: Path, out_path: Path, fps: int = FPS) -> list[str]:
+    """Approved stock MP4 -> silent clip with the same contract as clip_command: exactly
+    render_frames frames, 1280x720, `fps`, yuv420p, SAR 1:1. Plays from 0 s (D6), scales to
+    cover 1280x720 and centre-crops (no bars), converts the frame rate by dropping/duplicating
+    frames (no interpolation, never slowed down or looped), holds the last frame for the
+    planned shortfall (<= 1 s, D2). No camera move, no Phase 1 animation, no effects (D3).
+    Only the first video stream is mapped and -an is set: stock audio never leaves this step."""
+    stock = shot["stock"]
+    hold = stock["hold_seconds"] if stock["duration_policy"] == "hold_last_frame" else 0.0
+    vf = (f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase:flags=lanczos:out_range=tv,"
+          f"crop={WIDTH}:{HEIGHT},fps={fps},"
+          f"tpad=stop_mode=clone:stop_duration={round(hold + STOCK_PAD_SECONDS, 3)},"
+          f"format=yuv420p,setsar=1")
+    return ["-hide_banner", "-y", "-ss", "0", "-i", str(source_path), "-map", "0:v:0",
+            "-vf", vf, "-frames:v", str(shot["render_frames"]), "-r", str(fps),
+            "-c:v", "libx264", "-preset", CLIP_PRESET, "-crf", str(CLIP_CRF),
+            "-pix_fmt", "yuv420p", "-an", str(out_path)]
+
+
 def final_command(plan: dict, clip_paths: list[Path], audio_paths: list[Path],
                   out_path: Path, subtitles_path: Path | None = None) -> list[str]:
     """Join clips (xfade / concat) + concatenated narration -> H.264/AAC MP4.
@@ -407,8 +441,10 @@ def final_command(plan: dict, clip_paths: list[Path], audio_paths: list[Path],
 
 def assembly_problems(storyboard: Storyboard, guide: VisualStyleGuide,
                       requirements: VideoRequirements, run_dir: Path,
-                      check_ffmpeg: bool = True, environment_effects: bool = False) -> tuple[list[str], dict | None, dict | None, str | None]:
-    """(problems, sync manifest, plan, ffmpeg path). Empty problems = ready to render."""
+                      check_ffmpeg: bool = True, environment_effects: bool = False,
+                      stock_selection=None) -> tuple[list[str], dict | None, dict | None, str | None]:
+    """(problems, sync manifest, plan, ffmpeg path). Empty problems = ready to render.
+    stock_selection (M3, opt-in): an M2 job folder; None keeps the image-only behaviour."""
     run_dir = Path(run_dir)
     problems, plan, ffmpeg = [], None, None
     try:
@@ -465,19 +501,68 @@ def assembly_problems(storyboard: Storyboard, guide: VisualStyleGuide,
                 effects = effects_plan["shots"].get(shot["shot_id"]) or []
                 if effects:
                     shot["effects"] = effects
+    if stock_selection is not None and not problems:
+        problems += attach_stock_plan(plan, storyboard, sync, run_dir, stock_selection, ffmpeg)
     return problems, sync, plan, ffmpeg
+
+
+def attach_stock_plan(plan: dict, storyboard: Storyboard, sync: dict, run_dir: Path, stock_selection,
+                      ffmpeg: str | None) -> list[str]:
+    """M3: the M3-B visual plan (validated, read-only) decides per shot_id whether the shot
+    renders its approved stock clip; problems stop the run before anything is rendered."""
+    from pipelines import stock_video_integration as si   # lazy: that module imports this one
+    try:
+        visual = si.build_visual_plan(run_dir, storyboard, sync, stock_selection, ffmpeg=ffmpeg)
+    except si.IntegrationError as error:
+        return [f"stock video: {p}" for p in error.problems]
+    problems = []
+    if ffmpeg:
+        try:
+            listed = run_ffmpeg(ffmpeg, ["-hide_banner", "-filters"], 60).stdout
+        except (OSError, subprocess.SubprocessError) as error:
+            return [f"FFmpeg could not be run: {type(error).__name__}: {error}"]
+        names = {line.split()[1] for line in listed.splitlines() if len(line.split()) > 1}
+        missing = [f for f in STOCK_FILTERS if f not in names]
+        if missing:
+            problems.append(f"FFmpeg lacks filters needed for stock clips: {missing}")
+    root = si.rv._root()
+    for shot, v in zip(plan["shots"], visual["shots"]):
+        if shot["shot_id"] != v["shot_id"] or shot["render_frames"] != v["required_frames"]:
+            problems.append(f"{shot['shot_id']}: stock plan does not match the assembly plan")
+            continue
+        if v["planned"]["visual"] != "stock_video":
+            continue
+        shot.update(visual="stock_video", stock=v["stock"], stock_file=str(root / v["stock"]["local_path"]))
+        if shot.get("effects"):              # D3: no Phase 2A on stock; kept for an image fallback
+            shot["image_effects"] = shot.pop("effects")
+    if len(plan["shots"]) != len(visual["shots"]):
+        problems.append("stock plan and assembly plan have different shots")
+    plan["visual_assets"] = visual
+    return problems
+
+
+def image_shot(shot: dict) -> dict:
+    """The image-only version of a stock shot (render-time fallback, D5): its own P7 image,
+    Phase 1 / camera move and its planned Phase 2A effects, exactly like any image shot."""
+    plain = {k: v for k, v in shot.items() if k not in ("visual", "stock", "stock_file", "image_effects")}
+    if shot.get("image_effects"):
+        plain["effects"] = shot["image_effects"]
+    return plain
 
 
 # ---------------- Assembly ----------------
 
 def assemble_video(storyboard: Storyboard, guide: VisualStyleGuide,
                    requirements: VideoRequirements, run_dir: Path,
-                   environment_effects: bool = False) -> dict:
+                   environment_effects: bool = False, stock_selection=None) -> dict:
     """Validate, render, QC, then publish. Returns the QC report. Raises
-    AssemblyError (nothing published, previous final video untouched)."""
+    AssemblyError (nothing published, previous final video untouched).
+    stock_selection (M3, opt-in): M2 job folder whose approved clips replace their own
+    shots' images; None (default) = image-only, unchanged."""
     run_dir = Path(run_dir)
     problems, sync, plan, ffmpeg = assembly_problems(storyboard, guide, requirements, run_dir,
-                                                     environment_effects=environment_effects)
+                                                     environment_effects=environment_effects,
+                                                     stock_selection=stock_selection)
     if problems:
         raise AssemblyError(problems)
 
@@ -512,9 +597,10 @@ def assemble_video(storyboard: Storyboard, guide: VisualStyleGuide,
                    f"{subs['statistics']['matched_to_audio_pause']} boundaries matched to audio pauses, "
                    f"{subs['statistics']['estimated']} estimated")
         log.extend(f"subtitle warning: {w}" for w in subs["warnings"])
-        clips, fallbacks = [], []
-        for shot in plan["shots"]:
-            clip = work / CLIPS_DIR / f"{shot['shot_id']}.mp4"
+        clips, fallbacks, stock_fallbacks = [], [], []
+        visual = plan.get("visual_assets")             # M3 only (stock_selection given)
+
+        def render_image(shot: dict, clip: Path):
             try:
                 ffmpeg_step(f"clip {shot['shot_id']}", clip_command(shot, run_dir / shot["image"], clip), clip)
             except AssemblyError as error:
@@ -530,6 +616,39 @@ def assemble_video(storyboard: Storyboard, guide: VisualStyleGuide,
                 ffmpeg_step(f"clip {shot['shot_id']} (fallback, no effects)",
                             clip_command(plain, run_dir / shot["image"], clip), clip)
                 fallbacks.append({"shot_id": shot["shot_id"], "failed_effects": failed})
+
+        for shot in plan["shots"]:
+            clip = work / CLIPS_DIR / f"{shot['shot_id']}.mp4"
+            if shot.get("visual") != "stock_video":
+                render_image(shot, clip)
+                if visual is not None:
+                    from pipelines.stock_video_integration import record_render
+                    record_render(visual, shot["shot_id"], "generated_image")
+                clips.append(clip)
+                continue
+            from pipelines.stock_video_integration import record_render
+            stock = shot["stock"]
+            try:
+                ffmpeg_step(f"clip {shot['shot_id']} (stock {stock['pixabay_id']})",
+                            stock_clip_command(shot, Path(shot["stock_file"]), clip), clip)
+                record_render(visual, shot["shot_id"], "stock_video")
+            except AssemblyError as error:
+                # D5: re-render this shot from its own generated image; other shots continue
+                reason = "; ".join(error.problems)[:300]
+                warning = (f"WARNING {shot['shot_id']}: stock clip {stock['pixabay_id']} failed to render "
+                           f"({reason}); rendered from the shot's generated image")
+                log.append(warning)
+                print(f"   ⚠️  {warning}")
+                clip.unlink(missing_ok=True)
+                try:
+                    render_image(image_shot(shot), clip)
+                except AssemblyError as image_error:
+                    raise AssemblyError([f"{shot['shot_id']}: the stock clip and the generated image both "
+                                         "failed to render", *error.problems, *image_error.problems]) from None
+                record_render(visual, shot["shot_id"], "generated_image", fallback_code="render_failed",
+                              message=reason)
+                stock_fallbacks.append({"shot_id": shot["shot_id"], "pixabay_id": stock["pixabay_id"],
+                                        "reason": reason})
             clips.append(clip)
         partial = work / "final_video.partial.mp4"
         audio = [run_dir / s["audio"] for s in plan["shots"]]
@@ -545,6 +664,16 @@ def assemble_video(storyboard: Storyboard, guide: VisualStyleGuide,
                 f"{subs['statistics']['captions']} captions"),
                ("subtitles: burned into the final encode (ass filter, after camera, effects and transitions)",
                 True, SUBTITLES_ASS)]
+        if visual is not None:
+            from pipelines.stock_video_integration import validate_visual_assets
+            validate_visual_assets(visual)
+            n_stock = visual["summary"]["rendered"]["stock_video"]
+            pre += [("stock video: every clip is the one approved for its own shot; library record, file and "
+                     "SHA-256 verified (M3-B)", True, f"{visual['summary']['planned']['stock_video']} planned"),
+                    ("stock video: clips rendered silent (-an, video stream only); final audio is narration only",
+                     True, f"{n_stock} stock clips"),
+                    ("stock video: render outcome recorded for every shot",
+                     visual["render_status"] == "rendered", visual["render_status"])]
         report = run_qc(ffmpeg, partial, plan, pre)
         log.append(f"QC passed: {report['passed']}")
         if not report["passed"]:
@@ -561,6 +690,20 @@ def assemble_video(storyboard: Storyboard, guide: VisualStyleGuide,
         os.replace(tmp, run_dir / SUBTITLES_NAME)
         report["manual_review"] = report["manual_review"] + [
             "Hindi subtitles are readable and change when the narration does"]
+        if visual is not None:
+            from pipelines.stock_video_integration import VISUAL_ASSETS, write_visual_assets
+            write_visual_assets(run_dir, visual)          # atomic; an earlier file is kept aside
+            if visual["summary"]["rendered"]["stock_video"]:
+                report["manual_review"] = report["manual_review"] + STOCK_MANUAL_REVIEW
+            report["stock_video"] = {
+                "enabled": True, "selection_job": visual["stock_selection"]["job"], "visual_assets": VISUAL_ASSETS,
+                "summary": visual["summary"], "fallbacks": stock_fallbacks, "warnings": visual["warnings"],
+                "shots": {s["shot_id"]: {"planned": s["planned"]["visual"], "rendered": s["rendered"]["visual"],
+                                         "reason": s["planned"]["reason"],
+                                         "fallback": (s["rendered"]["fallback"] or s["planned"]["fallback"] or {}).get("code"),
+                                         **({k: s["stock"][k] for k in ("pixabay_id", "library_key", "contributor",
+                                                                        "page_url", "license")} if s["stock"] else {})}
+                          for s in visual["shots"]}}
         report.update(final_video=FINAL_NAME,
                       subtitles={"burned_in": True, "file": SUBTITLES_NAME, "font": font_used,
                                  "style": subs["style"], "timing": subs["statistics"],
@@ -582,16 +725,18 @@ def assemble_video(storyboard: Storyboard, guide: VisualStyleGuide,
 
 
 def dry_run(storyboard: Storyboard, guide: VisualStyleGuide, requirements: VideoRequirements,
-            run_dir: Path, environment_effects: bool = False) -> dict:
+            run_dir: Path, environment_effects: bool = False, stock_selection=None) -> dict:
     """Validation + plan + commands, without rendering anything (FFmpeg is only asked
     for its filter/encoder lists if it is found)."""
     problems, sync, plan, ffmpeg = assembly_problems(storyboard, guide, requirements, run_dir,
-                                                     environment_effects=environment_effects)
+                                                     environment_effects=environment_effects,
+                                                     stock_selection=stock_selection)
     commands = []
     if plan and not plan["problems"]:
         work = Path(run_dir) / WORK_DIR
         clips = [work / CLIPS_DIR / f"{s['shot_id']}.mp4" for s in plan["shots"]]
-        commands = [clip_command(s, Path(run_dir) / s["image"], c) for s, c in zip(plan["shots"], clips)]
+        commands = [stock_clip_command(s, Path(s["stock_file"]), c) if s.get("visual") == "stock_video"
+                    else clip_command(s, Path(run_dir) / s["image"], c) for s, c in zip(plan["shots"], clips)]
         commands.append(final_command(plan, clips, [Path(run_dir) / s["audio"] for s in plan["shots"]],
                                       work / "final_video.partial.mp4", work / SUBTITLES_ASS))
     return {"problems": problems, "plan": plan, "commands": commands, "ffmpeg": ffmpeg,
