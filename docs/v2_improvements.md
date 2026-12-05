@@ -516,7 +516,7 @@ search with no retries, and API key redaction in errors and logs. Details:
 (71 checks, incl. cache-key coverage and git-verified `.gitignore` rules). `.gitignore` added
 (`.env`, `.env.*` except `.env.example`, `credentials*.json`, `*.pem`, `cache/`, `.venv/`, `__pycache__/`).
 
-## M2 stock video selection & download: DONE, in review (S1-S6 approved and frozen; S7 docs + live trial done 2026-12-04; not frozen)
+## M2 stock video selection & download: APPROVED and FROZEN as V1 on 2026-12-04 (S1-S7 approved; stock clips not yet used by P10, that is M3)
 
 Architecture approved 2026-12-03: `pipelines/stock_video_selector.py` (queries,
 filtering, scoring, candidates) and `pipelines/stock_video_downloader.py`
@@ -689,3 +689,78 @@ links are rendered, with query strings removed. Paths must stay inside the
 project (jobs under `output/stock-selection-*`, never `run-*` folders). Exit codes:
 0 done, 1 failures/stopped, 2 invalid input. Tests:
 `tests/test_stock_video_review_offline.py` (64 checks).
+
+## M3 stock video integration (P10): IN PROGRESS (M3-A design approved 2026-12-04 with D1-D9 as recommended; M3-A to M3-D accepted; M3-E technically validated 2026-12-04, awaiting visual acceptance (discovery paused); not frozen)
+
+Design: `docs/m3_stock_video_integration_design.md`. Stages: M3-A design (approved) ·
+M3-B asset manifest + stock mapping (approved) · M3-C P10 rendering (approved) · M3-D
+offline tool/settings/docs (accepted) · M3-E trial (technically validated, awaiting visual acceptance).
+
+**M3-B — `pipelines/stock_video_integration.py`** (no P10 change yet).
+`build_visual_plan(run_dir, storyboard, sync, selection_job, ffmpeg=...)` returns the
+`visual_assets` v1 document; it is read-only towards the run, the M2 job and the
+library. Job-level checks (any failure stops with every problem listed): run folder
+inside `output/` with `06_storyboard.json`; storyboard argument, file and
+`sync_manifest.json` hash agree; M2 job validated with M2's own functions
+(candidates, approvals incl. outdated check); `selection.json` v1 for this job, made
+for exactly this run's storyboard path, from the current approvals; every job shot's
+S3 snapshot equals the run storyboard (IDs are positional); library manifest readable.
+Per selected shot: the clip must be the one approved for that same shot, with the
+library key and path of that clip (otherwise stop, never substituted); then library
+record present / status ok / file present / size / SHA-256 (against library and
+selection) / at least 1280x720 / FFmpeg test decode / duration (trim; hold last frame
+<= 1.0 s; shorter -> fallback). Any per-shot failure plans the shot's own P7 image
+with a fallback code; a missing or invalid image is an error. Frame needs use P10's
+own `boundary_frames` + transition overlap. `record_render()` stores what P10
+actually rendered (an image-planned shot can never become stock; a stock shot
+rendered from its image needs `render_failed`); `write_visual_assets()` validates
+(relative paths, no URL queries, render consistent with plan) and writes
+`output/<run>/visual_assets.json` atomically, keeping an earlier file as
+`visual_assets-<time>.json`. Nothing calls these from P10 yet. Tests:
+`tests/test_stock_video_integration_offline.py` (70 checks).
+
+**M3-C — P10 stock rendering** (`pipelines/video_assembly.py`, `main.py`). Opt-in:
+`assemble_video(..., stock_selection=<M2 job folder>)` / `dry_run(...)`;
+`main.py` `STOCK_VIDEO_SELECTION = None` (off). Off = the image-only code path:
+against the saved pre-M3-C P10, dry-run plans/commands, QC checks, clips and
+`final_video.mp4` are byte-identical. On: after the existing checks, M3-B's
+`build_visual_plan` decides per shot_id (any job-level problem stops P10 before
+rendering); stock shots get `stock_clip_command`: `-ss 0 -i clip -map 0:v:0 -vf
+scale=1280:720:force_original_aspect_ratio=increase:flags=lanczos:out_range=tv,crop=1280:720,fps=30,tpad=stop_mode=clone:stop_duration=<hold+0.1>,format=yuv420p,setsar=1
+-frames:v <P10 render_frames> -an` (no camera move/Phase 1, no Phase 2A - kept for
+an image fallback; no loop or slow-down; frame rate by drop/duplicate). Joins,
+narration-only audio, subtitles and QC are unchanged. If FFmpeg fails on a stock
+clip, that shot is rendered from its own image (with its Phase 1 move and planned
+effects), the reason is recorded and the other shots continue; if the image also
+fails, P10 stops and publishes nothing. On success `visual_assets.json` is written
+(planned vs rendered per shot, fallback reasons, key, Pixabay ID, page, contributor;
+earlier file kept aside) and `qc_report.json` gets a `stock_video` block, three
+stock pre-checks and extra manual-review lines (only when a stock clip was used).
+Tests: `tests/test_video_assembly_stock_offline.py` (40 checks, real local FFmpeg
+renders; stock audio removal proven by identical decoded audio vs image-only).
+Note: the frozen P7 fake generator writes header-only PNGs; real renders in tests
+replace them with decodable PNGs (an undecodable image with `-loop 1` makes FFmpeg
+spin until P10's 30-minute timeout - pre-existing P10 behaviour, unchanged).
+
+**M3-D — offline stock rendering** (`tools/render_stock_video.py`, `main.py`; approved
+Option 1, D1 revised). `main.py` makes new videos image-only; its P10 call is the
+pre-M3 call again and `STOCK_VIDEO_SELECTION = None` must stay `None` (anything else
+stops `main.py` at startup, before any folder or API call, with a pointer to the
+tool). `tools/resume_run.py` stays image-only. Stock clips are added to a completed
+run with `python tools/render_stock_video.py RUN_DIRECTORY M2_JOB_DIRECTORY`: P10
+only, no API calls. It refuses (exit 2, nothing written) an incomplete or QC-failed
+run, a stale/edited P9 manifest, missing images/WAVs, a job from another storyboard,
+an invalid selection, or a job where no shot can use stock; then backs up the current
+outputs to `RUN/backups/before-stock-render-<UTC>/` (SHA-256 verified, `backup.json`)
+and renders with the run's original Phase 2A setting. A failed render keeps the
+previous video (exit 1). Usage, run/job matching, backups and troubleshooting:
+design doc section 14. Tests: `tests/test_render_stock_video_offline.py`.
+
+**M3-E — trial (technically validated, awaiting visual acceptance; paused).** Trial copy
+`output/run-20261202-210519-m3e-trial`, SHOT_006 → Pixabay 269147 via
+`output/stock-selection-20261204-114153`: P10 QC 25/25, mixed stock/image render,
+narration and subtitles unchanged, no stock audio, crossfade, backups and original run
+protection all verified. The clip (rain on a stream, foliage) does not match the shot
+(pebble into still water, no plants), and further searches found no suitable footage,
+so discovery is paused; no clip is forced in. M3 is frozen as V1 only after a stock
+example passes visual acceptance. Details: design doc section 14.9.

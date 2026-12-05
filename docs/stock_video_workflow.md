@@ -1,7 +1,7 @@
 # Stock video workflow (M2: select → review → download)
 
-Status: S1–S6 approved and frozen (2026-12-03/04). S7 (this document + one live
-trial) in progress. Stock clips are **not** used by the video assembly (P10) yet;
+Status: **M2 approved and frozen as V1 on 2026-12-04** (S1–S7, including one
+controlled live trial: Pixabay 974 for SHOT_046, 4.66 MB, validated and registered). Stock clips are **not** used by the video assembly (P10) yet;
 that is M3. Search itself (M1) is documented in [stock_video_search.md](stock_video_search.md).
 
 ```
