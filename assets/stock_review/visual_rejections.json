@@ -1,0 +1,62 @@
+{
+  "schema": "stock_visual_rejections",
+  "version": 1,
+  "entries": [
+    {
+      "pixabay_id": 269147,
+      "fingerprint": "d04385e446ee21812d22d76403dcf2c1915ec38de26eeec8d157486dc6dc0a46",
+      "requirement_terms": {
+        "must_show": [
+          "circular",
+          "clear",
+          "concentric",
+          "impact",
+          "outer",
+          "pebbl",
+          "rippl",
+          "smooth",
+          "splash",
+          "surfac",
+          "undisturb",
+          "water"
+        ],
+        "must_avoid": [
+          "fish",
+          "plant",
+          "rock",
+          "subterranean",
+          "text"
+        ],
+        "key_concept": [
+          "analog",
+          "circular",
+          "concentric",
+          "creat",
+          "expand",
+          "pebbl",
+          "rippl",
+          "water"
+        ],
+        "visual_description": [
+          "circular",
+          "impact",
+          "outward",
+          "produc",
+          "rippl",
+          "small",
+          "spread",
+          "still",
+          "ston",
+          "surfac",
+          "water"
+        ]
+      },
+      "run": "output/run-20261202-210519-m3e-trial",
+      "storyboard": "output/run-20261202-210519-m3e-trial/06_storyboard.json",
+      "shot_id": "SHOT_006",
+      "reason": "M3-E visual acceptance not passed: rain on a stream with foliage, no pebble impact on still water",
+      "rejected_at": "2026-12-04T12:00:00+00:00",
+      "source": "seed"
+    }
+  ]
+}
