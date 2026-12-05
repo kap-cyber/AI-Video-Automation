@@ -56,7 +56,14 @@ SENSITIVE_GROUPS = ("people", "text")
 _SENSITIVE = set().union(*({sel.stem(w) for w in adv.RELATED_GROUPS[g].split()} for g in SENSITIVE_GROUPS))
 
 OUTCOMES = ("selected", "eligible_lower_rank", "rejected_hard", "rejected_visual",
-            "ineligible_coverage", "ineligible_risk")
+            "ineligible_coverage", "ineligible_risk", "skipped_no_advisory")
+# Per-candidate validation status in the report: every M2 candidate is either validated (all
+# checks ran) or not_validated (skipped: its advisory data was missing, invalid or unavailable,
+# so it can never be selected). Nothing returned by M2 is left out of the report.
+VALIDATION_STATUSES = ("validated", "not_validated")
+ADVISORY_STATUSES = ("ok", "missing", "invalid", "unavailable")
+_FINDING_KINDS = ("exact", "partial", "related", "risk_tags")
+_DURATION_KEYS = ("level", "message", "policy", "required_seconds", "clip_seconds", "source", "hold_seconds")
 
 
 class StockSearchError(RuntimeError):
@@ -410,28 +417,103 @@ def evaluate_candidate(c: dict, advice: dict, snapshot: dict, terms: dict, finge
                        "license": LICENSE}}
 
 
+def advisory_problems(ac) -> list[str]:
+    """Why one M4-B advisory candidate entry cannot be used for the automatic checks ([] = usable).
+    Checks only the fields evaluate_candidate reads."""
+    if not isinstance(ac, dict):
+        return [f"advisory entry is {type(ac).__name__}, not an object"]
+    problems = []
+    dur = ac.get("duration")
+    if not isinstance(dur, dict):
+        problems.append("duration advice missing")
+    else:
+        missing = [k for k in _DURATION_KEYS if k not in dur]
+        if missing:
+            problems.append(f"duration advice lacks {missing}")
+        elif dur["policy"] is not None and not isinstance(dur["policy"], str):
+            problems.append("duration policy is not text")
+    avoid = ac.get("must_avoid")
+    findings = avoid.get("findings") if isinstance(avoid, dict) else None
+    if not isinstance(findings, list):
+        problems.append("must_avoid advice missing")
+    else:
+        for i, f in enumerate(findings):
+            if (not isinstance(f, dict) or f.get("kind") not in _FINDING_KINDS or not isinstance(f.get("tags"), list)
+                    or "must_avoid" not in f or "level" not in f):
+                problems.append(f"must_avoid finding {i} is malformed")
+    if not isinstance(ac.get("in_library"), bool):
+        problems.append("in_library flag missing")
+    return problems
+
+
+def _skipped(c, status: str, reason: str) -> dict:
+    """Report entry for an M2 candidate that was not validated (it can never be selected)."""
+    c = c if isinstance(c, dict) else {}
+    return {"rank": c.get("rank"), "id": c.get("id"), "score": c.get("score"),
+            "validation": "not_validated", "advisory_status": status, "checks": None,
+            "eligible": False, "outcome": "skipped_no_advisory",
+            "reason": f"not validated, never selectable: {reason}"}
+
+
 def plan_selection(run_dir, job_dir, *, registry=None, project_root=None, library_dir=None) -> list[dict]:
-    """Per-shot evaluation of every candidate and the automatic choice. Writes nothing."""
+    """Per-shot evaluation of every candidate and the automatic choice. Writes nothing.
+    Every M2 candidate appears in the result: validated with an outcome, or skipped_no_advisory
+    with the reason when its M4-B advisory data is missing, invalid or unavailable."""
     root = rv._root(project_root)
-    advice = adv.advise(run_dir, job_dir, project_root=root, library_dir=library_dir)
-    candidates = rv.load_candidates(rv.job_path(job_dir, root))
+    candidates = rv.load_candidates(rv.job_path(job_dir, root))      # broken M2 job: raises (AI images)
     registry = registry if registry is not None else load_registry(root)
-    by_shot = {s["shot_id"]: s for s in advice["shots"]}
+    try:
+        advice = adv.advise(run_dir, job_dir, project_root=root, library_dir=library_dir)
+        advice_error = None
+    except Exception as exc:  # noqa: BLE001 - advisory unavailable: record every candidate as skipped
+        advice = {"shots": []}
+        problems = exc.problems if isinstance(exc, adv.AdvisoryError) else [str(exc)]
+        advice_error = _redact(f"{type(exc).__name__}: {'; '.join(map(str, problems))}")
+    by_shot = {s.get("shot_id"): s for s in advice.get("shots") or [] if isinstance(s, dict)}
     used, out = 0, []
     for js in candidates["shots"]:
         sid = js.get("shot_id")
-        if sid not in by_shot:
-            continue
-        a = by_shot[sid]
+        a = by_shot.get(sid)
         snapshot = js.get("shot") or {}
         terms = requirement_terms(snapshot)
         fp = requirement_fingerprint(terms)
-        adv_c = {c["id"]: c for c in a["candidates"]}
+        if a is None:
+            shot_status = "unavailable" if advice_error else "missing"
+            shot_reason = (f"advisory unavailable ({advice_error})" if advice_error
+                           else "no advisory data for this shot (not in the run's sync_manifest.json?)")
+        elif not isinstance(a.get("candidates"), list):
+            shot_status, shot_reason = "invalid", "advisory candidate list missing for this shot"
+        else:
+            shot_status, shot_reason = "ok", None
+        adv_c, dup = {}, set()
+        if shot_status == "ok":
+            for ac in a["candidates"]:
+                if isinstance(ac, dict) and ac.get("id") is not None:
+                    if ac["id"] in adv_c:
+                        dup.add(ac["id"])
+                    adv_c[ac["id"]] = ac
+        m2_cands = js.get("candidates") or []
+        seen_ids = [c.get("id") for c in m2_cands if isinstance(c, dict)]
         evaluated, chosen = [], None
-        for c in js.get("candidates") or []:
-            if c.get("id") not in adv_c:
-                continue
-            ev = evaluate_candidate(c, adv_c[c["id"]], snapshot, terms, fp, registry, used)
+        for c in m2_cands:
+            cid = c.get("id") if isinstance(c, dict) else None
+            if shot_status != "ok":
+                ev = _skipped(c, shot_status, shot_reason)
+            elif not isinstance(c, dict) or cid is None:
+                ev = _skipped(c, "invalid", "M2 candidate has no Pixabay ID")
+            elif seen_ids.count(cid) > 1 or cid in dup:
+                ev = _skipped(c, "invalid", f"Pixabay ID {cid} appears more than once; advisory data is ambiguous")
+            elif cid not in adv_c:
+                ev = _skipped(c, "missing", "no advisory data for this candidate")
+            elif problems := advisory_problems(adv_c[cid]):
+                ev = _skipped(c, "invalid", "advisory data invalid: " + "; ".join(problems))
+            else:
+                try:
+                    ev = evaluate_candidate(c, adv_c[cid], snapshot, terms, fp, registry, used)
+                except (KeyError, TypeError, ValueError, AttributeError) as exc:
+                    ev = _skipped(c, "invalid", f"checks could not run: {type(exc).__name__}: {_redact(exc)}")
+                else:
+                    ev = {**ev, "validation": "validated", "advisory_status": "ok"}
             if ev["eligible"]:
                 if chosen is None:
                     ev["outcome"] = "selected"
@@ -442,21 +524,33 @@ def plan_selection(run_dir, job_dir, *, registry=None, project_root=None, librar
                     ev["outcome"] = "eligible_lower_rank"
                     ev["reason"] = f"passed all checks, but rank {chosen['rank']} was chosen first"
             evaluated.append(ev)
+        validated = [e for e in evaluated if e["validation"] == "validated"]
         if chosen:
-            skipped = [f"rank {e['rank']} ({e['id']}) {e['outcome']}" for e in evaluated if e["rank"] < chosen["rank"]]
+            before = evaluated[:evaluated.index(chosen)]
+            skipped = [f"rank {e['rank']} ({e['id']}) {e['outcome']}" for e in before]
             why = (f"rank {chosen['rank']} passed H1-H5, V1, S1, S2 "
                    f"({chosen['risk']['points']} risk point(s))" + (f" after {'; '.join(skipped)}" if skipped else ""))
             fallback = None
         elif not evaluated:
             why, fallback = None, f"no_suitable_clip: {js.get('reason') or js.get('status')}"
+        elif not validated:
+            why, fallback = None, "advisory_unavailable: no candidate could be validated"
         else:
             why, fallback = None, "no_candidate_met_auto_criteria"
+        m2_rejected = [{"id": r.get("id") if isinstance(r, dict) else None,
+                        "validation": "not_validated", "outcome": "rejected_by_m2",
+                        "reasons": r.get("reasons") if isinstance(r, dict) else None}
+                       for r in js.get("rejected") or []]
         out.append({"shot_id": sid, "m2_status": js.get("status"), "m2_reason": js.get("reason"),
-                    "query": js.get("query"), "requirement_fingerprint": fp, "timing": a["timing"],
-                    "checklist": a["checklist"],
+                    "query": js.get("query"), "requirement_fingerprint": fp,
+                    "advisory": {"status": shot_status, "reason": shot_reason},
+                    "timing": a.get("timing") if a else None,
+                    "checklist": a.get("checklist") if a else None,
                     "candidates": evaluated,
-                    "m2_rejected": [{"id": r.get("id"), "outcome": "rejected_by_m2", "reasons": r.get("reasons")}
-                                    for r in js.get("rejected") or []],
+                    "m2_rejected": m2_rejected,
+                    "candidate_counts": {"m2_candidates": len(m2_cands), "validated": len(validated),
+                                         "skipped_no_advisory": len(evaluated) - len(validated),
+                                         "m2_rejected": len(m2_rejected)},
                     "selected": chosen["id"] if chosen else None, "selection_reason": why,
                     "fallback": fallback})
     return out
@@ -522,12 +616,19 @@ def build_report(state: dict) -> dict:
                            "H4 size limits", "H5 no exact must_avoid match"],
                   "visual": "V1 not visually rejected for the same (normalised or near-identical) requirement",
                   "suitability": [f"S1 must_show coverage >= half", f"S2 risk points <= {MAX_RISK_POINTS}"],
+                  "not_validated": "skipped_no_advisory: M4-B advisory data missing, invalid or unavailable; "
+                                   "the candidate is never selected",
                   "near_match_similarity": NEAR_MATCH_SIMILARITY},
         "selection_error": state.get("selection_error"),
         "shots": shots,
         "download": ({"status": sel_doc.get("status"), "downloaded_bytes": sel_doc.get("downloaded_bytes"),
                       "summary": sel_doc.get("summary")} if sel_doc else None),
         "summary": {"searched_shots": len(selection), "selected": sum(s["selected"] is not None for s in selection),
+                    "candidates": sum(len(s["candidates"]) for s in selection),
+                    "validated": sum(c.get("validation") == "validated" for s in selection for c in s["candidates"]),
+                    "skipped_no_advisory": sum(c.get("validation") == "not_validated"
+                                               for s in selection for c in s["candidates"]),
+                    "rejected_by_m2": sum(len(s["m2_rejected"]) for s in selection),
                     "rendered_stock": len(stock) if final else None,
                     "stock_shots": [s["shot_id"] for s in stock] if final else None},
     }

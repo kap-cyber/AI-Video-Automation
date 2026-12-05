@@ -1,7 +1,8 @@
 # M4 — Stock video in normal video generation: design (revision 4, auto only)
 
 Status:
-- **M4-C implemented 2026-12-04, awaiting your review (section 10).** Not frozen.
+- **M4-C approved and frozen 2026-12-05 (section 10)**, including the reporting fix
+  in 10.5.
   M4-D and M4-F have not started; the first live trial needs your separate approval.
 - Revision 4 (2026-12-04) approved, with D11, D12, U6 (seed 269147), U7 (normalise
   the fingerprint without weakening safety) and U8 (deferred to M4-F). Revision 3 replaced
@@ -252,8 +253,17 @@ console and `run_console.txt`.
     - registry hits;
     - M4-B advisory warnings;
     - outcome (`selected`, `rejected_hard`, `rejected_visual`, `ineligible_risk`,
-      `ineligible_coverage`, `eligible_lower_rank`) with a one-line reason. All candidates
-      are evaluated, including those ranked below the chosen one;
+      `ineligible_coverage`, `eligible_lower_rank`, `skipped_no_advisory`) with a
+      one-line reason. All candidates are evaluated, including those ranked below the
+      chosen one;
+    - validation status: `validated` (every check ran) or `not_validated`, with
+      `advisory_status` `ok` / `missing` / `invalid` / `unavailable`. A candidate whose
+      M4-B advisory data is missing, invalid or unavailable is recorded as
+      `skipped_no_advisory` with its ID, rank and reason, and is never selected. M2's
+      `rejected[]` entries are `not_validated` / `rejected_by_m2`. No M2 candidate is
+      left out;
+    - per-shot `candidate_counts` (M2 candidates, validated, skipped, M2-rejected) and the
+      shot's advisory status;
   - selected candidate and selection reason (for example "rank 1 visually rejected
     (V1); rank 2 passed all checks, 1 risk point (partial 'rocks')");
   - duration needed (measured + overlap) vs clip length, and trim or hold;
@@ -638,7 +648,7 @@ Regression results (unchanged):
 - P10 offline 46/46;
 - P10 stock 40/40.
 
-## 10. M4-C result (implemented 2026-12-04, awaiting review, not frozen)
+## 10. M4-C result (implemented 2026-12-04, approved and frozen 2026-12-05)
 
 ### 10.1 Files
 
@@ -667,7 +677,7 @@ ceil(n/2), and `NEAR_MATCH_SIMILARITY = 0.75`. Hard checks need ≥ 1280×720 la
 
 ### 10.3 Tests (all offline, no network, no real Pixabay data)
 
-- `test_stock_auto_selection_offline`: 100/100.
+- `test_stock_auto_selection_offline`: 100/100 (120/120 after the fix in 10.5).
 - `test_main_stock_mode_offline` (35/35) runs the real `main.py` with replayed P1–P6 outputs,
   the baseline's real images, fake TTS and a socket block:
   - off-mode identity, old vs new `main.py`: see 10.4;
@@ -693,7 +703,38 @@ Note: the existing test helper `fake_png` makes the FFmpeg rain and fog effects 
 over 90 s per clip, so the harness replays the baseline's real JPEGs instead. This is
 existing fixture behaviour, not a pipeline change.
 
-### 10.5 Open points
+### 10.5 Verification fix (2026-12-05): no candidate omitted from the report
+
+During final verification, `plan_selection` was found to drop candidates without a
+trace in two cases: when M4-B had no advisory entry for a candidate, and when a whole
+shot was missing from the advisory. When the advisory failed completely, only a
+`selection_error` was recorded. Fixed in `pipelines/stock_auto_selection.py` only:
+- **Missing advisory:** a candidate with no advisory entry, or a shot not in the
+  advisory → `skipped_no_advisory`, `advisory_status: missing`.
+- **Invalid advisory:** `advisory_problems()` checks every field the automatic checks
+  read: duration keys, `must_avoid` findings, and `in_library`. A failing entry, a shot
+  with no candidate list, a duplicate or missing Pixabay ID, or a check that cannot run
+  → `skipped_no_advisory`, `advisory_status: invalid`, with the problem as the reason.
+- **Unavailable:** `advise()` raises → every candidate of every shot is
+  `skipped_no_advisory`, `advisory_status: unavailable`, with the redacted error. The
+  shot fallback is `advisory_unavailable: no candidate could be validated`, so it uses
+  its AI image. A broken M2 `candidates.json` still raises, as before, and is recorded
+  as `selection_error`.
+- **Report:** skipped candidates carry ID, rank, score, reason, `validation:
+  not_validated` and `advisory_status`. Validated candidates gain `validation:
+  validated`. Shots gain `advisory` and `candidate_counts`. The run summary gains
+  candidate, validated, skipped and M2-rejected totals, and `rules` explains
+  `not_validated`.
+- **Unchanged:** selection for valid candidates (same checks, same order, same choice;
+  `RULE_VERSION` stays `m4c-1`), `main.py`, M1–M3, M4-A and M4-B.
+- **Tests:** 20 new offline checks, bringing `test_stock_auto_selection_offline` to
+  120/120. They cover a missing entry, five kinds of invalid entry, a shot with no
+  candidate list, a shot absent from the advisory, an unreadable `sync_manifest.json`,
+  an unexpected advisory error (key redacted), and a report written through
+  `main_select`. A new git-diff check confirms M3, M4-A, M4-B and `main.py` are
+  unchanged since the pushed M4-C commit.
+
+### 10.6 Open points
 
 - No live run yet. The first live trial needs your separate approval (API credits and
   real downloads).

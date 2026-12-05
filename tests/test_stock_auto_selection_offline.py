@@ -443,6 +443,151 @@ def checks():
               ev()["credit"] == {"contributor": "maker", "page_url": "https://pixabay.com/videos/x-121/",
                                  "license": lib.LICENSE})
 
+        # ================= every M2 candidate is recorded, even without advisory data =================
+        pa = make_project(tmp / "ADV")
+        qa = queries(pa)
+        fa = FakeSearch(hits={qa["SHOT_001"]: [hit(131, RAIN, downloads=90000), hit(132, RAIN, downloads=5000),
+                                               hit(133, RAIN, downloads=100), hit(134, RAIN, w=960, h=540)],
+                              qa["SHOT_005"]: [hit(531, SPRAY, downloads=90000), hit(532, SPRAY, downloads=100)]})
+        sta = a.classify_and_search(pa["run"], pa["board"], pa["req"], project_root=pa["root"], search=fa)
+        joba = pa["root"] / sta["job"]
+        cja = json.loads((joba / "candidates.json").read_text(encoding="utf-8"))
+        m2_ids = {s["shot_id"]: [c["id"] for c in s["candidates"]] for s in cja["shots"]}
+        m2_rej = {s["shot_id"]: [r["id"] for r in s.get("rejected") or []] for s in cja["shots"]}
+        real_advise = a.adv.advise
+        base = a.plan_selection(pa["run"], joba, project_root=pa["root"])
+        bmap = {s["shot_id"]: s for s in base}
+
+        def outcomes(selection):
+            return {s["shot_id"]: {c["id"]: c["outcome"] for c in s["candidates"]} for s in selection}
+
+        def all_recorded(selection):
+            return all([c["id"] for c in s["candidates"]] == m2_ids[s["shot_id"]]
+                       and [r["id"] for r in s["m2_rejected"]] == m2_rej[s["shot_id"]]
+                       and s["candidate_counts"]["m2_candidates"] == len(m2_ids[s["shot_id"]])
+                       for s in selection) and {s["shot_id"] for s in selection} == set(m2_ids)
+
+        def tampered(edit):
+            def fake(*args, **kw):
+                doc = real_advise(*args, **kw)
+                edit(doc)
+                return doc
+            return fake
+
+        def shot_of(doc, sid):
+            return next(s for s in doc["shots"] if s["shot_id"] == sid)
+
+        check("advisory: valid data -> every candidate validated, none skipped",
+              all(c["validation"] == "validated" and c["advisory_status"] == "ok" for s in base for c in s["candidates"])
+              and all(s["advisory"]["status"] == "ok" and s["candidate_counts"]["skipped_no_advisory"] == 0 for s in base)
+              and all_recorded(base), outcomes(base))
+        check("advisory: valid data -> rank 1 chosen as before (131, 531)",
+              bmap["SHOT_001"]["selected"] == 131 and bmap["SHOT_005"]["selected"] == 531)
+
+        # (a) advisory entry missing for the rank-1 candidate
+        def drop_131(doc):
+            shot_of(doc, "SHOT_001")["candidates"] = [c for c in shot_of(doc, "SHOT_001")["candidates"] if c["id"] != 131]
+        with mock.patch.object(a.adv, "advise", tampered(drop_131)):
+            sa_ = a.plan_selection(pa["run"], joba, project_root=pa["root"])
+        s1 = {s["shot_id"]: s for s in sa_}["SHOT_001"]
+        c131 = s1["candidates"][0]
+        check("missing advisory for one candidate: recorded as skipped_no_advisory (id, rank, reason, status)",
+              c131["id"] == 131 and c131["rank"] == 1 and c131["outcome"] == "skipped_no_advisory"
+              and c131["validation"] == "not_validated" and c131["advisory_status"] == "missing"
+              and "no advisory data for this candidate" in c131["reason"] and c131["eligible"] is False, c131)
+        check("missing advisory: never selected; next valid candidate 132 chosen, reason names the skip",
+              s1["selected"] == 132 and "rank 1 (131) skipped_no_advisory" in s1["selection_reason"], s1["selection_reason"])
+        same_132 = next(c for c in s1["candidates"] if c["id"] == 132)
+        b132 = next(c for c in bmap["SHOT_001"]["candidates"] if c["id"] == 132)
+        check("missing advisory: valid candidates get exactly the same checks as before",
+              same_132["checks"] == b132["checks"] and same_132["risk"] == b132["risk"]
+              and {s["shot_id"]: s for s in sa_}["SHOT_005"]["candidates"] == bmap["SHOT_005"]["candidates"])
+        check("missing advisory: every M2 candidate still recorded, counts add up",
+              all_recorded(sa_) and s1["candidate_counts"] == {"m2_candidates": len(m2_ids["SHOT_001"]),
+                                                               "validated": len(m2_ids["SHOT_001"]) - 1,
+                                                               "skipped_no_advisory": 1,
+                                                               "m2_rejected": len(m2_rej["SHOT_001"])},
+              s1["candidate_counts"])
+
+        # (b) invalid advisory entries, one kind at a time
+        invalid_cases = {
+            "duration advice missing": lambda c: c.pop("duration"),
+            "duration advice lacks": lambda c: c["duration"].pop("policy"),
+            "must_avoid advice missing": lambda c: c.update(must_avoid="none"),
+            "must_avoid finding 0 is malformed": lambda c: c["must_avoid"].update(findings=[{"kind": "weird"}]),
+            "in_library flag missing": lambda c: c.update(in_library="yes"),
+        }
+        for want, breaker in invalid_cases.items():
+            def bad(doc, breaker=breaker):
+                breaker(next(c for c in shot_of(doc, "SHOT_001")["candidates"] if c["id"] == 131))
+            with mock.patch.object(a.adv, "advise", tampered(bad)):
+                sb = {s["shot_id"]: s for s in a.plan_selection(pa["run"], joba, project_root=pa["root"])}
+            cb = sb["SHOT_001"]["candidates"][0]
+            check(f"invalid advisory ({want}): 131 skipped as invalid, 132 chosen, nothing omitted",
+                  cb["id"] == 131 and cb["outcome"] == "skipped_no_advisory" and cb["advisory_status"] == "invalid"
+                  and want in cb["reason"] and sb["SHOT_001"]["selected"] == 132 and all_recorded(sb.values()),
+                  cb["reason"])
+        check("advisory_problems: a non-object entry is invalid", a.advisory_problems(None) and a.advisory_problems([]))
+
+        # (c) the shot's candidate list is not a list / the shot is absent from the advisory
+        with mock.patch.object(a.adv, "advise", tampered(lambda d: shot_of(d, "SHOT_001").update(candidates=None))):
+            sc = {s["shot_id"]: s for s in a.plan_selection(pa["run"], joba, project_root=pa["root"])}
+        check("invalid advisory shot (no candidate list): every candidate skipped, AI image fallback",
+              sc["SHOT_001"]["advisory"]["status"] == "invalid" and sc["SHOT_001"]["selected"] is None
+              and all(c["outcome"] == "skipped_no_advisory" for c in sc["SHOT_001"]["candidates"])
+              and sc["SHOT_001"]["fallback"].startswith("advisory_unavailable") and all_recorded(sc.values())
+              and sc["SHOT_005"]["selected"] == 531, sc["SHOT_001"]["fallback"])
+        with mock.patch.object(a.adv, "advise", tampered(lambda d: d.update(shots=[s for s in d["shots"]
+                                                                                if s["shot_id"] != "SHOT_005"]))):
+            sd = {s["shot_id"]: s for s in a.plan_selection(pa["run"], joba, project_root=pa["root"])}
+        check("shot missing from the advisory: still in the report, every candidate skipped as missing",
+              "SHOT_005" in sd and sd["SHOT_005"]["advisory"]["status"] == "missing"
+              and [c["id"] for c in sd["SHOT_005"]["candidates"]] == m2_ids["SHOT_005"]
+              and all(c["advisory_status"] == "missing" for c in sd["SHOT_005"]["candidates"])
+              and sd["SHOT_005"]["selected"] is None and sd["SHOT_001"]["selected"] == 131 and all_recorded(sd.values()))
+
+        # (d) the whole advisory is unavailable (real cause: unreadable sync_manifest.json)
+        pb = make_project(tmp / "ADV2")
+        fb = FakeSearch(hits={queries(pb)["SHOT_001"]: [hit(141, RAIN, downloads=90000), hit(142, RAIN)]})
+        stb = a.classify_and_search(pb["run"], pb["board"], pb["req"], project_root=pb["root"], search=fb)
+        (pb["run"] / "sync_manifest.json").write_text("{bad json", encoding="utf-8")
+        with mock.patch.object(dl.requests, "get", no_net):
+            jb = a.main_select(pb["run"], stb, {}, lambda: None, project_root=pb["root"])
+        rb = json.loads((pb["run"] / a.REPORT).read_text(encoding="utf-8"))
+        rb1 = next(s for s in rb["shots"] if s["shot_id"] == "SHOT_001")
+        check("advisory unavailable: every M2 candidate in the report as skipped_no_advisory (unavailable)",
+              [c["id"] for c in rb1["candidates"]] == [141, 142]
+              and all(c["advisory_status"] == "unavailable" and c["validation"] == "not_validated"
+                      and c["rank"] in (1, 2) and "sync_manifest.json" in c["reason"] for c in rb1["candidates"]),
+              rb1["candidates"])
+        check("advisory unavailable: no approvals, no download, AI images, reason recorded",
+              jb is None and not (pb["root"] / stb["job"] / "approvals.json").exists()
+              and rb1["fallback"].startswith("advisory_unavailable") and rb1["advisory"]["status"] == "unavailable")
+        check("report summary counts every candidate (validated vs skipped)",
+              rb["summary"]["candidates"] == 2 and rb["summary"]["validated"] == 0
+              and rb["summary"]["skipped_no_advisory"] == 2 and "not_validated" in rb["rules"])
+
+        def boom(*args, **kw):
+            raise RuntimeError(f"advisory crashed near key={KEY}")
+        with mock.patch.object(a.adv, "advise", boom):
+            se = a.plan_selection(pa["run"], joba, project_root=pa["root"])
+        check("unexpected advisory error: every candidate skipped (unavailable), key redacted",
+              all(c["advisory_status"] == "unavailable" for s in se for c in s["candidates"])
+              and all(s["selected"] is None for s in se) and all_recorded(se) and KEY not in json.dumps(se))
+
+        # (e) report written through main_select records skipped candidates with the reason
+        with mock.patch.object(a.adv, "advise", tampered(drop_131)), mock.patch.object(dl.requests, "get", no_net), \
+                mock.patch.object(a.rv, "download_approved", lambda *x, **k: None):
+            a.main_select(pa["run"], sta, {}, lambda: None, project_root=pa["root"])
+        ra = json.loads((pa["run"] / a.REPORT).read_text(encoding="utf-8"))
+        ra1 = next(s for s in ra["shots"] if s["shot_id"] == "SHOT_001")
+        check("report: skipped candidate has id, rank, reason and validation status; nothing omitted",
+              {k: ra1["candidates"][0][k] for k in ("id", "rank", "outcome", "validation", "advisory_status")}
+              == {"id": 131, "rank": 1, "outcome": "skipped_no_advisory", "validation": "not_validated",
+                  "advisory_status": "missing"} and ra1["candidates"][0]["reason"]
+              and [c["id"] for c in ra1["candidates"]] == m2_ids["SHOT_001"]
+              and ra["summary"]["candidates"] == sum(map(len, m2_ids.values())), ra1["candidates"][0])
+
         # ================= preflight =================
         p8 = make_project(tmp / "G")
         ok_ff = lambda: ("ffmpeg", None)  # noqa: E731
@@ -482,6 +627,11 @@ def checks():
                            "tools/stock_videos.py", "schemas/", "prompts/"],
                           cwd=ROOT, capture_output=True, text=True).stdout.strip()
     check("M1/M2 code, schemas and prompts unchanged (git diff)", diff == "", diff)
+    diff2 = subprocess.run(["git", "diff", "--stat", "HEAD", "--", "pipelines/stock_video_integration.py",
+                            "pipelines/video_assembly.py", "tools/render_stock_video.py",
+                            "pipelines/stock_shot_classifier.py", "pipelines/stock_review_advisory.py", "main.py"],
+                           cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    check("M3, M4-A, M4-B and main.py unchanged since the pushed M4-C commit (git diff)", diff2 == "", diff2)
     return results
 
 
