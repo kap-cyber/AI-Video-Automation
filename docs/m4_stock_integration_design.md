@@ -3,7 +3,8 @@
 Status:
 - **M4-C approved and frozen 2026-12-05 (section 10)**, including the reporting fix
   in 10.5.
-  M4-D and M4-F have not started; the first live trial needs your separate approval.
+- **M4-D approved and frozen 2026-12-05 (section 11).**
+  M4-E and M4-F have not started; the first live trial needs your separate approval.
 - Revision 4 (2026-12-04) approved, with D11, D12, U6 (seed 269147), U7 (normalise
   the fingerprint without weakening safety) and U8 (deferred to M4-F). Revision 3 replaced
   the manual-review design with a fully automatic mode, `STOCK_MODE = "off" | "auto"`.
@@ -44,7 +45,8 @@ main.py (interactive topic prompt; new output/run-<time>/ each time)
     fail-fast check `STOCK_VIDEO_SELECTION = None`.
 - **M4-A:** `stock_shot_classifier.py`.
 - **M4-B:** `stock_review_advisory.py`.
-- **`tools/resume_run.py`:** resumes from P8 (P7 must be complete); image-only.
+- **`tools/resume_run.py`:** resumes from P8 (P7 must be complete); image-only. Not for
+  `STOCK_MODE = "auto"` runs: use `tools/continue_stock_run.py` (M4-D, section 11).
 
 ## 2. Decisions
 
@@ -332,6 +334,11 @@ saved on disk:
 
 `resume_run.py` and `tools/render_stock_video.py` stay unchanged. The render tool can
 re-render a finished hybrid run with another job.
+
+**Important (D8):** `tools/resume_run.py` is image-only. It must **not** be used to continue
+a `STOCK_MODE = "auto"` run: it would render without the chosen stock clips and without
+the stock report. Use `tools/continue_stock_run.py` for every interrupted run, auto or
+image-only (section 11).
 
 ## 5. D8 — compatibility (Option B, values per D9)
 
@@ -742,3 +749,119 @@ shot was missing from the advisory. When the advisory failed completely, only a
   person watching the video afterwards and recording it with the `reject` command.
   U5 (an image-only re-render tool) is still open.
 - U8 thresholds are first estimates (M4-F).
+
+## 11. M4-D result (implemented 2026-12-05, approved and frozen 2026-12-05)
+
+Design approved 2026-12-05 with the recommended D1–D9 defaults. Clarifications: D5
+orphaned images or WAVs cause a safe stop and are never quarantined, deleted, overwritten
+or regenerated. D8 `tools/resume_run.py` stays unchanged and image-only.
+
+### 11.1 Files
+
+- New: `pipelines/stock_run_continuation.py` (`m4d-1`). Contains `inspect_run` (local
+  checks, writes nothing), `plan_steps`/`format_plan`, `execute` (lock, re-inspect, run
+  only unfinished stages), `continue_run`, protected-file hashing, and the run lock.
+- New: `tools/continue_stock_run.py` (CLI):
+  `continue_stock_run.py RUN [--dry-run] [--confirm-stopped]`. Exit codes: 0 completed or
+  nothing to do, 1 failed or stopped, 2 refused (nothing written).
+- New: `tests/test_continue_stock_run_offline.py`.
+- Unchanged: `main.py`, `tools/resume_run.py`, `tools/render_stock_video.py`, M1–M4-C,
+  P7–P10 (verified by git diff in the test).
+
+### 11.2 How continuation works
+
+- **Truth is on disk.** Each stage is judged by its files and hashes; `run_info.json`
+  only confirms. Stage order: S1/S2 → P7 → P8 → P9 → S3/S4 → P10 → copy to `videos/` →
+  report finalised. The first incomplete stage and everything after it run.
+- **P1–P6** are loaded from `01_`…`06_*.json` (schema-checked). No text model is built or
+  called. If any is missing or invalid, the tool stops: start a new run.
+- **P7/P8** use the existing skip logic, with the provider, model and voice recorded in
+  `run_info.configuration`. If those no longer match the code, the tool stops. Orphaned
+  files stop the tool (D5).
+- **S1/S2:** a valid job bound to the run is reused, with no search. The job must be
+  `complete`, bound to this run's storyboard, have the same shots as `stock_plan.json`,
+  and have shot snapshots equal to the storyboard. Otherwise the search runs again
+  (D7 rules), with the M1 cache first, and the plan shows cached vs API requests (D9).
+  Orphaned empty job folders are ignored.
+- **S3/S4:**
+  - Recorded approvals win and are not decided again, so `approvals.json` is not
+    rewritten.
+  - The D3 check compares the recorded choice with a fresh selection; any difference
+    stops the tool.
+  - `selection.json` matching the approvals means downloads are finished, and a failed
+    download is not retried (D2).
+  - Otherwise M2 `download_approved` continues: verified clips are reused and abandoned
+    `.part` files are cleaned by the library.
+  - The same fallbacks as M4-C apply, and M4-C `plan_selection`, `write_report` and
+    `main_finalise` are reused.
+- **P10** runs when no QC-passed video matches the current state. A matching video means
+  `qc_report` passed, the storyboard hash matches, `qc_report` is at least as new as
+  `final_video.mp4`, and the stock job matches. An existing unaccepted `final_video.mp4`
+  is copied aside first (D7). Effects use `effects_plan.json` if present, else on (D6).
+- **Copy:** if `videos/*/final_video.mp4` already holds a byte-identical copy, it is
+  recorded, not copied again.
+- **Safety:**
+  - A run lock (`.continuation.lock`) allows one continuation at a time. A live owner's
+    lock is never taken over.
+  - A run that says "running" with no end time needs `--confirm-stopped` (D4).
+  - A run marked completed that would need work is refused.
+  - Completed outputs are SHA-256-hashed before and checked after; any change marks the
+    run failed.
+  - Every attempt is recorded in `run_info.continuations[]`.
+
+### 11.3 Tests (all offline; sockets/requests blocked, no real image/TTS/search client)
+
+`test_continue_stock_run_offline`: 70/70, two real FFmpeg renders, about 3.5 min. It covers:
+- **Every interruption point, with call counts:**
+  - after P6;
+  - during the search (D7 stop, empty orphaned job folder);
+  - after the search (0 searches);
+  - during P7 (5 of 8 images generated, the 3 existing ones byte-identical);
+  - during P8 (4 TTS calls);
+  - after P9;
+  - during downloading (approvals unchanged, verified clip reused without HTTP, `.part`
+    cleaned, real hybrid render QC passed: SHOT_001/005 stock, SHOT_008 AI image);
+  - after downloads (zero HTTP, D2);
+  - P10 failure, then a retry (video kept aside, D7);
+  - after P10 (no re-render, no second copy).
+- **Fallbacks and image-only runs:** all downloads failed gives an image-only render; an
+  image-only run interrupted in P8 continues with a real render.
+- **Safe stops** (exit 2, nothing written, no call):
+  - an orphaned image, an orphaned WAV, a truncated WAV;
+  - corrupt manifest, audio manifest, `stock_plan`, report, sync manifest, `run_info`
+    and `candidates.json`;
+  - a missing `06`, a missing `04`;
+  - `stock_plan` and sync storyboard-hash mismatches, an edited storyboard;
+  - a changed image model;
+  - a hard-killed run without the flag;
+  - a live lock;
+  - D3 (an approved clip later visually rejected);
+  - a completed run with a missing output.
+- **Repeat runs and CLI:** a duplicate continuation is a no-op that writes nothing; the
+  CLI dry-run exits 0 and refuses with exit 2.
+- **Global checks:** real runs, library, registry, cache and `videos/` unchanged; no
+  network access; no text model; P1–P5 modules never loaded; no quarantine or delete
+  code; `resume_run.py` still image-only; frozen code unchanged (git diff).
+
+Regressions, all passing unedited:
+- **M4:** M4-C selection 120, `main.py` harness 35 (off mode: 37 files byte-identical),
+  M4-A 62, M4-B 78.
+- **M1/M2:** search 71, downloader 77, library 64, ranking 78, selector 55, review 64,
+  selection job 57.
+- **M3 and pipelines:** M3-B 70, M3-C 40, M3-D 34, P7 40, P8 41, TTS rate limit 22,
+  P9 40, P10 46, subtitles 51, effects 38.
+
+A dry run against the real runs (read-only, hashes unchanged):
+- baseline: "already complete";
+- `run-20261202-210519-m3e-trial`: refused, because it is an M3 manual render with no
+  M4 job;
+- the skipped airplane run: refused (image model changed).
+
+### 11.4 Open points
+
+- **Ctrl-C timing:** stopping during an image or TTS request may already have billed that
+  one call. Continuation cannot know this; it only regenerates what is missing.
+- **Orphaned files:** these need a person to decide (D5). The stop message names each file.
+- **Real-run P10 tests:** they patch `rv.PROJECT_ROOT`, as the M4-C harness does, because
+  M3-C resolves the project from it. A real `main.py`/CLI run uses the real project root.
+- **No live continuation trial yet.** It belongs with M4-F and needs your approval.
