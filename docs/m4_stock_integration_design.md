@@ -4,7 +4,9 @@ Status:
 - **M4-C approved and frozen 2026-12-05 (section 10)**, including the reporting fix
   in 10.5.
 - **M4-D approved and frozen 2026-12-05 (section 11).**
-  M4-E and M4-F have not started; the first live trial needs your separate approval.
+- M4-E (documentation, 2026-12-07): user guide [stock_auto_mode.md](stock_auto_mode.md)
+  and the project [README](../README.md). This file stays the design record.
+  M4-F has not started; the first live trial needs your separate approval.
 - Revision 4 (2026-12-04) approved, with D11, D12, U6 (seed 269147), U7 (normalise
   the fingerprint without weakening safety) and U8 (deferred to M4-F). Revision 3 replaced
   the manual-review design with a fully automatic mode, `STOCK_MODE = "off" | "auto"`.

@@ -1,8 +1,9 @@
 # Stock video search (M1: Pixabay) — `pipelines/stock_video_search.py`
 
 Status: **M1 approved and frozen as V1 on 2026-12-03.** Search only: this module
-never downloads video files and is not yet wired into any pipeline. Selecting
-assets for shots and downloading them are later milestones (M2+).
+never downloads video files. It is used by M2 (`tools/stock_videos.py select`,
+[stock_video_workflow.md](stock_video_workflow.md)) and, through M2, by the automatic
+stock mode in `main.py` (M4, [stock_auto_mode.md](stock_auto_mode.md)).
 
 ## Configuration
 

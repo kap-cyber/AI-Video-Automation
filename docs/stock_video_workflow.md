@@ -1,8 +1,12 @@
 # Stock video workflow (M2: select → review → download)
 
 Status: **M2 approved and frozen as V1 on 2026-12-04** (S1–S7, including one
-controlled live trial: Pixabay 974 for SHOT_046, 4.66 MB, validated and registered). Stock clips are **not** used by the video assembly (P10) yet;
-that is M3. Search itself (M1) is documented in [stock_video_search.md](stock_video_search.md).
+controlled live trial: Pixabay 974 for SHOT_046, 4.66 MB, validated and registered).
+Approved clips are rendered into a finished run by M3-D
+(`tools/render_stock_video.py`, [m3_stock_video_integration_design.md](m3_stock_video_integration_design.md)
+section 14). The automatic mode in `main.py` (M4, [stock_auto_mode.md](stock_auto_mode.md))
+uses the same select and download functions without a manual review. Search itself (M1)
+is documented in [stock_video_search.md](stock_video_search.md).
 
 ```
 storyboard shots ──select──▶ candidates.json + review.html ──review──▶ approvals.json ──download──▶ library + selection.json

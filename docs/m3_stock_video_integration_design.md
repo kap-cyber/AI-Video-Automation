@@ -384,9 +384,17 @@ Each stage stops for review before the next.
 
 ## 14. How to use stock clips (M3-D, offline tool)
 
-`main.py` makes **new** videos, image-only, exactly as before. Stock clips are added
-**afterwards** to a completed run with `tools/render_stock_video.py`, which runs
+This section is the **manual** route: `main.py` makes the video image-only
+(`STOCK_MODE = "off"`, the default), and M2-approved stock clips are added
+**afterwards** to the completed run with `tools/render_stock_video.py`, which runs
 Pipeline 10 only.
+
+> Since M4 (2026-12-05), `main.py` can also choose and render stock clips itself with
+> `STOCK_MODE = "auto"` (no manual approval). That route, its reports and its
+> continuation tool are described in [stock_auto_mode.md](stock_auto_mode.md).
+> `STOCK_VIDEO_SELECTION` remains a separate guard and must stay `None` in both modes.
+> Running `render_stock_video.py` on an auto run does not update its
+> `stock_auto_report.json` (see stock_auto_mode.md section 9).
 
 ### 14.1 Workflow
 

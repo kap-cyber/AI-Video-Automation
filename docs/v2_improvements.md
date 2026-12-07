@@ -516,7 +516,7 @@ search with no retries, and API key redaction in errors and logs. Details:
 (71 checks, incl. cache-key coverage and git-verified `.gitignore` rules). `.gitignore` added
 (`.env`, `.env.*` except `.env.example`, `credentials*.json`, `*.pem`, `cache/`, `.venv/`, `__pycache__/`).
 
-## M2 stock video selection & download: APPROVED and FROZEN as V1 on 2026-12-04 (S1-S7 approved; stock clips not yet used by P10, that is M3)
+## M2 stock video selection & download: APPROVED and FROZEN as V1 on 2026-12-04 (S1-S7 approved; P10 use of the clips came later: M3 and M4 below)
 
 Architecture approved 2026-12-03: `pipelines/stock_video_selector.py` (queries,
 filtering, scoring, candidates) and `pipelines/stock_video_downloader.py`
@@ -764,3 +764,24 @@ protection all verified. The clip (rain on a stream, foliage) does not match the
 (pebble into still water, no plants), and further searches found no suitable footage,
 so discovery is paused; no clip is forced in. M3 is frozen as V1 only after a stock
 example passes visual acceptance. Details: design doc section 14.9.
+
+## M4 stock video in main.py (automatic): M4-A to M4-D APPROVED and FROZEN (2026-12-04/05); M4-E documentation 2026-12-07; M4-F live trial not started
+
+Design record: `docs/m4_stock_integration_design.md`. User guide: `docs/stock_auto_mode.md`.
+
+- **M4-A** `pipelines/stock_shot_classifier.py`: labels shots `stock` / `either` / `ai`
+  after P6 (local); at most 3 shots and 40 %; `stock_plan.json`. Tests 62.
+- **M4-B** `pipelines/stock_review_advisory.py`: read-only advisory for an M2 job
+  (duration, must_avoid findings, library state). Tests 78.
+- **M4-C** `pipelines/stock_auto_selection.py` + `main.py`: `STOCK_MODE = "off" | "auto"`
+  (default `"off"`, byte-identical to before). Auto: preflight, M2 search after P6 (any
+  search error stops the run), automatic choice after P9 (H1-H5, visual-rejection
+  registry V1, must_show coverage S1, risk points S2 <= 1), M2 download (a failure uses
+  the AI image), hybrid P10, `stock_auto_report.json`, and the `reject` command. No
+  manual approval. Tests 120 + `main.py` harness 35.
+- **M4-D** `pipelines/stock_run_continuation.py` + `tools/continue_stock_run.py`:
+  continue any interrupted `main.py` run from its saved state (`--dry-run`,
+  `--confirm-stopped`); P1-P6 never re-run; orphaned files stop safely.
+  `tools/resume_run.py` stays image-only and must not be used for auto runs. Tests 70.
+- **Open:** first live auto run (M4-F, needs approval), U8 threshold tuning, U5
+  image-only re-render tool. M3 remains unfrozen.
